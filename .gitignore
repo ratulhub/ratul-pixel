@@ -7,3 +7,12 @@ node_modules/
 .next/
 out/
 
+# Production
+build/
+
+# Misc
+.DS_Store
+*.pem
+
+# Debug
+npm-debug.log*
