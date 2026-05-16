@@ -1,0 +1,10 @@
+{
+  "name": "ratul-pixel",
+  "version": "1.0.0",
+  "private": false,
+  "license": "MIT",
+  "author": "MD Abdur Rahim Ratul <06224205101026@student.kyau.edu.bd>",
+  "homepage": "https://github.com/ratulhub/ratul-pixel",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ratulhub/ratul-pixel.git"
