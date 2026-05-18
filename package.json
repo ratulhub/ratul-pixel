@@ -8,3 +8,13 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ratulhub/ratul-pixel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ratulhub/ratul-pixel/issues"
+  },
+  "keywords": [
+    "exif",
+    "metadata",
+    "ai-metadata",
+    "comfyui",
+    "automatic1111",
