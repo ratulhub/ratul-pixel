@@ -18,3 +18,13 @@
     "ai-metadata",
     "comfyui",
     "automatic1111",
+    "c2pa",
+    "iptc",
+    "xmp",
+    "nextjs",
+    "privacy"
+  ],
+  "description": "Ratul-Pixel — Browser-native EXIF, IPTC, XMP, and AI generation metadata inspector and editor.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
