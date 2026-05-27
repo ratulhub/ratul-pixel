@@ -12,3 +12,9 @@ declare module 'piexifjs' {
   export const ExifIFD: Record<string, number>;
   export const GPSIFD: Record<string, number>;
   export const InteropIFD: Record<string, number>;
+
+  export function load(jpegDataUrlOrBinary: string): ExifDict;
+  export function dump(exifObj: ExifDict): string;
+  export function insert(exifBytes: string, jpegDataUrlOrBinary: string): string;
+  export function remove(jpegDataUrlOrBinary: string): string;
+}
