@@ -5,3 +5,10 @@ declare module 'piexifjs' {
     GPS?: Record<number, unknown>;
     Interop?: Record<number, unknown>;
     '1st'?: Record<number, unknown>;
+    thumbnail?: string | null;
+  }
+
+  export const ImageIFD: Record<string, number>;
+  export const ExifIFD: Record<string, number>;
+  export const GPSIFD: Record<string, number>;
+  export const InteropIFD: Record<string, number>;
