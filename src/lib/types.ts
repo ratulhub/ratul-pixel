@@ -19,3 +19,14 @@ export interface TableColumnsConfig {
   name: boolean;
   value: boolean;
 }
+
+export interface MetadataTag {
+  key: string; // e.g. "EXIF:Make" or "PNG:Parameters"
+  group: string; // e.g. "EXIF", "GPS", "PNG", "IPTC", "XMP", "File", "Composite", "JUMBF"
+  tagId: string; // e.g. "0x010f" or "----"
+  tagName: string; // canonical key e.g. "Make"
+  name: string; // human display name e.g. "Camera Make"
+  value: string; // converted display string
+  rawValue: string; // raw / unconverted (-n) string
+  format: string; // e.g. "string", "rational64u", "int16u", "json", "binary"
+  isConverted: boolean;
