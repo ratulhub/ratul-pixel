@@ -52,3 +52,14 @@ export interface AiCharacterPrompt {
   index: number;
   caption: string;
   center?: string;
+}
+
+export interface AiModelRef {
+  kind: 'checkpoint' | 'lora' | 'vae' | 'embedding' | 'controlnet' | 'upscaler';
+  name: string;
+  weight?: string;
+  hash?: string;
+  sourceKey?: string;
+}
+
+export interface AiParameter {
