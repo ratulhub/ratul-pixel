@@ -41,3 +41,14 @@ export interface MetadataTag {
 export type AiKind = 'none' | 'captured' | 'edited-with-ai' | 'generated';
 export type AiFieldKind = 'general' | 'prompt' | 'model' | 'parameter' | 'workflow' | 'provenance';
 
+export interface AiPrompt {
+  role: 'positive' | 'negative' | 'style' | 'character';
+  label: string;
+  text: string;
+  sourceKey?: string;
+}
+
+export interface AiCharacterPrompt {
+  index: number;
+  caption: string;
+  center?: string;
