@@ -30,3 +30,14 @@ export interface MetadataTag {
   rawValue: string; // raw / unconverted (-n) string
   format: string; // e.g. "string", "rational64u", "int16u", "json", "binary"
   isConverted: boolean;
+  isBinary: boolean;
+  binaryData?: Uint8Array;
+  isReadOnly: boolean;
+  isAiSource: boolean;
+  isAiProvenance: boolean;
+  sourceIndex: number;
+}
+
+export type AiKind = 'none' | 'captured' | 'edited-with-ai' | 'generated';
+export type AiFieldKind = 'general' | 'prompt' | 'model' | 'parameter' | 'workflow' | 'provenance';
+
