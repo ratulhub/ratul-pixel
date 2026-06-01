@@ -74,3 +74,13 @@ export interface AiSamplerPass {
   prompts: AiPrompt[];
 }
 
+export interface AiWorkflowSummary {
+  nodeCount: number;
+  samplerCount: number;
+  modelCount: number;
+  jsonBytes: number;
+  formatLabel: string;
+  workflowJson: string;
+  sourceKey?: string;
+}
+
