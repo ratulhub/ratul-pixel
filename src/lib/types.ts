@@ -63,3 +63,14 @@ export interface AiModelRef {
 }
 
 export interface AiParameter {
+  key: string;
+  value: string;
+  sourceKey?: string;
+}
+
+export interface AiSamplerPass {
+  title: string;
+  parameters: AiParameter[];
+  prompts: AiPrompt[];
+}
+
