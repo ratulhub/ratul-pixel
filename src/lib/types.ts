@@ -84,3 +84,14 @@ export interface AiWorkflowSummary {
   sourceKey?: string;
 }
 
+export interface AiProvenanceRow {
+  label: string;
+  value: string;
+  sourceKey?: string;
+}
+
+export interface AiProvenanceSection {
+  title: string;
+  badge?: string;
+  rows: AiProvenanceRow[];
+  sourceKey?: string;
