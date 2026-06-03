@@ -128,3 +128,14 @@ export interface ImageSummary {
   shutter?: string;
   iso?: string;
   focalLength?: string;
+  exposureBias?: string;
+  dateTaken?: string;
+  colorSpace?: string;
+  software?: string;
+  gps?: {
+    latitude: number;
+    longitude: number;
+    display: string;
+    altitude?: string;
+  };
+}
