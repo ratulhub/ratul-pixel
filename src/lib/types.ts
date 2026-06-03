@@ -106,3 +106,14 @@ export interface AiSyntheticRow {
 }
 
 export interface AiGenerationInfo {
+  generator: string;
+  version?: string;
+  kind: AiKind;
+  sourceKeys: string[];
+  prompts: AiPrompt[];
+  characters: AiCharacterPrompt[];
+  models: AiModelRef[];
+  parameters: AiParameter[];
+  passes: AiSamplerPass[];
+  workflow?: AiWorkflowSummary;
+  provenance: AiProvenanceSection[];
