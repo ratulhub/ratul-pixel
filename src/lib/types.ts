@@ -95,3 +95,14 @@ export interface AiProvenanceSection {
   badge?: string;
   rows: AiProvenanceRow[];
   sourceKey?: string;
+}
+
+export interface AiSyntheticRow {
+  key: string;
+  name: string;
+  value: string;
+  fieldKind: AiFieldKind;
+  sourceKey?: string;
+}
+
+export interface AiGenerationInfo {
