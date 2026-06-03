@@ -117,3 +117,14 @@ export interface AiGenerationInfo {
   passes: AiSamplerPass[];
   workflow?: AiWorkflowSummary;
   provenance: AiProvenanceSection[];
+  warnings: string[];
+  syntheticRows: AiSyntheticRow[];
+}
+
+export interface ImageSummary {
+  camera?: string;
+  lens?: string;
+  aperture?: string;
+  shutter?: string;
+  iso?: string;
+  focalLength?: string;
