@@ -139,3 +139,14 @@ export interface ImageSummary {
     altitude?: string;
   };
 }
+
+export interface MetadataDocument {
+  id: string;
+  fileName: string;
+  fileSize: number;
+  mimeType: string;
+  format: 'jpeg' | 'png' | 'webp' | 'gif' | 'tiff' | 'avif' | 'heic' | 'other';
+  width: number;
+  height: number;
+  previewUrl: string;
+  originalBytes: Uint8Array;
