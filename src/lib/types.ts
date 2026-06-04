@@ -160,3 +160,14 @@ export interface MetadataDocument {
 export interface AddedTagEntry {
   id: string;
   group: string;
+  tagName: string;
+  value: string;
+}
+
+export interface StagedEdits {
+  editedValues: Record<string, string>;
+  deletedKeys: string[];
+  addedTags: AddedTagEntry[];
+  removeGps: boolean;
+  removeAi: boolean;
+  stripAll: boolean;
