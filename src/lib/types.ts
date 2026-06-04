@@ -150,3 +150,13 @@ export interface MetadataDocument {
   height: number;
   previewUrl: string;
   originalBytes: Uint8Array;
+  tags: MetadataTag[];
+  aiInfo: AiGenerationInfo | null;
+  summary: ImageSummary;
+  parseTimeMs: number;
+  warnings: string[];
+}
+
+export interface AddedTagEntry {
+  id: string;
+  group: string;
