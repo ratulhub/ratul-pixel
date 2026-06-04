@@ -171,3 +171,14 @@ export interface StagedEdits {
   removeGps: boolean;
   removeAi: boolean;
   stripAll: boolean;
+}
+
+export interface TextRange {
+  start: number;
+  length: number;
+}
+
+export interface ViewRow {
+  key: string;
+  index: number;
+  group: string;
