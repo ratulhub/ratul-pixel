@@ -182,3 +182,14 @@ export interface ViewRow {
   key: string;
   index: number;
   group: string;
+  tagId: string;
+  tagName: string;
+  name: string;
+  value: string;
+  rawValue: string;
+  originalValue?: string;
+  format: string;
+  isConverted: boolean;
+  isBinary: boolean;
+  isReadOnly: boolean;
+  isAi: boolean;
