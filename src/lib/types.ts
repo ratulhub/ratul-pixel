@@ -204,3 +204,14 @@ export interface ViewRow {
   tagIdMatches: TextRange[];
 }
 
+export interface ViewGroup {
+  name: string;
+  description: string;
+  totalCount: number;
+  visibleCount: number;
+  hidden: boolean;
+  collapsed: boolean;
+  isAi: boolean;
+  sourceKey?: string;
+}
+
