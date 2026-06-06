@@ -215,3 +215,14 @@ export interface ViewGroup {
   sourceKey?: string;
 }
 
+export interface ViewQuery {
+  search: string;
+  filters: QuickFilter[];
+  hiddenGroups: string[];
+  collapsedGroups: string[];
+  sortColumn: SortColumn;
+  sortDirection: SortDirection;
+  showRawValues: boolean;
+}
+
+export interface ViewResult {
