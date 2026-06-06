@@ -226,3 +226,13 @@ export interface ViewQuery {
 }
 
 export interface ViewResult {
+  groups: ViewGroup[];
+  rowsByGroup: Record<string, ViewRow[]>;
+  rowsInView: ViewRow[];
+  totalTags: number;
+  tagsInView: number;
+  aiTotal: number;
+  aiInView: number;
+  isFiltering: boolean;
+  filterCounts: Record<QuickFilter, number>;
+}
