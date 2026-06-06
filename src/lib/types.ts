@@ -193,3 +193,14 @@ export interface ViewRow {
   isBinary: boolean;
   isReadOnly: boolean;
   isAi: boolean;
+  aiFieldKind?: AiFieldKind;
+  aiSourceKey?: string;
+  aiFieldsCount: number;
+  editState: EditState;
+  tag?: MetadataTag;
+  addedId?: string;
+  nameMatches: TextRange[];
+  valueMatches: TextRange[];
+  tagIdMatches: TextRange[];
+}
+
