@@ -65,3 +65,16 @@ export function detectImageFormat(
       bytes[3] === 0x47
     ) {
       return 'png';
+    }
+    if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+      return 'jpeg';
+    }
+    if (
+      ascii(bytes, 0, 4) === 'RIFF' &&
+      bytes.length >= 12 &&
+      ascii(bytes, 8, 4) === 'WEBP'
+    ) {
+      return 'webp';
+    }
+    if (ascii(bytes, 0, 3) === 'GIF') {
+      return 'gif';
