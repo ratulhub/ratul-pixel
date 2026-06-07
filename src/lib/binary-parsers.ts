@@ -51,3 +51,17 @@ function readUint16BE(buf: Uint8Array, offset: number): number {
 }
 
 function ascii(buf: Uint8Array, start: number, len: number): string {
+  return textDecoderLatin1.decode(buf.subarray(start, start + len));
+}
+
+export function detectImageFormat(
+  bytes: Uint8Array
+): BinaryScanResult['format'] {
+  if (bytes.length >= 8) {
+    if (
+      bytes[0] === 0x89 &&
+      bytes[1] === 0x50 &&
+      bytes[2] === 0x4e &&
+      bytes[3] === 0x47
+    ) {
+      return 'png';
