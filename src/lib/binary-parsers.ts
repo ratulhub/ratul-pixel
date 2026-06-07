@@ -24,3 +24,17 @@ export interface BinaryScanResult {
 }
 
 const textDecoderUtf8 = new TextDecoder('utf-8', { fatal: false });
+const textDecoderLatin1 = new TextDecoder('latin1');
+
+function readUint32BE(buf: Uint8Array, offset: number): number {
+  return (
+    ((buf[offset] << 24) |
+      (buf[offset + 1] << 16) |
+      (buf[offset + 2] << 8) |
+      buf[offset + 3]) >>>
+    0
+  );
+}
+
+function readUint32LE(buf: Uint8Array, offset: number): number {
+  return (
