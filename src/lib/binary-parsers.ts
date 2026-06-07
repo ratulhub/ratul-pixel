@@ -38,3 +38,16 @@ function readUint32BE(buf: Uint8Array, offset: number): number {
 
 function readUint32LE(buf: Uint8Array, offset: number): number {
   return (
+    (buf[offset] |
+      (buf[offset + 1] << 8) |
+      (buf[offset + 2] << 16) |
+      (buf[offset + 3] << 24)) >>>
+    0
+  );
+}
+
+function readUint16BE(buf: Uint8Array, offset: number): number {
+  return ((buf[offset] << 8) | buf[offset + 1]) >>> 0;
+}
+
+function ascii(buf: Uint8Array, start: number, len: number): string {
