@@ -92,3 +92,16 @@ export function detectImageFormat(
     }
   }
   return 'other';
+}
+
+function normalizeChunkKey(keyword: string): string {
+  const cleaned = keyword.trim();
+  if (!cleaned) return 'Text';
+  const lower = cleaned.toLowerCase();
+  if (lower === 'parameters') return 'Parameters';
+  if (lower === 'prompt') return 'Prompt';
+  if (lower === 'workflow') return 'Workflow';
+  if (lower === 'comment') return 'Comment';
+  if (lower === 'software') return 'Software';
+  if (lower === 'description') return 'Description';
+  if (lower === 'title') return 'Title';
