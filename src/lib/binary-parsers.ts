@@ -78,3 +78,17 @@ export function detectImageFormat(
     }
     if (ascii(bytes, 0, 3) === 'GIF') {
       return 'gif';
+    }
+    if (
+      (bytes[0] === 0x49 && bytes[1] === 0x49 && bytes[2] === 0x2a && bytes[3] === 0x00) ||
+      (bytes[0] === 0x4d && bytes[1] === 0x4d && bytes[2] === 0x00 && bytes[3] === 0x2a)
+    ) {
+      return 'tiff';
+    }
+    if (bytes.length >= 12 && ascii(bytes, 4, 4) === 'ftyp') {
+      const brand = ascii(bytes, 8, 4).toLowerCase();
+      if (brand.includes('avif') || brand.includes('avis')) return 'avif';
+      if (brand.includes('heic') || brand.includes('heix') || brand.includes('mif1')) return 'heic';
+    }
+  }
+  return 'other';
