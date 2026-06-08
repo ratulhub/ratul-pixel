@@ -105,3 +105,17 @@ function normalizeChunkKey(keyword: string): string {
   if (lower === 'software') return 'Software';
   if (lower === 'description') return 'Description';
   if (lower === 'title') return 'Title';
+  if (lower === 'author') return 'Author';
+  if (lower === 'copyright') return 'Copyright';
+  if (lower === 'source') return 'Source';
+  if (lower === 'xml:com.adobe.xmp') return 'XMP';
+  return cleaned;
+}
+
+function scanPng(bytes: Uint8Array): BinaryScanResult {
+  const chunks: ParsedBinaryChunk[] = [];
+  const xmpStrings: string[] = [];
+  const c2paStrings: string[] = [];
+  let c2paDetected = false;
+  let width = 0;
+  let height = 0;
