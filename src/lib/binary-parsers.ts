@@ -132,3 +132,17 @@ function scanPng(bytes: Uint8Array): BinaryScanResult {
       width = readUint32BE(data, 0);
       height = readUint32BE(data, 4);
       const bitDepth = data[8];
+      const colorType = data[9];
+      const colorTypeMap: Record<number, string> = {
+        0: 'Grayscale',
+        2: 'RGB',
+        3: 'Palette',
+        4: 'Grayscale with Alpha',
+        6: 'RGB with Alpha',
+      };
+      chunks.push(
+        {
+          group: 'PNG',
+          tagId: 'IHDR',
+          tagName: 'BitDepth',
+          name: 'Bit Depth',
