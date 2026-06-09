@@ -159,3 +159,17 @@ function scanPng(bytes: Uint8Array): BinaryScanResult {
           value: colorTypeMap[colorType] ?? String(colorType),
           rawValue: String(colorType),
           format: 'int8u',
+          isReadOnly: true,
+        }
+      );
+    } else if (type === 'tEXt') {
+      const nul = data.indexOf(0);
+      if (nul > 0) {
+        const keyword = textDecoderLatin1.decode(data.subarray(0, nul));
+        const val = textDecoderUtf8.decode(data.subarray(nul + 1));
+        const tagName = normalizeChunkKey(keyword);
+        if (keyword.toLowerCase() === 'xml:com.adobe.xmp' || val.includes('<x:xmpmeta')) {
+          xmpStrings.push(val);
+        } else {
+          chunks.push({
+            group: 'PNG',
