@@ -173,3 +173,16 @@ function scanPng(bytes: Uint8Array): BinaryScanResult {
         } else {
           chunks.push({
             group: 'PNG',
+            tagId: 'tEXt',
+            tagName,
+            name: tagName,
+            value: val,
+            rawValue: val,
+            format: 'string',
+            isReadOnly: false,
+          });
+        }
+      }
+    } else if (type === 'zTXt') {
+      const nul = data.indexOf(0);
+      if (nul > 0 && nul + 2 <= data.length) {
