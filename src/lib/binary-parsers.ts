@@ -119,3 +119,16 @@ function scanPng(bytes: Uint8Array): BinaryScanResult {
   let c2paDetected = false;
   let width = 0;
   let height = 0;
+
+  let offset = 8;
+  while (offset + 8 <= bytes.length) {
+    const length = readUint32BE(bytes, offset);
+    const type = ascii(bytes, offset + 4, 4);
+    const dataStart = offset + 8;
+    const dataEnd = Math.min(dataStart + length, bytes.length);
+    const data = bytes.subarray(dataStart, dataEnd);
+
+    if (type === 'IHDR' && data.length >= 13) {
+      width = readUint32BE(data, 0);
+      height = readUint32BE(data, 4);
+      const bitDepth = data[8];
