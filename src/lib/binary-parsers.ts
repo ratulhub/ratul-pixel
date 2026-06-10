@@ -227,3 +227,16 @@ function scanPng(bytes: Uint8Array): BinaryScanResult {
         const compressionFlag = data[nul1 + 1];
         const nul2 = data.indexOf(0, nul1 + 3);
         const nul3 = nul2 >= 0 ? data.indexOf(0, nul2 + 1) : -1;
+        if (nul3 >= 0) {
+          const payload = data.subarray(nul3 + 1);
+          let val = '';
+          try {
+            val =
+              compressionFlag === 1
+                ? textDecoderUtf8.decode(unzlibSync(payload))
+                : textDecoderUtf8.decode(payload);
+          } catch {
+            val = textDecoderUtf8.decode(payload);
+          }
+          const tagName = normalizeChunkKey(keyword);
+          if (keyword.toLowerCase() === 'xml:com.adobe.xmp' || val.includes('<x:xmpmeta')) {
