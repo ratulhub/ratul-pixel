@@ -200,3 +200,16 @@ function scanPng(bytes: Uint8Array): BinaryScanResult {
               tagName,
               name: tagName,
               value: val,
+              rawValue: val,
+              format: 'string',
+              isReadOnly: false,
+            });
+          }
+        } catch {
+          chunks.push({
+            group: 'PNG',
+            tagId: 'zTXt',
+            tagName: normalizeChunkKey(keyword),
+            name: normalizeChunkKey(keyword),
+            value: `(Compressed zTXt chunk, ${data.length} bytes)`,
+            rawValue: `${data.length} bytes`,
