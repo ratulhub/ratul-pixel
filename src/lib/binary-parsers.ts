@@ -213,3 +213,17 @@ function scanPng(bytes: Uint8Array): BinaryScanResult {
             name: normalizeChunkKey(keyword),
             value: `(Compressed zTXt chunk, ${data.length} bytes)`,
             rawValue: `${data.length} bytes`,
+            format: 'binary',
+            isBinary: true,
+            binaryData: data,
+            isReadOnly: true,
+          });
+        }
+      }
+    } else if (type === 'iTXt') {
+      const nul1 = data.indexOf(0);
+      if (nul1 > 0 && nul1 + 3 <= data.length) {
+        const keyword = textDecoderLatin1.decode(data.subarray(0, nul1));
+        const compressionFlag = data[nul1 + 1];
+        const nul2 = data.indexOf(0, nul1 + 3);
+        const nul3 = nul2 >= 0 ? data.indexOf(0, nul2 + 1) : -1;
