@@ -186,3 +186,17 @@ function scanPng(bytes: Uint8Array): BinaryScanResult {
     } else if (type === 'zTXt') {
       const nul = data.indexOf(0);
       if (nul > 0 && nul + 2 <= data.length) {
+        const keyword = textDecoderLatin1.decode(data.subarray(0, nul));
+        try {
+          const inflated = unzlibSync(data.subarray(nul + 2));
+          const val = textDecoderUtf8.decode(inflated);
+          const tagName = normalizeChunkKey(keyword);
+          if (keyword.toLowerCase() === 'xml:com.adobe.xmp' || val.includes('<x:xmpmeta')) {
+            xmpStrings.push(val);
+          } else {
+            chunks.push({
+              group: 'PNG',
+              tagId: 'zTXt',
+              tagName,
+              name: tagName,
+              value: val,
