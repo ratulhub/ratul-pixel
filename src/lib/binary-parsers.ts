@@ -254,3 +254,16 @@ function scanPng(bytes: Uint8Array): BinaryScanResult {
             });
           }
         }
+      }
+    } else if (type === 'pHYs' && data.length >= 9) {
+      const ppuX = readUint32BE(data, 0);
+      const ppuY = readUint32BE(data, 4);
+      const unit = data[8] === 1 ? 'meters' : 'unknown';
+      chunks.push({
+        group: 'PNG',
+        tagId: 'pHYs',
+        tagName: 'PixelsPerUnitX',
+        name: 'Pixels Per Unit X',
+        value: `${ppuX} (${unit})`,
+        rawValue: String(ppuX),
+        format: 'int32u',
