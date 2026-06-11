@@ -240,3 +240,17 @@ function scanPng(bytes: Uint8Array): BinaryScanResult {
           }
           const tagName = normalizeChunkKey(keyword);
           if (keyword.toLowerCase() === 'xml:com.adobe.xmp' || val.includes('<x:xmpmeta')) {
+            xmpStrings.push(val);
+          } else {
+            chunks.push({
+              group: 'PNG',
+              tagId: 'iTXt',
+              tagName,
+              name: tagName,
+              value: val,
+              rawValue: val,
+              format: 'string',
+              isReadOnly: false,
+            });
+          }
+        }
