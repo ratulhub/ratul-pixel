@@ -267,3 +267,17 @@ function scanPng(bytes: Uint8Array): BinaryScanResult {
         value: `${ppuX} (${unit})`,
         rawValue: String(ppuX),
         format: 'int32u',
+        isReadOnly: true,
+      });
+      if (ppuY !== ppuX) {
+        chunks.push({
+          group: 'PNG',
+          tagId: 'pHYs',
+          tagName: 'PixelsPerUnitY',
+          name: 'Pixels Per Unit Y',
+          value: `${ppuY} (${unit})`,
+          rawValue: String(ppuY),
+          format: 'int32u',
+          isReadOnly: true,
+        });
+      }
