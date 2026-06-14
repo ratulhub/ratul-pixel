@@ -294,3 +294,16 @@ function scanPng(bytes: Uint8Array): BinaryScanResult {
         isReadOnly: true,
       });
     } else if (type === 'gAMA' && data.length >= 4) {
+      const rawGamma = readUint32BE(data, 0);
+      chunks.push({
+        group: 'PNG',
+        tagId: 'gAMA',
+        tagName: 'Gamma',
+        name: 'Gamma',
+        value: (100000 / Math.max(rawGamma, 1)).toFixed(2),
+        rawValue: String(rawGamma),
+        format: 'int32u',
+        isReadOnly: true,
+      });
+    } else if (type === 'caBX' || type === 'c2pa') {
+      c2paDetected = true;
