@@ -281,3 +281,16 @@ function scanPng(bytes: Uint8Array): BinaryScanResult {
           isReadOnly: true,
         });
       }
+    } else if (type === 'sRGB' && data.length >= 1) {
+      const intents = ['Perceptual', 'Relative Colorimetric', 'Saturation', 'Absolute Colorimetric'];
+      chunks.push({
+        group: 'PNG',
+        tagId: 'sRGB',
+        tagName: 'SRGBRendering',
+        name: 'sRGB Rendering',
+        value: intents[data[0]] ?? String(data[0]),
+        rawValue: String(data[0]),
+        format: 'int8u',
+        isReadOnly: true,
+      });
+    } else if (type === 'gAMA' && data.length >= 4) {
