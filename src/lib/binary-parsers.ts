@@ -334,3 +334,17 @@ function scanPng(bytes: Uint8Array): BinaryScanResult {
 function scanJpeg(bytes: Uint8Array): BinaryScanResult {
   const chunks: ParsedBinaryChunk[] = [];
   const xmpStrings: string[] = [];
+  const c2paStrings: string[] = [];
+  let c2paDetected = false;
+  let width = 0;
+  let height = 0;
+
+  let offset = 2;
+  while (offset + 4 <= bytes.length) {
+    if (bytes[offset] !== 0xff) {
+      offset++;
+      continue;
+    }
+    const marker = bytes[offset + 1];
+    if (marker === 0xd9 || marker === 0xda) break; // EOI or SOS
+    if (marker === 0x00 || (marker >= 0xd0 && marker <= 0xd8)) {
