@@ -321,3 +321,16 @@ function scanPng(bytes: Uint8Array): BinaryScanResult {
         binaryData: data,
         isReadOnly: true,
       });
+    } else if (type === 'IEND') {
+      break;
+    }
+
+    offset = dataEnd + 4; // skip CRC
+  }
+
+  return { format: 'png', width, height, chunks, xmpStrings, c2paDetected, c2paStrings };
+}
+
+function scanJpeg(bytes: Uint8Array): BinaryScanResult {
+  const chunks: ParsedBinaryChunk[] = [];
+  const xmpStrings: string[] = [];
