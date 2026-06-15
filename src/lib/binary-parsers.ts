@@ -307,3 +307,17 @@ function scanPng(bytes: Uint8Array): BinaryScanResult {
       });
     } else if (type === 'caBX' || type === 'c2pa') {
       c2paDetected = true;
+      const decoded = extractPrintableStrings(data);
+      c2paStrings.push(...decoded);
+      chunks.push({
+        group: 'JUMBF',
+        tagId: type,
+        tagName: 'C2PAManifestBox',
+        name: 'C2PA Manifest Box',
+        value: `(C2PA JUMBF container, ${data.length} bytes)`,
+        rawValue: `${data.length} bytes`,
+        format: 'binary',
+        isBinary: true,
+        binaryData: data,
+        isReadOnly: true,
+      });
