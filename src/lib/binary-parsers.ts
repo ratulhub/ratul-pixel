@@ -348,3 +348,16 @@ function scanJpeg(bytes: Uint8Array): BinaryScanResult {
     const marker = bytes[offset + 1];
     if (marker === 0xd9 || marker === 0xda) break; // EOI or SOS
     if (marker === 0x00 || (marker >= 0xd0 && marker <= 0xd8)) {
+      offset += 2;
+      continue;
+    }
+
+    const segLen = readUint16BE(bytes, offset + 2);
+    const dataStart = offset + 4;
+    const dataEnd = Math.min(offset + 2 + segLen, bytes.length);
+    const data = bytes.subarray(dataStart, dataEnd);
+
+    // SOF0 / SOF1 / SOF2 frame dimensions
+    if (
+      (marker === 0xc0 || marker === 0xc1 || marker === 0xc2) &&
+      data.length >= 5
