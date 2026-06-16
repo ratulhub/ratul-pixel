@@ -361,3 +361,17 @@ function scanJpeg(bytes: Uint8Array): BinaryScanResult {
     if (
       (marker === 0xc0 || marker === 0xc1 || marker === 0xc2) &&
       data.length >= 5
+    ) {
+      height = readUint16BE(data, 1);
+      width = readUint16BE(data, 3);
+    } else if (marker === 0xfe) {
+      // COM comment
+      const comment = textDecoderUtf8.decode(data).replace(/\0+$/, '');
+      if (comment.trim()) {
+        chunks.push({
+          group: 'File',
+          tagId: '0xfffe',
+          tagName: 'Comment',
+          name: 'Comment',
+          value: comment,
+          rawValue: comment,
