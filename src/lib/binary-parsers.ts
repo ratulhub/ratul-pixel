@@ -375,3 +375,16 @@ function scanJpeg(bytes: Uint8Array): BinaryScanResult {
           name: 'Comment',
           value: comment,
           rawValue: comment,
+          format: 'string',
+          isReadOnly: false,
+        });
+      }
+    } else if (marker === 0xe1) {
+      const header = ascii(data, 0, Math.min(29, data.length));
+      if (header.startsWith('http://ns.adobe.com/xap/1.0/')) {
+        const xml = textDecoderUtf8.decode(data.subarray(29));
+        xmpStrings.push(xml);
+      }
+    } else if (marker === 0xeb) {
+      // APP11 JUMBF / C2PA
+      const decoded = extractPrintableStrings(data);
