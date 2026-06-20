@@ -402,3 +402,16 @@ function scanJpeg(bytes: Uint8Array): BinaryScanResult {
           isBinary: true,
           binaryData: data,
           isReadOnly: true,
+        });
+      }
+    }
+
+    offset = dataEnd;
+  }
+
+  return { format: 'jpeg', width, height, chunks, xmpStrings, c2paDetected, c2paStrings };
+}
+
+function scanWebp(bytes: Uint8Array): BinaryScanResult {
+  const chunks: ParsedBinaryChunk[] = [];
+  const xmpStrings: string[] = [];
