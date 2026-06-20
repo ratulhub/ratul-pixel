@@ -388,3 +388,17 @@ function scanJpeg(bytes: Uint8Array): BinaryScanResult {
     } else if (marker === 0xeb) {
       // APP11 JUMBF / C2PA
       const decoded = extractPrintableStrings(data);
+      if (decoded.some((s) => s.toLowerCase().includes('c2pa'))) {
+        c2paDetected = true;
+        c2paStrings.push(...decoded);
+        chunks.push({
+          group: 'JUMBF',
+          tagId: 'APP11',
+          tagName: 'C2PAManifestBox',
+          name: 'C2PA Manifest Box',
+          value: `(C2PA APP11 JUMBF segment, ${data.length} bytes)`,
+          rawValue: `${data.length} bytes`,
+          format: 'binary',
+          isBinary: true,
+          binaryData: data,
+          isReadOnly: true,
