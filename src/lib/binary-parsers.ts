@@ -415,3 +415,17 @@ function scanJpeg(bytes: Uint8Array): BinaryScanResult {
 function scanWebp(bytes: Uint8Array): BinaryScanResult {
   const chunks: ParsedBinaryChunk[] = [];
   const xmpStrings: string[] = [];
+  const c2paStrings: string[] = [];
+  let c2paDetected = false;
+  let width = 0;
+  let height = 0;
+
+  let offset = 12;
+  while (offset + 8 <= bytes.length) {
+    const fourCC = ascii(bytes, offset, 4);
+    const size = readUint32LE(bytes, offset + 4);
+    const dataStart = offset + 8;
+    const dataEnd = Math.min(dataStart + size, bytes.length);
+    const data = bytes.subarray(dataStart, dataEnd);
+
+    if (fourCC === 'VP8X' && data.length >= 10) {
