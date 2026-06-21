@@ -456,3 +456,16 @@ function scanWebp(bytes: Uint8Array): BinaryScanResult {
   return { format: 'webp', width, height, chunks, xmpStrings, c2paDetected, c2paStrings };
 }
 
+function extractPrintableStrings(data: Uint8Array): string[] {
+  const out: string[] = [];
+  let cur = '';
+  for (let i = 0; i < data.length; i++) {
+    const b = data[i];
+    if (b >= 32 && b <= 126) {
+      cur += String.fromCharCode(b);
+    } else {
+      if (cur.length >= 4) out.push(cur);
+      cur = '';
+    }
+  }
+  if (cur.length >= 4) out.push(cur);
