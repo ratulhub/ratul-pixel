@@ -429,3 +429,16 @@ function scanWebp(bytes: Uint8Array): BinaryScanResult {
     const data = bytes.subarray(dataStart, dataEnd);
 
     if (fourCC === 'VP8X' && data.length >= 10) {
+      width = 1 + (data[4] | (data[5] << 8) | (data[6] << 16));
+      height = 1 + (data[7] | (data[8] << 8) | (data[9] << 16));
+    } else if (fourCC === 'XMP ') {
+      xmpStrings.push(textDecoderUtf8.decode(data));
+    } else if (fourCC === 'C2PA') {
+      c2paDetected = true;
+      c2paStrings.push(...extractPrintableStrings(data));
+      chunks.push({
+        group: 'JUMBF',
+        tagId: 'C2PA',
+        tagName: 'C2PAManifestBox',
+        name: 'C2PA Manifest Box',
+        value: `(C2PA RIFF box, ${data.length} bytes)`,
