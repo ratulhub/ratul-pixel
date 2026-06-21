@@ -442,3 +442,17 @@ function scanWebp(bytes: Uint8Array): BinaryScanResult {
         tagName: 'C2PAManifestBox',
         name: 'C2PA Manifest Box',
         value: `(C2PA RIFF box, ${data.length} bytes)`,
+        rawValue: `${data.length} bytes`,
+        format: 'binary',
+        isBinary: true,
+        binaryData: data,
+        isReadOnly: true,
+      });
+    }
+
+    offset = dataEnd + (size % 2);
+  }
+
+  return { format: 'webp', width, height, chunks, xmpStrings, c2paDetected, c2paStrings };
+}
+
