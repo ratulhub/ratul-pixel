@@ -469,3 +469,17 @@ function extractPrintableStrings(data: Uint8Array): string[] {
     }
   }
   if (cur.length >= 4) out.push(cur);
+  return out;
+}
+
+export function extractXmpTagsFromXml(xml: string): ParsedBinaryChunk[] {
+  const results: ParsedBinaryChunk[] = [];
+  const seen = new Set<string>();
+
+  const attrPattern = /\b([a-zA-Z0-9_-]+:[a-zA-Z0-9_-]+)="([^"]+)"/g;
+  let m: RegExpExecArray | null;
+  while ((m = attrPattern.exec(xml)) !== null) {
+    const full = m[1];
+    const value = decodeXmlEntities(m[2]).trim();
+    if (!value || full.startsWith('xmlns:') || full === 'rdf:about') continue;
+    const [prefix, local] = full.split(':');
