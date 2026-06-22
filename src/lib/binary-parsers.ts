@@ -510,3 +510,16 @@ export function extractXmpTagsFromXml(xml: string): ParsedBinaryChunk[] {
     results.push({
       group: 'XMP',
       tagId: prefix,
+      tagName: local,
+      name: formatCamelTag(local),
+      value,
+      rawValue: value,
+      format: 'string',
+      isReadOnly: false,
+    });
+  }
+
+  // Extract rdf:li values inside known containers (dc:subject, dc:creator, dc:description)
+  const bagPattern = /<([a-zA-Z0-9_-]+:[a-zA-Z0-9_-]+)>[\s\S]*?<rdf:(?:Bag|Seq|Alt)>([\s\S]*?)<\/rdf:(?:Bag|Seq|Alt)>[\s\S]*?<\/\1>/g;
+  while ((m = bagPattern.exec(xml)) !== null) {
+    const [prefix, local] = m[1].split(':');
