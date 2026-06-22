@@ -496,3 +496,17 @@ export function extractXmpTagsFromXml(xml: string): ParsedBinaryChunk[] {
       format: 'string',
       isReadOnly: false,
     });
+  }
+
+  const elemPattern = /<([a-zA-Z0-9_-]+:[a-zA-Z0-9_-]+)(?:\s[^>]*)?>([^<]+)<\/\1>/g;
+  while ((m = elemPattern.exec(xml)) !== null) {
+    const full = m[1];
+    const value = decodeXmlEntities(m[2]).trim();
+    if (!value || full.startsWith('rdf:')) continue;
+    const [prefix, local] = full.split(':');
+    const key = `${prefix}:${local}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    results.push({
+      group: 'XMP',
+      tagId: prefix,
