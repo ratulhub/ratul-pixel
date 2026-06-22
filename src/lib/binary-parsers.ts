@@ -483,3 +483,16 @@ export function extractXmpTagsFromXml(xml: string): ParsedBinaryChunk[] {
     const value = decodeXmlEntities(m[2]).trim();
     if (!value || full.startsWith('xmlns:') || full === 'rdf:about') continue;
     const [prefix, local] = full.split(':');
+    const key = `${prefix}:${local}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    results.push({
+      group: 'XMP',
+      tagId: prefix,
+      tagName: local,
+      name: formatCamelTag(local),
+      value,
+      rawValue: value,
+      format: 'string',
+      isReadOnly: false,
+    });
