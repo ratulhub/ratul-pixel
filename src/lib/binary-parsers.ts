@@ -523,3 +523,17 @@ export function extractXmpTagsFromXml(xml: string): ParsedBinaryChunk[] {
   const bagPattern = /<([a-zA-Z0-9_-]+:[a-zA-Z0-9_-]+)>[\s\S]*?<rdf:(?:Bag|Seq|Alt)>([\s\S]*?)<\/rdf:(?:Bag|Seq|Alt)>[\s\S]*?<\/\1>/g;
   while ((m = bagPattern.exec(xml)) !== null) {
     const [prefix, local] = m[1].split(':');
+    const key = `${prefix}:${local}`;
+    if (seen.has(key)) continue;
+    const items: string[] = [];
+    const liPattern = /<rdf:li[^>]*>([^<]+)<\/rdf:li>/g;
+    let li: RegExpExecArray | null;
+    while ((li = liPattern.exec(m[2])) !== null) {
+      const text = decodeXmlEntities(li[1]).trim();
+      if (text) items.push(text);
+    }
+    if (items.length > 0) {
+      seen.add(key);
+      const joined = items.join(', ');
+      results.push({
+        group: 'XMP',
