@@ -550,3 +550,17 @@ export function extractXmpTagsFromXml(xml: string): ParsedBinaryChunk[] {
 
   return results;
 }
+
+function decodeXmlEntities(str: string): string {
+  return str
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+}
+
+export function formatCamelTag(raw: string): string {
+  return raw
+    .replace(/_/g, ' ')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
