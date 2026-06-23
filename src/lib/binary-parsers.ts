@@ -537,3 +537,16 @@ export function extractXmpTagsFromXml(xml: string): ParsedBinaryChunk[] {
       const joined = items.join(', ');
       results.push({
         group: 'XMP',
+        tagId: prefix,
+        tagName: local,
+        name: formatCamelTag(local),
+        value: joined,
+        rawValue: joined,
+        format: 'string',
+        isReadOnly: false,
+      });
+    }
+  }
+
+  return results;
+}
