@@ -564,3 +564,16 @@ export function formatCamelTag(raw: string): string {
   return raw
     .replace(/_/g, ' ')
     .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+    .replace(/\bGps\b/gi, 'GPS')
+    .replace(/\bIso\b/gi, 'ISO')
+    .replace(/\bIcc\b/gi, 'ICC')
+    .replace(/\bXmp\b/gi, 'XMP')
+    .replace(/\bExif\b/gi, 'EXIF')
+    .replace(/\bC2pa\b/gi, 'C2PA')
+    .replace(/\bAi\b/g, 'AI')
+    .trim();
+}
+
+export function scanBinaryMetadata(bytes: Uint8Array): BinaryScanResult {
+  const format = detectImageFormat(bytes);
