@@ -577,3 +577,16 @@ export function formatCamelTag(raw: string): string {
 
 export function scanBinaryMetadata(bytes: Uint8Array): BinaryScanResult {
   const format = detectImageFormat(bytes);
+  if (format === 'png') return scanPng(bytes);
+  if (format === 'jpeg') return scanJpeg(bytes);
+  if (format === 'webp') return scanWebp(bytes);
+  return {
+    format,
+    width: 0,
+    height: 0,
+    chunks: [],
+    xmpStrings: [],
+    c2paDetected: false,
+    c2paStrings: [],
+  };
+}
