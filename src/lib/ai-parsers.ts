@@ -14,3 +14,20 @@ import type {
 
 function findTag(
   tags: MetadataTag[],
+  names: string[],
+  groups?: string[]
+): MetadataTag | undefined {
+  const lowerNames = names.map((n) => n.toLowerCase());
+  return tags.find((t) => {
+    const nameMatch =
+      lowerNames.includes(t.tagName.toLowerCase()) ||
+      lowerNames.includes(t.name.toLowerCase());
+    if (!nameMatch) return false;
+    if (!groups || groups.length === 0) return true;
+    return groups.some((g) => g.toLowerCase() === t.group.toLowerCase());
+  });
+}
+
+function tryParseJson(text: string): Record<string, unknown> | null {
+  const trimmed = text.trim();
+  if (!trimmed.startsWith('{') && !trimmed.startsWith('[')) return null;
