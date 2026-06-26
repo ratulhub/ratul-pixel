@@ -48,3 +48,20 @@ function extractLorasFromPrompt(
 ): AiModelRef[] {
   const loras: AiModelRef[] = [];
   const regex = /<lora:([^:>]+):([^>]+)>/gi;
+  let m: RegExpExecArray | null;
+  while ((m = regex.exec(prompt)) !== null) {
+    loras.push({
+      kind: 'lora',
+      name: m[1].trim(),
+      weight: m[2].trim(),
+      sourceKey,
+    });
+  }
+  return loras;
+}
+
+function parseA1111Infotext(
+  raw: string,
+  sourceKey: string
+): AiGenerationInfo | null {
+  const text = raw.replace(/\r\n/g, '\n').trim();
