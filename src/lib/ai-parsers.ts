@@ -65,3 +65,20 @@ function parseA1111Infotext(
   sourceKey: string
 ): AiGenerationInfo | null {
   const text = raw.replace(/\r\n/g, '\n').trim();
+  if (!text) return null;
+
+  // Must look like A1111 infotext: has Steps: or Sampler: or Negative prompt:
+  if (
+    !/\bSteps:\s*\d+/i.test(text) &&
+    !/\bSampler:\s*[^,\n]+/i.test(text) &&
+    !/^Negative prompt:/im.test(text)
+  ) {
+    return null;
+  }
+
+  const lines = text.split('\n');
+  let paramLineIndex = -1;
+  for (let i = lines.length - 1; i >= 0; i--) {
+    if (/\bSteps:\s*\d+/i.test(lines[i]) || /\bSampler:\s*/i.test(lines[i])) {
+      paramLineIndex = i;
+      break;
