@@ -31,3 +31,20 @@ function findTag(
 function tryParseJson(text: string): Record<string, unknown> | null {
   const trimmed = text.trim();
   if (!trimmed.startsWith('{') && !trimmed.startsWith('[')) return null;
+  try {
+    const parsed = JSON.parse(trimmed);
+    if (parsed && typeof parsed === 'object') {
+      return parsed as Record<string, unknown>;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function extractLorasFromPrompt(
+  prompt: string,
+  sourceKey?: string
+): AiModelRef[] {
+  const loras: AiModelRef[] = [];
+  const regex = /<lora:([^:>]+):([^>]+)>/gi;
