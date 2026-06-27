@@ -82,3 +82,20 @@ function parseA1111Infotext(
     if (/\bSteps:\s*\d+/i.test(lines[i]) || /\bSampler:\s*/i.test(lines[i])) {
       paramLineIndex = i;
       break;
+    }
+  }
+
+  const headerText =
+    paramLineIndex >= 0 ? lines.slice(0, paramLineIndex).join('\n') : text;
+  const paramLine = paramLineIndex >= 0 ? lines.slice(paramLineIndex).join(', ') : '';
+
+  let positive = '';
+  let negative = '';
+  const negIdx = headerText.search(/^Negative prompt:\s*/im);
+  if (negIdx >= 0) {
+    positive = headerText.slice(0, negIdx).trim();
+    negative = headerText
+      .slice(negIdx)
+      .replace(/^Negative prompt:\s*/i, '')
+      .trim();
+  } else {
