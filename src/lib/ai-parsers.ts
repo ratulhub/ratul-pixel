@@ -116,3 +116,20 @@ function parseA1111Infotext(
     let val = '';
     if (paramLine[i] === '"' || paramLine[i] === '{' || paramLine[i] === '[') {
       const open = paramLine[i];
+      const close = open === '"' ? '"' : open === '{' ? '}' : ']';
+      let depth = 1;
+      val += open;
+      i++;
+      while (i < paramLine.length && depth > 0) {
+        const ch = paramLine[i];
+        val += ch;
+        if (ch === '\\' && i + 1 < paramLine.length) {
+          i++;
+          val += paramLine[i];
+        } else if (open === '"') {
+          if (ch === '"') depth = 0;
+        } else {
+          if (ch === open) depth++;
+          else if (ch === close) depth--;
+        }
+        i++;
