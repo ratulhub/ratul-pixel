@@ -99,3 +99,20 @@ function parseA1111Infotext(
       .replace(/^Negative prompt:\s*/i, '')
       .trim();
   } else {
+    positive = headerText.trim();
+  }
+
+  // Parse Key: Value pairs respecting quoted values and JSON objects
+  const kv: Record<string, string> = {};
+  let i = 0;
+  while (i < paramLine.length) {
+    while (i < paramLine.length && (paramLine[i] === ',' || paramLine[i] === ' ')) i++;
+    const colon = paramLine.indexOf(':', i);
+    if (colon < 0) break;
+    const key = paramLine.slice(i, colon).trim();
+    i = colon + 1;
+    while (i < paramLine.length && paramLine[i] === ' ') i++;
+
+    let val = '';
+    if (paramLine[i] === '"' || paramLine[i] === '{' || paramLine[i] === '[') {
+      const open = paramLine[i];
