@@ -133,3 +133,20 @@ function parseA1111Infotext(
           else if (ch === close) depth--;
         }
         i++;
+      }
+      if (open === '"' && val.startsWith('"') && val.endsWith('"')) {
+        val = val.slice(1, -1);
+      }
+    } else {
+      const nextComma = paramLine.indexOf(',', i);
+      if (nextComma < 0) {
+        val = paramLine.slice(i).trim();
+        i = paramLine.length;
+      } else {
+        val = paramLine.slice(i, nextComma).trim();
+        i = nextComma + 1;
+      }
+    }
+    if (key) kv[key] = val;
+  }
+
