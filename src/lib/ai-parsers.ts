@@ -150,3 +150,20 @@ function parseA1111Infotext(
     if (key) kv[key] = val;
   }
 
+  // Detect generator from Version / App
+  let generator = 'AUTOMATIC1111';
+  let version = kv['Version'];
+  if (kv['App']?.toLowerCase().includes('sd.next')) {
+    generator = 'SD.Next';
+  } else if (kv['Civitai resources'] || kv['Civitai metadata']) {
+    generator = 'Civitai';
+  } else if (version) {
+    if (/^Fooocus/i.test(version)) {
+      generator = 'Fooocus';
+      version = version.replace(/^Fooocus\s*v?/i, '');
+    } else if (/^f\d+(?:\.\d+)*v/i.test(version)) {
+      generator = 'Forge';
+    } else if (/^neo-/i.test(version)) {
+      generator = 'Forge Neo';
+      version = version.slice(4);
+    } else if (/v\d.*RC/i.test(version)) {
