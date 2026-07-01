@@ -217,3 +217,20 @@ function parseA1111Infotext(
   if (kv['Lora hashes']) {
     for (const part of kv['Lora hashes'].split(',')) {
       const [name, hash] = part.split(':').map((s) => s.trim());
+      if (name && hash) loraHashMap[name.toLowerCase()] = hash;
+    }
+  }
+  for (const lora of lorasFromText) {
+    lora.hash = loraHashMap[lora.name.toLowerCase()];
+    models.push(lora);
+  }
+  for (const [name, hash] of Object.entries(loraHashMap)) {
+    if (!models.some((m) => m.name.toLowerCase() === name)) {
+      models.push({ kind: 'lora', name, hash, sourceKey });
+    }
+  }
+
+  const hiddenKeys = new Set([
+    'Model',
+    'Model hash',
+    'VAE',
