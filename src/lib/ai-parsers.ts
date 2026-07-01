@@ -167,3 +167,19 @@ function parseA1111Infotext(
       generator = 'Forge Neo';
       version = version.slice(4);
     } else if (/v\d.*RC/i.test(version)) {
+      generator = 'reForge';
+    }
+  }
+
+  const prompts: AiPrompt[] = [];
+  if (positive) prompts.push({ role: 'positive', label: 'Prompt', text: positive, sourceKey });
+  if (negative) prompts.push({ role: 'negative', label: 'Negative prompt', text: negative, sourceKey });
+  if (kv['Hires prompt']) {
+    prompts.push({ role: 'positive', label: 'Hires prompt', text: kv['Hires prompt'], sourceKey });
+  }
+  if (kv['Hires negative prompt']) {
+    prompts.push({
+      role: 'negative',
+      label: 'Hires negative prompt',
+      text: kv['Hires negative prompt'],
+      sourceKey,
