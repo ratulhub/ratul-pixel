@@ -183,3 +183,20 @@ function parseA1111Infotext(
       label: 'Hires negative prompt',
       text: kv['Hires negative prompt'],
       sourceKey,
+    });
+  }
+
+  const models: AiModelRef[] = [];
+  if (kv['Model']) {
+    models.push({
+      kind: 'checkpoint',
+      name: kv['Model'],
+      hash: kv['Model hash'],
+      sourceKey,
+    });
+  }
+  if (kv['VAE']) {
+    models.push({
+      kind: 'vae',
+      name: kv['VAE'],
+      hash: kv['VAE hash'],
