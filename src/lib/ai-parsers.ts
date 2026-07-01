@@ -200,3 +200,20 @@ function parseA1111Infotext(
       kind: 'vae',
       name: kv['VAE'],
       hash: kv['VAE hash'],
+      sourceKey,
+    });
+  }
+  if (kv['Hires upscaler']) {
+    models.push({
+      kind: 'upscaler',
+      name: kv['Hires upscaler'],
+      sourceKey,
+    });
+  }
+
+  // Extract LoRAs from prompt and Lora hashes
+  const lorasFromText = extractLorasFromPrompt(positive, sourceKey);
+  const loraHashMap: Record<string, string> = {};
+  if (kv['Lora hashes']) {
+    for (const part of kv['Lora hashes'].split(',')) {
+      const [name, hash] = part.split(':').map((s) => s.trim());
