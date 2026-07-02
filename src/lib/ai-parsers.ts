@@ -251,3 +251,20 @@ function parseA1111Infotext(
     'Steps',
     'CFG scale',
     'Distilled CFG Scale',
+    'Seed',
+    'Size',
+    'Clip skip',
+    'Denoising strength',
+    'Hires upscale',
+    'Hires steps',
+  ];
+
+  const parameters: AiParameter[] = [];
+  for (const k of preferredOrder) {
+    if (kv[k]) parameters.push({ key: k, value: kv[k], sourceKey });
+  }
+  for (const [k, v] of Object.entries(kv)) {
+    if (hiddenKeys.has(k) || preferredOrder.includes(k) || !v) continue;
+    parameters.push({ key: k, value: v, sourceKey });
+  }
+
