@@ -234,3 +234,20 @@ function parseA1111Infotext(
     'Model',
     'Model hash',
     'VAE',
+    'VAE hash',
+    'Lora hashes',
+    'TI hashes',
+    'Hashes',
+    'Civitai resources',
+    'Civitai metadata',
+    'Hires prompt',
+    'Hires negative prompt',
+    'Version',
+  ]);
+
+  const preferredOrder = [
+    'Sampler',
+    'Schedule type',
+    'Steps',
+    'CFG scale',
+    'Distilled CFG Scale',
