@@ -285,3 +285,20 @@ function parseA1111Infotext(
 
 interface ComfyNode {
   id: string;
+  class_type: string;
+  inputs: Record<string, unknown>;
+  title?: string;
+}
+
+function parseComfyUi(tags: MetadataTag[]): AiGenerationInfo | null {
+  const promptTag = findTag(tags, ['Prompt', 'prompt'], ['PNG', 'ExifIFD', 'File', 'XMP']);
+  const workflowTag = findTag(tags, ['Workflow', 'workflow'], ['PNG', 'ExifIFD', 'File', 'XMP']);
+
+  let promptJsonObj: Record<string, unknown> | null = null;
+  let workflowJsonObj: Record<string, unknown> | null = null;
+
+  if (promptTag) {
+    const cleaned = promptTag.value.replace(/^prompt:/i, '').trim();
+    const parsed = tryParseJson(cleaned);
+    if (parsed && !Array.isArray(parsed)) {
+      const vals = Object.values(parsed);
