@@ -268,3 +268,20 @@ function parseA1111Infotext(
     parameters.push({ key: k, value: v, sourceKey });
   }
 
+  return buildAiInfo({
+    generator,
+    version,
+    kind: 'generated',
+    sourceKeys: [sourceKey],
+    prompts,
+    characters: [],
+    models,
+    parameters,
+    passes: [],
+    provenance: [],
+    warnings: [],
+  });
+}
+
+interface ComfyNode {
+  id: string;
