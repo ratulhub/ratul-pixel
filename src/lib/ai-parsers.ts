@@ -319,3 +319,20 @@ function parseComfyUi(tags: MetadataTag[]): AiGenerationInfo | null {
   if (!promptJsonObj && !workflowJsonObj) return null;
 
   const sourceKeys: string[] = [];
+  if (promptTag && promptJsonObj) sourceKeys.push(promptTag.key);
+  if (workflowTag && workflowJsonObj) sourceKeys.push(workflowTag.key);
+
+  const nodes = new Map<string, ComfyNode>();
+  if (promptJsonObj) {
+    for (const [id, raw] of Object.entries(promptJsonObj)) {
+      if (!raw || typeof raw !== 'object') continue;
+      const rec = raw as Record<string, unknown>;
+      if (typeof rec.class_type !== 'string') continue;
+      const meta = rec._meta as Record<string, unknown> | undefined;
+      nodes.set(id, {
+        id,
+        class_type: rec.class_type,
+        inputs: (rec.inputs as Record<string, unknown>) ?? {},
+        title: typeof meta?.title === 'string' ? meta.title : undefined,
+      });
+    }
