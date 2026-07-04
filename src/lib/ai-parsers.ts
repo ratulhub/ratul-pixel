@@ -336,3 +336,19 @@ function parseComfyUi(tags: MetadataTag[]): AiGenerationInfo | null {
         title: typeof meta?.title === 'string' ? meta.title : undefined,
       });
     }
+  }
+
+  const resolveLink = (val: unknown): ComfyNode | null => {
+    if (Array.isArray(val) && val.length >= 1) {
+      return nodes.get(String(val[0])) ?? null;
+    }
+    return null;
+  };
+
+  const resolveText = (val: unknown, depth = 0): string | null => {
+    if (depth > 8) return null;
+    if (typeof val === 'string') return val.trim() || null;
+    const node = resolveLink(val);
+    if (!node) return null;
+    const direct =
+      node.inputs.text ??
