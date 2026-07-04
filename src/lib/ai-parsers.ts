@@ -302,3 +302,20 @@ function parseComfyUi(tags: MetadataTag[]): AiGenerationInfo | null {
     const parsed = tryParseJson(cleaned);
     if (parsed && !Array.isArray(parsed)) {
       const vals = Object.values(parsed);
+      if (vals.some((v) => v && typeof v === 'object' && 'class_type' in (v as object))) {
+        promptJsonObj = parsed;
+      }
+    }
+  }
+
+  if (workflowTag) {
+    const cleaned = workflowTag.value.replace(/^workflow:/i, '').trim();
+    const parsed = tryParseJson(cleaned);
+    if (parsed && Array.isArray(parsed.nodes)) {
+      workflowJsonObj = parsed;
+    }
+  }
+
+  if (!promptJsonObj && !workflowJsonObj) return null;
+
+  const sourceKeys: string[] = [];
