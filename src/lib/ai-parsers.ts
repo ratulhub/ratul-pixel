@@ -352,3 +352,20 @@ function parseComfyUi(tags: MetadataTag[]): AiGenerationInfo | null {
     if (!node) return null;
     const direct =
       node.inputs.text ??
+      node.inputs.prompt ??
+      node.inputs.positive ??
+      node.inputs.string ??
+      node.inputs.text_g ??
+      node.inputs.text_l;
+    if (typeof direct === 'string' && direct.trim()) return direct.trim();
+    if (direct) return resolveText(direct, depth + 1);
+    if (node.inputs.conditioning) return resolveText(node.inputs.conditioning, depth + 1);
+    return null;
+  };
+
+  const models: AiModelRef[] = [];
+  const seenModels = new Set<string>();
+  const addModel = (kind: AiModelRef['kind'], name: unknown, weight?: unknown) => {
+    if (typeof name !== 'string' || !name.trim()) return;
+    const clean = name.trim();
+    const sig = `${kind}:${clean}`;
