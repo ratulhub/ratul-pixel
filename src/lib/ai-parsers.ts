@@ -369,3 +369,20 @@ function parseComfyUi(tags: MetadataTag[]): AiGenerationInfo | null {
     if (typeof name !== 'string' || !name.trim()) return;
     const clean = name.trim();
     const sig = `${kind}:${clean}`;
+    if (seenModels.has(sig)) return;
+    seenModels.add(sig);
+    models.push({
+      kind,
+      name: clean,
+      weight: weight !== undefined ? String(weight) : undefined,
+      sourceKey: promptTag?.key,
+    });
+  };
+
+  for (const node of nodes.values()) {
+    addModel('checkpoint', node.inputs.ckpt_name);
+    addModel('checkpoint', node.inputs.unet_name);
+    addModel('lora', node.inputs.lora_name, node.inputs.strength_model);
+    addModel('vae', node.inputs.vae_name);
+    addModel('controlnet', node.inputs.control_net_name);
+    addModel('upscaler', node.inputs.model_name);
