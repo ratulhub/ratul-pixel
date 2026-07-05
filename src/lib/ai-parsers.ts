@@ -386,3 +386,20 @@ function parseComfyUi(tags: MetadataTag[]): AiGenerationInfo | null {
     addModel('vae', node.inputs.vae_name);
     addModel('controlnet', node.inputs.control_net_name);
     addModel('upscaler', node.inputs.model_name);
+  }
+
+  const samplers = Array.from(nodes.values()).filter((n) =>
+    /KSampler|SamplerCustom|SharkSampler|Detailer/i.test(n.class_type)
+  );
+
+  const prompts: AiPrompt[] = [];
+  const parameters: AiParameter[] = [];
+  const passes: AiSamplerPass[] = [];
+
+  // Find image dimensions from EmptyLatentImage / EmptySD3LatentImage
+  let sizeStr: string | undefined;
+  for (const node of nodes.values()) {
+    if (/LatentImage/i.test(node.class_type)) {
+      const w = node.inputs.width;
+      const h = node.inputs.height;
+      if (typeof w === 'number' && typeof h === 'number') {
