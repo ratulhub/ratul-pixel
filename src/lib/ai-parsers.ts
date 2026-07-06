@@ -403,3 +403,20 @@ function parseComfyUi(tags: MetadataTag[]): AiGenerationInfo | null {
       const w = node.inputs.width;
       const h = node.inputs.height;
       if (typeof w === 'number' && typeof h === 'number') {
+        sizeStr = `${w}x${h}`;
+        break;
+      }
+    }
+  }
+
+  samplers.forEach((s, idx) => {
+    const passParams: AiParameter[] = [];
+    const passPrompts: AiPrompt[] = [];
+
+    const addParam = (label: string, val: unknown) => {
+      if (val === undefined || val === null || Array.isArray(val) || typeof val === 'object') return;
+      passParams.push({ key: label, value: String(val), sourceKey: promptTag?.key });
+    };
+
+    addParam('Sampler', s.inputs.sampler_name);
+    addParam('Scheduler', s.inputs.scheduler);
