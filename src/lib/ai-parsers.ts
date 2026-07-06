@@ -420,3 +420,20 @@ function parseComfyUi(tags: MetadataTag[]): AiGenerationInfo | null {
 
     addParam('Sampler', s.inputs.sampler_name);
     addParam('Scheduler', s.inputs.scheduler);
+    addParam('Steps', s.inputs.steps);
+    addParam('CFG scale', s.inputs.cfg);
+    addParam('Seed', s.inputs.seed ?? s.inputs.noise_seed);
+    addParam('Denoise', s.inputs.denoise);
+    if (sizeStr && idx === 0) addParam('Size', sizeStr);
+
+    const posText = resolveText(s.inputs.positive);
+    const negText = resolveText(s.inputs.negative);
+    if (posText) {
+      passPrompts.push({
+        role: 'positive',
+        label: 'Prompt',
+        text: posText,
+        sourceKey: promptTag?.key,
+      });
+    }
+    if (negText) {
