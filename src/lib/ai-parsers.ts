@@ -471,3 +471,20 @@ function parseComfyUi(tags: MetadataTag[]): AiGenerationInfo | null {
   }
 
   const wfRaw = workflowTag && workflowJsonObj ? workflowTag.value : promptTag?.value ?? '';
+  const uiNodes = Array.isArray(workflowJsonObj?.nodes) ? workflowJsonObj.nodes : [];
+  const nodeCount = uiNodes.length > 0 ? uiNodes.length : nodes.size;
+  const workflow: AiWorkflowSummary = {
+    nodeCount,
+    samplerCount: samplers.length,
+    modelCount: models.length,
+    jsonBytes: new TextEncoder().encode(wfRaw).length,
+    formatLabel: workflowJsonObj ? 'ComfyUI UI workflow (.json)' : 'ComfyUI API prompt (.json)',
+    workflowJson: wfRaw,
+    sourceKey: workflowTag?.key ?? promptTag?.key,
+  };
+
+  return buildAiInfo({
+    generator: 'ComfyUI',
+    kind: 'generated',
+    sourceKeys,
+    prompts,
