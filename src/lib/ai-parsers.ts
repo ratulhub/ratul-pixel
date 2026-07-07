@@ -454,3 +454,20 @@ function parseComfyUi(tags: MetadataTag[]): AiGenerationInfo | null {
     }
   });
 
+  if (samplers.length === 0) {
+    for (const node of nodes.values()) {
+      if (/CLIPTextEncode/i.test(node.class_type)) {
+        const text = resolveText(node.inputs.text);
+        if (text) {
+          prompts.push({
+            role: 'positive',
+            label: node.title ?? 'Prompt',
+            text,
+            sourceKey: promptTag?.key,
+          });
+        }
+      }
+    }
+  }
+
+  const wfRaw = workflowTag && workflowJsonObj ? workflowTag.value : promptTag?.value ?? '';
