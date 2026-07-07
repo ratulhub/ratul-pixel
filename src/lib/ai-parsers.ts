@@ -437,3 +437,20 @@ function parseComfyUi(tags: MetadataTag[]): AiGenerationInfo | null {
       });
     }
     if (negText) {
+      passPrompts.push({
+        role: 'negative',
+        label: 'Negative prompt',
+        text: negText,
+        sourceKey: promptTag?.key,
+      });
+    }
+
+    const title = s.title && s.title !== s.class_type ? s.title : `Pass ${idx + 1}`;
+    passes.push({ title, parameters: passParams, prompts: passPrompts });
+
+    if (idx === 0) {
+      parameters.push(...passParams);
+      prompts.push(...passPrompts);
+    }
+  });
+
