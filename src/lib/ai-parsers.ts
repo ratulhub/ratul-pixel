@@ -555,3 +555,20 @@ function parseJsonGenerators(tags: MetadataTag[]): AiGenerationInfo | null {
         characters: [],
         models,
         parameters,
+        passes: [],
+        provenance: [],
+        warnings: [],
+      });
+    }
+
+    // NovelAI
+    if (
+      softwareTag?.value.toLowerCase().includes('novelai') ||
+      'uc' in obj && ('sm' in obj || 'v4_prompt' in obj || 'noise_schedule' in obj)
+    ) {
+      const prompts: AiPrompt[] = [];
+      const characters: AiCharacterPrompt[] = [];
+      const v4 = obj.v4_prompt as { caption?: { base_caption?: string; char_captions?: Array<{ char_caption?: string; centers?: Array<{ x: number; y: number }> }> } } | undefined;
+      const basePos =
+        v4?.caption?.base_caption ??
+        (typeof obj.prompt === 'string' ? obj.prompt : undefined) ??
