@@ -488,3 +488,20 @@ function parseComfyUi(tags: MetadataTag[]): AiGenerationInfo | null {
     kind: 'generated',
     sourceKeys,
     prompts,
+    characters: [],
+    models,
+    parameters,
+    passes: passes.length > 1 ? passes : [],
+    workflow,
+    provenance: [],
+    warnings: [],
+  });
+}
+
+function parseJsonGenerators(tags: MetadataTag[]): AiGenerationInfo | null {
+  // NovelAI
+  const softwareTag = findTag(tags, ['Software'], ['PNG', 'EXIF', 'IFD0']);
+  const commentTag = findTag(
+    tags,
+    ['Comment', 'UserComment', 'Description', 'invokeai_metadata', 'sd-metadata', 'Parameters'],
+    ['PNG', 'ExifIFD', 'IFD0', 'File', 'XMP']
