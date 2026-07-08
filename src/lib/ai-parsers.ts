@@ -522,3 +522,19 @@ function parseJsonGenerators(tags: MetadataTag[]): AiGenerationInfo | null {
       if (typeof p.negativeprompt === 'string' && p.negativeprompt) {
         prompts.push({
           role: 'negative',
+          label: 'Negative prompt',
+          text: p.negativeprompt,
+          sourceKey: t.key,
+        });
+      }
+      const models: AiModelRef[] = [];
+      if (typeof p.model === 'string') {
+        models.push({ kind: 'checkpoint', name: p.model, sourceKey: t.key });
+      }
+      const parameters: AiParameter[] = [];
+      for (const [k, label] of [
+        ['sampler', 'Sampler'],
+        ['scheduler', 'Scheduler'],
+        ['steps', 'Steps'],
+        ['cfgscale', 'CFG scale'],
+        ['seed', 'Seed'],
