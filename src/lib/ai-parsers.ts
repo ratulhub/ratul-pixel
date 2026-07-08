@@ -505,3 +505,20 @@ function parseJsonGenerators(tags: MetadataTag[]): AiGenerationInfo | null {
     tags,
     ['Comment', 'UserComment', 'Description', 'invokeai_metadata', 'sd-metadata', 'Parameters'],
     ['PNG', 'ExifIFD', 'IFD0', 'File', 'XMP']
+  );
+
+  // Check SwarmUI inside parameters or comment
+  for (const t of tags) {
+    const obj = tryParseJson(t.value);
+    if (!obj) continue;
+
+    // SwarmUI
+    if (obj.sui_image_params && typeof obj.sui_image_params === 'object') {
+      const p = obj.sui_image_params as Record<string, unknown>;
+      const prompts: AiPrompt[] = [];
+      if (typeof p.prompt === 'string') {
+        prompts.push({ role: 'positive', label: 'Prompt', text: p.prompt, sourceKey: t.key });
+      }
+      if (typeof p.negativeprompt === 'string' && p.negativeprompt) {
+        prompts.push({
+          role: 'negative',
