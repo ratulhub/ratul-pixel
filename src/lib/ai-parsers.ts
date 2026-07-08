@@ -538,3 +538,20 @@ function parseJsonGenerators(tags: MetadataTag[]): AiGenerationInfo | null {
         ['steps', 'Steps'],
         ['cfgscale', 'CFG scale'],
         ['seed', 'Seed'],
+      ]) {
+        if (p[k] !== undefined) {
+          parameters.push({ key: label, value: String(p[k]), sourceKey: t.key });
+        }
+      }
+      if (p.width && p.height) {
+        parameters.push({ key: 'Size', value: `${p.width}x${p.height}`, sourceKey: t.key });
+      }
+      return buildAiInfo({
+        generator: 'SwarmUI',
+        version: typeof p.swarm_version === 'string' ? p.swarm_version : undefined,
+        kind: 'generated',
+        sourceKeys: [t.key],
+        prompts,
+        characters: [],
+        models,
+        parameters,
