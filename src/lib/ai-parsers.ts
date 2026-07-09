@@ -606,3 +606,20 @@ function parseJsonGenerators(tags: MetadataTag[]): AiGenerationInfo | null {
         models: [],
         parameters,
         passes: [],
+        provenance: [],
+        warnings: [],
+      });
+    }
+
+    // InvokeAI
+    if ('positive_prompt' in obj || 'generation_mode' in obj || t.tagName.toLowerCase().includes('invokeai')) {
+      const prompts: AiPrompt[] = [];
+      if (typeof obj.positive_prompt === 'string') {
+        prompts.push({ role: 'positive', label: 'Prompt', text: obj.positive_prompt, sourceKey: t.key });
+      }
+      if (typeof obj.negative_prompt === 'string' && obj.negative_prompt) {
+        prompts.push({ role: 'negative', label: 'Negative prompt', text: obj.negative_prompt, sourceKey: t.key });
+      }
+      const models: AiModelRef[] = [];
+      const modelObj = obj.model as { model_name?: string; name?: string; hash?: string } | undefined;
+      if (modelObj?.model_name || modelObj?.name) {
