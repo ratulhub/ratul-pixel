@@ -572,3 +572,20 @@ function parseJsonGenerators(tags: MetadataTag[]): AiGenerationInfo | null {
       const basePos =
         v4?.caption?.base_caption ??
         (typeof obj.prompt === 'string' ? obj.prompt : undefined) ??
+        findTag(tags, ['Description'], ['PNG'])?.value;
+      if (basePos) {
+        prompts.push({ role: 'positive', label: 'Prompt', text: basePos, sourceKey: t.key });
+      }
+      if (typeof obj.uc === 'string' && obj.uc) {
+        prompts.push({ role: 'negative', label: 'Undesired content', text: obj.uc, sourceKey: t.key });
+      }
+      v4?.caption?.char_captions?.forEach((c, idx) => {
+        if (!c.char_caption) return;
+        const ctr = c.centers?.[0] ? `${c.centers[0].x.toFixed(2)}, ${c.centers[0].y.toFixed(2)}` : undefined;
+        characters.push({ index: idx + 1, caption: c.char_caption, center: ctr });
+      });
+      const parameters: AiParameter[] = [];
+      for (const [k, label] of [
+        ['sampler', 'Sampler'],
+        ['noise_schedule', 'Schedule'],
+        ['steps', 'Steps'],
