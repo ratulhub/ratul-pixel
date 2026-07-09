@@ -640,3 +640,20 @@ function parseJsonGenerators(tags: MetadataTag[]): AiGenerationInfo | null {
         if (obj[k] !== undefined) parameters.push({ key: label, value: String(obj[k]), sourceKey: t.key });
       }
       if (obj.width && obj.height) {
+        parameters.push({ key: 'Size', value: `${obj.width}x${obj.height}`, sourceKey: t.key });
+      }
+      return buildAiInfo({
+        generator: 'InvokeAI',
+        version: typeof obj.app_version === 'string' ? obj.app_version : undefined,
+        kind: 'generated',
+        sourceKeys: [t.key],
+        prompts,
+        characters: [],
+        models,
+        parameters,
+        passes: [],
+        provenance: [],
+        warnings: [],
+      });
+    }
+
