@@ -589,3 +589,20 @@ function parseJsonGenerators(tags: MetadataTag[]): AiGenerationInfo | null {
         ['sampler', 'Sampler'],
         ['noise_schedule', 'Schedule'],
         ['steps', 'Steps'],
+        ['scale', 'CFG scale'],
+        ['seed', 'Seed'],
+        ['strength', 'Strength'],
+      ]) {
+        if (obj[k] !== undefined) {
+          parameters.push({ key: label, value: String(obj[k]), sourceKey: t.key });
+        }
+      }
+      return buildAiInfo({
+        generator: 'NovelAI',
+        kind: 'generated',
+        sourceKeys: [t.key],
+        prompts,
+        characters,
+        models: [],
+        parameters,
+        passes: [],
