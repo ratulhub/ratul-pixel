@@ -623,3 +623,20 @@ function parseJsonGenerators(tags: MetadataTag[]): AiGenerationInfo | null {
       const models: AiModelRef[] = [];
       const modelObj = obj.model as { model_name?: string; name?: string; hash?: string } | undefined;
       if (modelObj?.model_name || modelObj?.name) {
+        models.push({
+          kind: 'checkpoint',
+          name: modelObj.model_name ?? modelObj.name ?? '',
+          hash: modelObj.hash,
+          sourceKey: t.key,
+        });
+      }
+      const parameters: AiParameter[] = [];
+      for (const [k, label] of [
+        ['scheduler', 'Scheduler'],
+        ['steps', 'Steps'],
+        ['cfg_scale', 'CFG scale'],
+        ['seed', 'Seed'],
+      ]) {
+        if (obj[k] !== undefined) parameters.push({ key: label, value: String(obj[k]), sourceKey: t.key });
+      }
+      if (obj.width && obj.height) {
