@@ -657,3 +657,20 @@ function parseJsonGenerators(tags: MetadataTag[]): AiGenerationInfo | null {
       });
     }
 
+    // Fooocus JSON
+    if ('base_model' in obj && ('guidance_scale' in obj || 'sharpness' in obj)) {
+      const prompts: AiPrompt[] = [];
+      if (typeof obj.prompt === 'string') {
+        prompts.push({ role: 'positive', label: 'Prompt', text: obj.prompt, sourceKey: t.key });
+      }
+      if (typeof obj.negative_prompt === 'string' && obj.negative_prompt) {
+        prompts.push({ role: 'negative', label: 'Negative prompt', text: obj.negative_prompt, sourceKey: t.key });
+      }
+      const models: AiModelRef[] = [];
+      if (typeof obj.base_model === 'string') {
+        models.push({ kind: 'checkpoint', name: obj.base_model, hash: typeof obj.base_model_hash === 'string' ? obj.base_model_hash : undefined, sourceKey: t.key });
+      }
+      const parameters: AiParameter[] = [];
+      for (const [k, label] of [
+        ['sampler', 'Sampler'],
+        ['scheduler', 'Scheduler'],
