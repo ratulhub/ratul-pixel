@@ -674,3 +674,20 @@ function parseJsonGenerators(tags: MetadataTag[]): AiGenerationInfo | null {
       for (const [k, label] of [
         ['sampler', 'Sampler'],
         ['scheduler', 'Scheduler'],
+        ['steps', 'Steps'],
+        ['guidance_scale', 'CFG scale'],
+        ['sharpness', 'Sharpness'],
+        ['seed', 'Seed'],
+        ['resolution', 'Size'],
+      ]) {
+        if (obj[k] !== undefined) parameters.push({ key: label, value: String(obj[k]), sourceKey: t.key });
+      }
+      return buildAiInfo({
+        generator: 'Fooocus',
+        version: typeof obj.version === 'string' ? obj.version : undefined,
+        kind: 'generated',
+        sourceKeys: [t.key],
+        prompts,
+        characters: [],
+        models,
+        parameters,
