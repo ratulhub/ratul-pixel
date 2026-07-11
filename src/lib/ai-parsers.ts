@@ -707,3 +707,20 @@ function parseJsonGenerators(tags: MetadataTag[]): AiGenerationInfo | null {
       if (typeof obj.model === 'string') models.push({ kind: 'checkpoint', name: obj.model, sourceKey: t.key });
       const parameters: AiParameter[] = [];
       for (const [k, label] of [
+        ['sampler', 'Sampler'],
+        ['steps', 'Steps'],
+        ['scale', 'CFG scale'],
+        ['seed', 'Seed'],
+        ['size', 'Size'],
+      ]) {
+        if (obj[k] !== undefined) parameters.push({ key: label, value: String(obj[k]), sourceKey: t.key });
+      }
+      return buildAiInfo({
+        generator: 'Draw Things',
+        kind: 'generated',
+        sourceKeys: [t.key],
+        prompts,
+        characters: [],
+        models,
+        parameters,
+        passes: [],
