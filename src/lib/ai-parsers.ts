@@ -691,3 +691,19 @@ function parseJsonGenerators(tags: MetadataTag[]): AiGenerationInfo | null {
         characters: [],
         models,
         parameters,
+        passes: [],
+        provenance: [],
+        warnings: [],
+      });
+    }
+
+    // Draw Things
+    if (typeof obj.c === 'string' && ('sampler' in obj || 'scale' in obj || 'model' in obj)) {
+      const prompts: AiPrompt[] = [{ role: 'positive', label: 'Prompt', text: obj.c, sourceKey: t.key }];
+      if (typeof obj.uc === 'string' && obj.uc) {
+        prompts.push({ role: 'negative', label: 'Negative prompt', text: obj.uc, sourceKey: t.key });
+      }
+      const models: AiModelRef[] = [];
+      if (typeof obj.model === 'string') models.push({ kind: 'checkpoint', name: obj.model, sourceKey: t.key });
+      const parameters: AiParameter[] = [];
+      for (const [k, label] of [
