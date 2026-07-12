@@ -758,3 +758,20 @@ function parseJsonGenerators(tags: MetadataTag[]): AiGenerationInfo | null {
 
   // Midjourney detection in Description or Comment
   if (commentTag && /\bJob ID:\s*[0-9a-f-]{8,}/i.test(commentTag.value)) {
+    const text = commentTag.value;
+    const jobMatch = text.match(/\bJob ID:\s*([0-9a-f-]+)/i);
+    const promptPart = text.replace(/\s*Job ID:[\s\S]*$/i, '').trim();
+    const versionMatch = promptPart.match(/--v\s+([0-9.]+)/i);
+    const arMatch = promptPart.match(/--ar\s+([0-9:]+)/i);
+    const stylizeMatch = promptPart.match(/--s(?:tylize)?\s+(\d+)/i);
+    const parameters: AiParameter[] = [];
+    if (versionMatch) parameters.push({ key: 'Model version', value: `v${versionMatch[1]}`, sourceKey: commentTag.key });
+    if (arMatch) parameters.push({ key: 'Aspect ratio', value: arMatch[1], sourceKey: commentTag.key });
+    if (stylizeMatch) parameters.push({ key: 'Stylize', value: stylizeMatch[1], sourceKey: commentTag.key });
+    if (jobMatch) parameters.push({ key: 'Job ID', value: jobMatch[1], sourceKey: commentTag.key });
+
+    return buildAiInfo({
+      generator: 'Midjourney',
+      version: versionMatch ? `v${versionMatch[1]}` : undefined,
+      kind: 'generated',
+      sourceKeys: [commentTag.key],
