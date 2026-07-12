@@ -741,3 +741,20 @@ function parseJsonGenerators(tags: MetadataTag[]): AiGenerationInfo | null {
         kind: 'generated',
         sourceKeys: [t.key],
         prompts,
+        characters: [],
+        models: [{ kind: 'checkpoint', name: obj.use_stable_diffusion_model, sourceKey: t.key }],
+        parameters: [
+          ...(obj.sampler_name ? [{ key: 'Sampler', value: String(obj.sampler_name), sourceKey: t.key }] : []),
+          ...(obj.num_inference_steps ? [{ key: 'Steps', value: String(obj.num_inference_steps), sourceKey: t.key }] : []),
+          ...(obj.guidance_scale ? [{ key: 'CFG scale', value: String(obj.guidance_scale), sourceKey: t.key }] : []),
+          ...(obj.seed !== undefined ? [{ key: 'Seed', value: String(obj.seed), sourceKey: t.key }] : []),
+        ],
+        passes: [],
+        provenance: [],
+        warnings: [],
+      });
+    }
+  }
+
+  // Midjourney detection in Description or Comment
+  if (commentTag && /\bJob ID:\s*[0-9a-f-]{8,}/i.test(commentTag.value)) {
