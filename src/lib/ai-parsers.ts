@@ -724,3 +724,20 @@ function parseJsonGenerators(tags: MetadataTag[]): AiGenerationInfo | null {
         models,
         parameters,
         passes: [],
+        provenance: [],
+        warnings: [],
+      });
+    }
+
+    // Easy Diffusion
+    if (typeof obj.use_stable_diffusion_model === 'string') {
+      const prompts: AiPrompt[] = [];
+      if (typeof obj.prompt === 'string') prompts.push({ role: 'positive', label: 'Prompt', text: obj.prompt, sourceKey: t.key });
+      if (typeof obj.negative_prompt === 'string' && obj.negative_prompt) {
+        prompts.push({ role: 'negative', label: 'Negative prompt', text: obj.negative_prompt, sourceKey: t.key });
+      }
+      return buildAiInfo({
+        generator: 'Easy Diffusion',
+        kind: 'generated',
+        sourceKeys: [t.key],
+        prompts,
