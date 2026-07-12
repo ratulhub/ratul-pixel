@@ -775,3 +775,20 @@ function parseJsonGenerators(tags: MetadataTag[]): AiGenerationInfo | null {
       version: versionMatch ? `v${versionMatch[1]}` : undefined,
       kind: 'generated',
       sourceKeys: [commentTag.key],
+      prompts: [{ role: 'positive', label: 'Prompt', text: promptPart, sourceKey: commentTag.key }],
+      characters: [],
+      models: [],
+      parameters,
+      passes: [],
+      provenance: [],
+      warnings: [],
+    });
+  }
+
+  return null;
+}
+
+function parseProvenance(
+  tags: MetadataTag[],
+  c2paDetected: boolean,
+  c2paStrings: string[]
