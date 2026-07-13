@@ -792,3 +792,20 @@ function parseProvenance(
   tags: MetadataTag[],
   c2paDetected: boolean,
   c2paStrings: string[]
+): { sections: AiProvenanceSection[]; kind: AiKind; sourceKeys: string[]; generator?: string } {
+  const sections: AiProvenanceSection[] = [];
+  const sourceKeys: string[] = [];
+  let kind: AiKind = 'none';
+  let generator: string | undefined;
+
+  // 1. C2PA Content Credentials
+  const c2paTag = tags.find((t) => t.group === 'JUMBF' || t.tagName.toLowerCase().includes('c2pa'));
+  if (c2paDetected || c2paTag) {
+    const rows: { label: string; value: string; sourceKey?: string }[] = [
+      { label: 'Signature status', value: 'Not verified (browser inspection does not verify cryptographic C2PA chains)', sourceKey: c2paTag?.key },
+    ];
+    const joined = c2paStrings.join(' ');
+    const genMatch =
+      c2paStrings.find((s) => /Adobe|OpenAI|Google|Microsoft|Midjourney|Firefly|DALL-E|Imagen|Leica|Sony|Nikon/i.test(s)) ??
+      c2paStrings.find((s) => s.includes('c2pa.'));
+    if (genMatch) {
