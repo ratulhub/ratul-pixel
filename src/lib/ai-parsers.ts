@@ -809,3 +809,20 @@ function parseProvenance(
       c2paStrings.find((s) => /Adobe|OpenAI|Google|Microsoft|Midjourney|Firefly|DALL-E|Imagen|Leica|Sony|Nikon/i.test(s)) ??
       c2paStrings.find((s) => s.includes('c2pa.'));
     if (genMatch) {
+      generator = genMatch.slice(0, 60);
+      rows.push({ label: 'Claim generator', value: generator, sourceKey: c2paTag?.key });
+    }
+    if (/trainedAlgorithmicMedia/i.test(joined)) {
+      kind = 'generated';
+      rows.push({ label: 'Declared source', value: 'Trained algorithmic media (AI-generated)', sourceKey: c2paTag?.key });
+    } else if (/compositeWithTrainedAlgorithmicMedia/i.test(joined)) {
+      kind = 'edited-with-ai';
+      rows.push({ label: 'Declared source', value: 'Composite with trained algorithmic media', sourceKey: c2paTag?.key });
+    }
+    if (c2paTag) sourceKeys.push(c2paTag.key);
+    sections.push({
+      title: 'Content Credentials (C2PA)',
+      badge: 'Not verified',
+      rows,
+      sourceKey: c2paTag?.key,
+    });
