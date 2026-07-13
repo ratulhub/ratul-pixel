@@ -843,3 +843,20 @@ function parseProvenance(
     } else if (/digitalCapture/i.test(val)) {
       if (kind === 'none') kind = 'captured';
       meaning = 'Original digital camera capture';
+    }
+    sections.push({
+      title: 'IPTC Digital Source Type',
+      rows: [
+        { label: 'Classification', value: meaning, sourceKey: dstTag.key },
+        { label: 'URI / Code', value: val, sourceKey: dstTag.key },
+      ],
+      sourceKey: dstTag.key,
+    });
+  }
+
+  // 3. AI Training & Data Mining Signals (PLUS / TDMRep / XMP)
+  const trainingTags = tags.filter((t) =>
+    /datamining|reservation|aigc|ai_training|robots/i.test(t.tagName)
+  );
+  if (trainingTags.length > 0) {
+    const rows = trainingTags.map((t) => {
