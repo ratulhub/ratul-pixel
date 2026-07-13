@@ -826,3 +826,20 @@ function parseProvenance(
       rows,
       sourceKey: c2paTag?.key,
     });
+  }
+
+  // 2. IPTC Digital Source Type
+  const dstTag = tags.find((t) => t.tagName.toLowerCase() === 'digitalsourcetype');
+  if (dstTag) {
+    sourceKeys.push(dstTag.key);
+    const val = dstTag.value;
+    let meaning = val;
+    if (/trainedAlgorithmicMedia/i.test(val)) {
+      kind = 'generated';
+      meaning = 'Trained algorithmic media (AI-generated)';
+    } else if (/compositeWithTrainedAlgorithmicMedia/i.test(val)) {
+      if (kind !== 'generated') kind = 'edited-with-ai';
+      meaning = 'Composite with trained algorithmic media (AI-assisted)';
+    } else if (/digitalCapture/i.test(val)) {
+      if (kind === 'none') kind = 'captured';
+      meaning = 'Original digital camera capture';
