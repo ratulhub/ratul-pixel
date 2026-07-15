@@ -893,3 +893,20 @@ function buildAiInfo(input: Omit<AiGenerationInfo, 'syntheticRows'>): AiGenerati
       sourceKey: p.sourceKey,
     });
   }
+
+  for (const m of input.models) {
+    const label = m.kind === 'checkpoint' ? 'Model' : m.kind.toUpperCase();
+    const detail = [m.name, m.weight ? `weight ${m.weight}` : '', m.hash ? `hash ${m.hash}` : '']
+      .filter(Boolean)
+      .join(', ');
+    syntheticRows.push({
+      key: `AI:${label}_${m.name}`,
+      name: label,
+      value: detail,
+      fieldKind: 'model',
+      sourceKey: m.sourceKey,
+    });
+  }
+
+  for (const param of input.parameters) {
+    syntheticRows.push({
