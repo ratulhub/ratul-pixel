@@ -860,3 +860,19 @@ function parseProvenance(
   );
   if (trainingTags.length > 0) {
     const rows = trainingTags.map((t) => {
+      sourceKeys.push(t.key);
+      return { label: t.name, value: t.value, sourceKey: t.key };
+    });
+    sections.push({
+      title: 'AI training & rights signals',
+      rows,
+      sourceKey: trainingTags[0].key,
+    });
+  }
+
+  return { sections, kind, sourceKeys, generator };
+}
+
+function buildAiInfo(input: Omit<AiGenerationInfo, 'syntheticRows'>): AiGenerationInfo {
+  const syntheticRows: AiSyntheticRow[] = [];
+
