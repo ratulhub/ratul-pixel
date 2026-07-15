@@ -876,3 +876,20 @@ function parseProvenance(
 function buildAiInfo(input: Omit<AiGenerationInfo, 'syntheticRows'>): AiGenerationInfo {
   const syntheticRows: AiSyntheticRow[] = [];
 
+  syntheticRows.push({
+    key: 'AI:Generator',
+    name: 'Generator',
+    value: input.version ? `${input.generator} ${input.version}` : input.generator,
+    fieldKind: 'general',
+    sourceKey: input.sourceKeys[0],
+  });
+
+  for (const p of input.prompts) {
+    syntheticRows.push({
+      key: `AI:${p.label.replace(/\s+/g, '')}`,
+      name: p.label,
+      value: p.text,
+      fieldKind: 'prompt',
+      sourceKey: p.sourceKey,
+    });
+  }
