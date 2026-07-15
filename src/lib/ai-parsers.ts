@@ -910,3 +910,20 @@ function buildAiInfo(input: Omit<AiGenerationInfo, 'syntheticRows'>): AiGenerati
 
   for (const param of input.parameters) {
     syntheticRows.push({
+      key: `AI:${param.key.replace(/\s+/g, '')}`,
+      name: param.key,
+      value: param.value,
+      fieldKind: 'parameter',
+      sourceKey: param.sourceKey,
+    });
+  }
+
+  if (input.workflow) {
+    syntheticRows.push({
+      key: 'AI:Workflow',
+      name: 'Workflow graph',
+      value: `${input.workflow.nodeCount} nodes, ${input.workflow.samplerCount} samplers, ${input.workflow.modelCount} models (${(input.workflow.jsonBytes / 1024).toFixed(1)} KB)`,
+      fieldKind: 'workflow',
+      sourceKey: input.workflow.sourceKey,
+    });
+  }
