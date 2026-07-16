@@ -944,3 +944,20 @@ function buildAiInfo(input: Omit<AiGenerationInfo, 'syntheticRows'>): AiGenerati
 }
 
 export function extractAiMetadata(
+  tags: MetadataTag[],
+  c2paDetected: boolean,
+  c2paStrings: string[]
+): AiGenerationInfo | null {
+  const provenance = parseProvenance(tags, c2paDetected, c2paStrings);
+
+  // Try ComfyUI first
+  let info = parseComfyUi(tags);
+
+  // Try JSON-based generators (SwarmUI, NovelAI, InvokeAI, Fooocus, Draw Things, Easy Diffusion, Midjourney)
+  if (!info) {
+    info = parseJsonGenerators(tags);
+  }
+
+  // Try AUTOMATIC1111 / Forge infotext
+  if (!info) {
+    const candidates = [
