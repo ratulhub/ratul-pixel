@@ -927,3 +927,20 @@ function buildAiInfo(input: Omit<AiGenerationInfo, 'syntheticRows'>): AiGenerati
       sourceKey: input.workflow.sourceKey,
     });
   }
+
+  for (const sec of input.provenance) {
+    for (const r of sec.rows) {
+      syntheticRows.push({
+        key: `AI:Provenance_${r.label.replace(/\s+/g, '')}`,
+        name: r.label,
+        value: r.value,
+        fieldKind: 'provenance',
+        sourceKey: r.sourceKey,
+      });
+    }
+  }
+
+  return { ...input, syntheticRows };
+}
+
+export function extractAiMetadata(
