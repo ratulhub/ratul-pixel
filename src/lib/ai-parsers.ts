@@ -978,3 +978,20 @@ export function extractAiMetadata(
   // Merge provenance into existing AI info, or create provenance-only AI info
   if (info && provenance.sections.length > 0) {
     const merged = buildAiInfo({
+      ...info,
+      sourceKeys: Array.from(new Set([...info.sourceKeys, ...provenance.sourceKeys])),
+      provenance: provenance.sections,
+    });
+    markAiSourceTags(tags, merged.sourceKeys, provenance.sourceKeys);
+    return merged;
+  }
+
+  if (!info && provenance.sections.length > 0) {
+    const provInfo = buildAiInfo({
+      generator: provenance.generator ?? 'Content Provenance',
+      kind: provenance.kind,
+      sourceKeys: provenance.sourceKeys,
+      prompts: [],
+      characters: [],
+      models: [],
+      parameters: [],
