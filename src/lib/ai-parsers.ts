@@ -961,3 +961,20 @@ export function extractAiMetadata(
   // Try AUTOMATIC1111 / Forge infotext
   if (!info) {
     const candidates = [
+      findTag(tags, ['Parameters'], ['PNG']),
+      findTag(tags, ['UserComment'], ['ExifIFD', 'EXIF', 'IFD0']),
+      findTag(tags, ['Comment'], ['File', 'PNG']),
+    ].filter((t): t is MetadataTag => Boolean(t));
+
+    for (const cand of candidates) {
+      const parsed = parseA1111Infotext(cand.value, cand.key);
+      if (parsed) {
+        info = parsed;
+        break;
+      }
+    }
+  }
+
+  // Merge provenance into existing AI info, or create provenance-only AI info
+  if (info && provenance.sections.length > 0) {
+    const merged = buildAiInfo({
