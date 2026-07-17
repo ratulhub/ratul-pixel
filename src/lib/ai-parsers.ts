@@ -995,3 +995,20 @@ export function extractAiMetadata(
       characters: [],
       models: [],
       parameters: [],
+      passes: [],
+      provenance: provenance.sections,
+      warnings: [],
+    });
+    markAiSourceTags(tags, provInfo.sourceKeys, provenance.sourceKeys);
+    return provInfo;
+  }
+
+  if (info) {
+    markAiSourceTags(tags, info.sourceKeys, []);
+  }
+
+  return info;
+}
+
+function markAiSourceTags(
+  tags: MetadataTag[],
