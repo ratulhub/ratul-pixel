@@ -1029,3 +1029,19 @@ export function formatAiAsA1111Text(info: AiGenerationInfo): string {
   const lines: string[] = [];
   if (pos) lines.push(pos);
   if (neg) lines.push(`Negative prompt: ${neg}`);
+
+  const pairs: string[] = [];
+  for (const p of info.parameters) {
+    pairs.push(`${p.key}: ${p.value}`);
+  }
+  const checkpoint = info.models.find((m) => m.kind === 'checkpoint');
+  if (checkpoint) {
+    pairs.push(`Model: ${checkpoint.name}`);
+    if (checkpoint.hash) pairs.push(`Model hash: ${checkpoint.hash}`);
+  }
+  if (info.generator) {
+    pairs.push(`Generator: ${info.version ? `${info.generator} ${info.version}` : info.generator}`);
+  }
+  if (pairs.length > 0) lines.push(pairs.join(', '));
+  return lines.join('\n');
+}
