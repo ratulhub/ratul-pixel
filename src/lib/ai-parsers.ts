@@ -1012,3 +1012,20 @@ export function extractAiMetadata(
 
 function markAiSourceTags(
   tags: MetadataTag[],
+  aiSourceKeys: string[],
+  provenanceKeys: string[]
+): void {
+  const aiSet = new Set(aiSourceKeys);
+  const provSet = new Set(provenanceKeys);
+  for (const t of tags) {
+    if (aiSet.has(t.key)) t.isAiSource = true;
+    if (provSet.has(t.key)) t.isAiProvenance = true;
+  }
+}
+
+export function formatAiAsA1111Text(info: AiGenerationInfo): string {
+  const pos = info.prompts.find((p) => p.role === 'positive')?.text ?? '';
+  const neg = info.prompts.find((p) => p.role === 'negative')?.text ?? '';
+  const lines: string[] = [];
+  if (pos) lines.push(pos);
+  if (neg) lines.push(`Negative prompt: ${neg}`);
