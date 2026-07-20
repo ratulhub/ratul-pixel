@@ -71,3 +71,16 @@ const KNOWN_TAG_IDS: Record<string, string> = {
   GPSLongitude: '0x0004',
   GPSAltitudeRef: '0x0005',
   GPSAltitude: '0x0006',
+  GPSTimeStamp: '0x0007',
+  GPSDateStamp: '0x001d',
+  GPSMapDatum: '0x0012',
+};
+
+const READONLY_GROUPS = new Set(['File', 'Composite', 'JUMBF', 'ICC_Profile', 'JFIF']);
+
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
