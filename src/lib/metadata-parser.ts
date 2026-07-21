@@ -120,3 +120,16 @@ function stringifyValue(val: unknown, tagName: string): { display: string; raw: 
     }
     if (u8.length <= 32 && Array.from(u8).every((b) => b >= 32 && b <= 126)) {
       const txt = new TextDecoder('latin1').decode(u8);
+      return { display: txt, raw: txt, format: 'string', isBinary: false };
+    }
+    return {
+      display: `(Binary data ${u8.length} bytes)`,
+      raw: `${u8.length} bytes`,
+      format: 'binary',
+      isBinary: true,
+      binaryData: u8,
+    };
+  }
+  if (val instanceof Date) {
+    const s = formatDateValue(val);
+    return { display: s, raw: s, format: 'datetime', isBinary: false };
