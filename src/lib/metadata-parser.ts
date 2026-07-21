@@ -84,3 +84,15 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+function formatShutter(sec: number): string {
+  if (!Number.isFinite(sec) || sec <= 0) return String(sec);
+  if (sec >= 1) return `${Number(sec.toFixed(2))} s`;
+  const denom = Math.round(1 / sec);
+  return `1/${denom} s`;
+}
+
+function formatDateValue(v: unknown): string {
+  if (v instanceof Date && !Number.isNaN(v.getTime())) {
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${v.getFullYear()}:${pad(v.getMonth() + 1)}:${pad(v.getDate())} ${pad(v.getHours())}:${pad(v.getMinutes())}:${pad(v.getSeconds())}`;
+  }
