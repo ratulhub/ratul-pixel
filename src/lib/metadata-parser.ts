@@ -108,3 +108,15 @@ function stringifyValue(val: unknown, tagName: string): { display: string; raw: 
     // Decode UserComment if ASCII/Unicode
     if (tagName === 'UserComment' && u8.length > 8) {
       const prefix = new TextDecoder('latin1').decode(u8.subarray(0, 8));
+      if (prefix.startsWith('ASCII')) {
+        const txt = new TextDecoder('utf-8').decode(u8.subarray(8)).replace(/\0+$/, '');
+        return { display: txt, raw: txt, format: 'string', isBinary: false };
+      }
+      if (prefix.startsWith('UNICODE')) {
+        const body = u8.subarray(8);
+        const txt = decodeUtf16Auto(body).replace(/\0+$/, '');
+        return { display: txt, raw: txt, format: 'string', isBinary: false };
+      }
+    }
+    if (u8.length <= 32 && Array.from(u8).every((b) => b >= 32 && b <= 126)) {
+      const txt = new TextDecoder('latin1').decode(u8);
