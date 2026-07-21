@@ -96,3 +96,15 @@ function formatDateValue(v: unknown): string {
     const pad = (n: number) => String(n).padStart(2, '0');
     return `${v.getFullYear()}:${pad(v.getMonth() + 1)}:${pad(v.getDate())} ${pad(v.getHours())}:${pad(v.getMinutes())}:${pad(v.getSeconds())}`;
   }
+  return String(v);
+}
+
+function stringifyValue(val: unknown, tagName: string): { display: string; raw: string; format: string; isBinary: boolean; binaryData?: Uint8Array } {
+  if (val === null || val === undefined) {
+    return { display: '', raw: '', format: 'undef', isBinary: false };
+  }
+  if (val instanceof Uint8Array || ArrayBuffer.isView(val)) {
+    const u8 = val instanceof Uint8Array ? val : new Uint8Array(val.buffer, val.byteOffset, val.byteLength);
+    // Decode UserComment if ASCII/Unicode
+    if (tagName === 'UserComment' && u8.length > 8) {
+      const prefix = new TextDecoder('latin1').decode(u8.subarray(0, 8));
