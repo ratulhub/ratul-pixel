@@ -182,3 +182,15 @@ function decodeUtf16Auto(bytes: Uint8Array): string {
     if (bytes[i] === 0) {
       if (i % 2 === 0) zerosEven++;
       else zerosOdd++;
+    }
+  }
+  const encoding = zerosEven > zerosOdd ? 'utf-16be' : 'utf-16le';
+  try {
+    return new TextDecoder(encoding).decode(bytes);
+  } catch {
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+}
+
+function mapExifrSegmentToGroup(segKey: string): string {
+  switch (segKey.toLowerCase()) {
