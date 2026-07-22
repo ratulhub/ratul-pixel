@@ -157,3 +157,16 @@ function stringifyValue(val: unknown, tagName: string): { display: string; raw: 
     }
     if (tagName === 'GPSAltitude') {
       return { display: `${Number(val.toFixed(1))} m`, raw: String(val), format: 'rational64u', isBinary: false };
+    }
+    return {
+      display: Number.isInteger(val) ? String(val) : String(Number(val.toFixed(6))),
+      raw: String(val),
+      format: Number.isInteger(val) ? 'int32' : 'float',
+      isBinary: false,
+    };
+  }
+  if (typeof val === 'object') {
+    const json = JSON.stringify(val);
+    return { display: json, raw: json, format: 'json', isBinary: false };
+  }
+  const s = String(val).replace(/\0+$/, '');
