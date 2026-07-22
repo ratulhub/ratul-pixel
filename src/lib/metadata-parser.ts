@@ -145,3 +145,15 @@ function stringifyValue(val: unknown, tagName: string): { display: string; raw: 
     if (tagName === 'FNumber') {
       return { display: `f/${Number(val.toFixed(1))}`, raw: String(val), format: 'rational64u', isBinary: false };
     }
+    if (tagName === 'FocalLength') {
+      return { display: `${Number(val.toFixed(1))} mm`, raw: String(val), format: 'rational64u', isBinary: false };
+    }
+    if (tagName === 'FocalLengthIn35mmFormat') {
+      return { display: `${Math.round(val)} mm`, raw: String(val), format: 'int16u', isBinary: false };
+    }
+    if (tagName === 'ExposureCompensation' || tagName === 'ExposureBiasValue') {
+      const sign = val > 0 ? '+' : '';
+      return { display: `${sign}${Number(val.toFixed(2))} EV`, raw: String(val), format: 'rational64s', isBinary: false };
+    }
+    if (tagName === 'GPSAltitude') {
+      return { display: `${Number(val.toFixed(1))} m`, raw: String(val), format: 'rational64u', isBinary: false };
