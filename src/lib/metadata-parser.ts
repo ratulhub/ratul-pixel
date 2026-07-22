@@ -133,3 +133,15 @@ function stringifyValue(val: unknown, tagName: string): { display: string; raw: 
   if (val instanceof Date) {
     const s = formatDateValue(val);
     return { display: s, raw: s, format: 'datetime', isBinary: false };
+  }
+  if (Array.isArray(val)) {
+    const raw = val.map((x) => (typeof x === 'number' ? Number(x.toFixed(4)) : String(x))).join(', ');
+    return { display: raw, raw, format: 'array', isBinary: false };
+  }
+  if (typeof val === 'number') {
+    if (tagName === 'ExposureTime') {
+      return { display: formatShutter(val), raw: String(val), format: 'rational64u', isBinary: false };
+    }
+    if (tagName === 'FNumber') {
+      return { display: `f/${Number(val.toFixed(1))}`, raw: String(val), format: 'rational64u', isBinary: false };
+    }
