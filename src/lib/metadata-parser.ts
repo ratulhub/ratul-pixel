@@ -170,3 +170,15 @@ function stringifyValue(val: unknown, tagName: string): { display: string; raw: 
     return { display: json, raw: json, format: 'json', isBinary: false };
   }
   const s = String(val).replace(/\0+$/, '');
+  return { display: s, raw: s, format: 'string', isBinary: false };
+}
+
+function decodeUtf16Auto(bytes: Uint8Array): string {
+  // Check whether big-endian or little-endian UTF-16
+  let zerosEven = 0;
+  let zerosOdd = 0;
+  const sampleLen = Math.min(bytes.length, 64);
+  for (let i = 0; i < sampleLen; i++) {
+    if (bytes[i] === 0) {
+      if (i % 2 === 0) zerosEven++;
+      else zerosOdd++;
