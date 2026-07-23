@@ -194,3 +194,15 @@ function decodeUtf16Auto(bytes: Uint8Array): string {
 
 function mapExifrSegmentToGroup(segKey: string): string {
   switch (segKey.toLowerCase()) {
+    case 'ifd0':
+      return 'IFD0';
+    case 'ifd1':
+      return 'IFD1';
+    case 'exif':
+      return 'ExifIFD';
+    case 'gps':
+      return 'GPS';
+    case 'interop':
+      return 'InteropIFD';
+    case 'iptc':
+      return 'IPTC';
