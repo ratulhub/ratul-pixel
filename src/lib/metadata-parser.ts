@@ -219,3 +219,15 @@ function mapExifrSegmentToGroup(segKey: string): string {
       return 'MakerNotes';
     default:
       return segKey.toUpperCase();
+  }
+}
+
+function formatGpsCoord(value: number, posRef: string, negRef: string): string {
+  const ref = value >= 0 ? posRef : negRef;
+  const abs = Math.abs(value);
+  const deg = Math.floor(abs);
+  const minFloat = (abs - deg) * 60;
+  const min = Math.floor(minFloat);
+  const sec = ((minFloat - min) * 60).toFixed(2);
+  return `${deg}° ${min}' ${sec}" ${ref}`;
+}
