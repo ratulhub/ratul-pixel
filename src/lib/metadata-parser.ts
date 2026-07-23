@@ -231,3 +231,15 @@ function formatGpsCoord(value: number, posRef: string, negRef: string): string {
   const sec = ((minFloat - min) * 60).toFixed(2);
   return `${deg}° ${min}' ${sec}" ${ref}`;
 }
+
+async function getImageDimensions(blobUrl: string): Promise<{ width: number; height: number }> {
+  return new Promise((resolve) => {
+    if (typeof window === 'undefined') {
+      resolve({ width: 0, height: 0 });
+      return;
+    }
+    const img = new Image();
+    img.onload = () => resolve({ width: img.naturalWidth, height: img.naturalHeight });
+    img.onerror = () => resolve({ width: 0, height: 0 });
+    img.src = blobUrl;
+  });
