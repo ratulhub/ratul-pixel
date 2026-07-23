@@ -206,3 +206,16 @@ function mapExifrSegmentToGroup(segKey: string): string {
       return 'InteropIFD';
     case 'iptc':
       return 'IPTC';
+    case 'xmp':
+      return 'XMP';
+    case 'icc':
+      return 'ICC_Profile';
+    case 'jfif':
+      return 'JFIF';
+    case 'ihdr':
+      return 'PNG';
+    case 'makerNote':
+    case 'makernote':
+      return 'MakerNotes';
+    default:
+      return segKey.toUpperCase();
