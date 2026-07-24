@@ -293,3 +293,15 @@ export async function parseImageFile(
       isConverted: partial.isConverted ?? partial.value !== partial.rawValue,
       isAiSource: false,
       isAiProvenance: false,
+      sourceIndex: idx++,
+    });
+  };
+
+  // 1. File group tags
+  const ext = fileName.includes('.') ? fileName.split('.').pop()?.toUpperCase() ?? '' : binaryScan.format.toUpperCase();
+  pushTag({
+    group: 'File',
+    tagId: '----',
+    tagName: 'FileName',
+    name: 'File Name',
+    value: fileName,
