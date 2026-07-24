@@ -243,3 +243,16 @@ async function getImageDimensions(blobUrl: string): Promise<{ width: number; hei
     img.onerror = () => resolve({ width: 0, height: 0 });
     img.src = blobUrl;
   });
+}
+
+export async function parseImageFile(
+  fileName: string,
+  bytes: Uint8Array,
+  mimeType: string
+): Promise<MetadataDocument> {
+  const t0 = performance.now();
+  const warnings: string[] = [];
+  const binaryScan = scanBinaryMetadata(bytes);
+
+  const resolvedMime =
+    mimeType ||
