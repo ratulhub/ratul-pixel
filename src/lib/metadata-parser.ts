@@ -268,3 +268,15 @@ export async function parseImageFile(
 
   const safeBytes = new Uint8Array(bytes.byteLength);
   safeBytes.set(bytes);
+  const blob = new Blob([safeBytes], { type: resolvedMime });
+  const previewUrl = URL.createObjectURL(blob);
+
+  let width = binaryScan.width;
+  let height = binaryScan.height;
+  if (!width || !height) {
+    const dims = await getImageDimensions(previewUrl);
+    width = dims.width;
+    height = dims.height;
+  }
+
+  const tags: MetadataTag[] = [];
