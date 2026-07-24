@@ -256,3 +256,15 @@ export async function parseImageFile(
 
   const resolvedMime =
     mimeType ||
+    (binaryScan.format === 'jpeg'
+      ? 'image/jpeg'
+      : binaryScan.format === 'png'
+      ? 'image/png'
+      : binaryScan.format === 'webp'
+      ? 'image/webp'
+      : binaryScan.format === 'gif'
+      ? 'image/gif'
+      : 'application/octet-stream');
+
+  const safeBytes = new Uint8Array(bytes.byteLength);
+  safeBytes.set(bytes);
