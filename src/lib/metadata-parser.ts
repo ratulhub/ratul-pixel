@@ -280,3 +280,16 @@ export async function parseImageFile(
   }
 
   const tags: MetadataTag[] = [];
+  const seenKeys = new Set<string>();
+  let idx = 1;
+
+  const pushTag = (partial: Omit<MetadataTag, 'key' | 'sourceIndex' | 'isConverted' | 'isAiSource' | 'isAiProvenance'> & { isConverted?: boolean }) => {
+    const key = `${partial.group}:${partial.tagName}`;
+    if (seenKeys.has(key)) return;
+    seenKeys.add(key);
+    tags.push({
+      ...partial,
+      key,
+      isConverted: partial.isConverted ?? partial.value !== partial.rawValue,
+      isAiSource: false,
+      isAiProvenance: false,
