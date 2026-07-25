@@ -305,3 +305,15 @@ export async function parseImageFile(
     tagName: 'FileName',
     name: 'File Name',
     value: fileName,
+    rawValue: fileName,
+    format: 'string',
+    isBinary: false,
+    isReadOnly: true,
+  });
+  pushTag({
+    group: 'File',
+    tagId: '----',
+    tagName: 'FileSize',
+    name: 'File Size',
+    value: formatBytes(bytes.byteLength),
+    rawValue: String(bytes.byteLength),
