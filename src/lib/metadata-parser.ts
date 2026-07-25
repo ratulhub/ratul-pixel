@@ -317,3 +317,15 @@ export async function parseImageFile(
     name: 'File Size',
     value: formatBytes(bytes.byteLength),
     rawValue: String(bytes.byteLength),
+    format: 'int64u',
+    isBinary: false,
+    isReadOnly: true,
+  });
+  pushTag({
+    group: 'File',
+    tagId: '----',
+    tagName: 'FileType',
+    name: 'File Type',
+    value: binaryScan.format !== 'other' ? binaryScan.format.toUpperCase() : ext || 'Unknown',
+    rawValue: binaryScan.format,
+    format: 'string',
