@@ -329,3 +329,16 @@ export async function parseImageFile(
     value: binaryScan.format !== 'other' ? binaryScan.format.toUpperCase() : ext || 'Unknown',
     rawValue: binaryScan.format,
     format: 'string',
+    isBinary: false,
+    isReadOnly: true,
+  });
+  pushTag({
+    group: 'File',
+    tagId: '----',
+    tagName: 'MIMEType',
+    name: 'MIME Type',
+    value: resolvedMime,
+    rawValue: resolvedMime,
+    format: 'string',
+    isBinary: false,
+    isReadOnly: true,
