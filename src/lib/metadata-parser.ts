@@ -379,3 +379,15 @@ export async function parseImageFile(
       gps: true,
       interop: true,
       iptc: true,
+      xmp: true,
+      icc: true,
+      jfif: true,
+      ihdr: true,
+      makerNote: true,
+      userComment: true,
+      translateKeys: true,
+      translateValues: true,
+      reviveValues: true,
+      mergeOutput: false,
+    });
+
