@@ -342,3 +342,15 @@ export async function parseImageFile(
     format: 'string',
     isBinary: false,
     isReadOnly: true,
+  });
+  if (width > 0 && height > 0) {
+    pushTag({
+      group: 'File',
+      tagId: '----',
+      tagName: 'ImageWidth',
+      name: 'Image Width',
+      value: `${width} px`,
+      rawValue: String(width),
+      format: 'int32u',
+      isBinary: false,
+      isReadOnly: true,
