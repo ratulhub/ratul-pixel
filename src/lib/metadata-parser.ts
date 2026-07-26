@@ -366,3 +366,16 @@ export async function parseImageFile(
       isBinary: false,
       isReadOnly: true,
     });
+  }
+
+  // 2. Exifr structured pass (translated + raw)
+  let gpsLat: number | undefined;
+  let gpsLon: number | undefined;
+  try {
+    const parsedSegments = await exifr.parse(safeBytes, {
+      tiff: true,
+      ifd1: false,
+      exif: true,
+      gps: true,
+      interop: true,
+      iptc: true,
