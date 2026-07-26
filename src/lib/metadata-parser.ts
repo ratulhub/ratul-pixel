@@ -354,3 +354,15 @@ export async function parseImageFile(
       format: 'int32u',
       isBinary: false,
       isReadOnly: true,
+    });
+    pushTag({
+      group: 'File',
+      tagId: '----',
+      tagName: 'ImageHeight',
+      name: 'Image Height',
+      value: `${height} px`,
+      rawValue: String(height),
+      format: 'int32u',
+      isBinary: false,
+      isReadOnly: true,
+    });
