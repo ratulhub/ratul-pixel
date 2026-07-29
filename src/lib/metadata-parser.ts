@@ -391,3 +391,15 @@ export async function parseImageFile(
       mergeOutput: false,
     });
 
+    const rawSegments = await exifr.parse(safeBytes, {
+      tiff: true,
+      ifd1: false,
+      exif: true,
+      gps: true,
+      interop: true,
+      iptc: true,
+      xmp: true,
+      icc: true,
+      jfif: true,
+      ihdr: true,
+      makerNote: true,
