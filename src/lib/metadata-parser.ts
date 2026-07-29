@@ -403,3 +403,15 @@ export async function parseImageFile(
       jfif: true,
       ihdr: true,
       makerNote: true,
+      userComment: true,
+      translateKeys: true,
+      translateValues: false,
+      reviveValues: false,
+      mergeOutput: false,
+    });
+
+    const gpsCoords = await exifr.gps(safeBytes).catch(() => null);
+    if (gpsCoords && Number.isFinite(gpsCoords.latitude) && Number.isFinite(gpsCoords.longitude)) {
+      gpsLat = gpsCoords.latitude;
+      gpsLon = gpsCoords.longitude;
+    }
