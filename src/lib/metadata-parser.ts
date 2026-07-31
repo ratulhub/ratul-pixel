@@ -428,3 +428,15 @@ export async function parseImageFile(
           if (!formatted.display) continue;
           const rawValObj = rawSeg[tagName];
           const rawFormatted =
+            rawValObj !== undefined && rawValObj !== null
+              ? stringifyValue(rawValObj, tagName).raw
+              : formatted.raw;
+
+          pushTag({
+            group,
+            tagId: KNOWN_TAG_IDS[tagName] ?? '----',
+            tagName,
+            name: formatCamelTag(tagName),
+            value: formatted.display,
+            rawValue: rawFormatted,
+            format: formatted.format,
