@@ -415,3 +415,16 @@ export async function parseImageFile(
       gpsLat = gpsCoords.latitude;
       gpsLon = gpsCoords.longitude;
     }
+
+    if (parsedSegments && typeof parsedSegments === 'object') {
+      for (const [segKey, segVal] of Object.entries(parsedSegments)) {
+        if (!segVal || typeof segVal !== 'object') continue;
+        const group = mapExifrSegmentToGroup(segKey);
+        const rawSeg = (rawSegments?.[segKey] ?? {}) as Record<string, unknown>;
+
+        for (const [tagName, val] of Object.entries(segVal as Record<string, unknown>)) {
+          if (val === undefined || val === null) continue;
+          const formatted = stringifyValue(val, tagName);
+          if (!formatted.display) continue;
+          const rawValObj = rawSeg[tagName];
+          const rawFormatted =
