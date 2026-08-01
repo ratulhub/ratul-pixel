@@ -465,3 +465,15 @@ export async function parseImageFile(
       format: chunk.format,
       isBinary: Boolean(chunk.isBinary),
       binaryData: chunk.binaryData,
+      isReadOnly: Boolean(chunk.isReadOnly),
+    });
+  }
+
+  // 4. Raw XMP XML extracted from binary segments
+  for (const xml of binaryScan.xmpStrings) {
+    const xmpChunks = extractXmpTagsFromXml(xml);
+    for (const chunk of xmpChunks) {
+      pushTag({
+        group: chunk.group,
+        tagId: chunk.tagId,
+        tagName: chunk.tagName,
