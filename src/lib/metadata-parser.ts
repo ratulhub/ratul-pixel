@@ -452,3 +452,16 @@ export async function parseImageFile(
       `Standard EXIF decoder skipped part of this file (${err instanceof Error ? err.message : 'unknown error'}).`
     );
   }
+
+  // 3. Binary chunks (PNG text/iTXt/zTXt, JPEG COM/APP11, WebP C2PA)
+  for (const chunk of binaryScan.chunks) {
+    pushTag({
+      group: chunk.group,
+      tagId: chunk.tagId,
+      tagName: chunk.tagName,
+      name: chunk.name,
+      value: chunk.value,
+      rawValue: chunk.rawValue,
+      format: chunk.format,
+      isBinary: Boolean(chunk.isBinary),
+      binaryData: chunk.binaryData,
