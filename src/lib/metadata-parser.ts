@@ -440,3 +440,15 @@ export async function parseImageFile(
             value: formatted.display,
             rawValue: rawFormatted,
             format: formatted.format,
+            isBinary: formatted.isBinary,
+            binaryData: formatted.binaryData,
+            isReadOnly: READONLY_GROUPS.has(group) || formatted.isBinary,
+          });
+        }
+      }
+    }
+  } catch (err) {
+    warnings.push(
+      `Standard EXIF decoder skipped part of this file (${err instanceof Error ? err.message : 'unknown error'}).`
+    );
+  }
