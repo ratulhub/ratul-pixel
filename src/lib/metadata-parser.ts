@@ -477,3 +477,15 @@ export async function parseImageFile(
         group: chunk.group,
         tagId: chunk.tagId,
         tagName: chunk.tagName,
+        name: chunk.name,
+        value: chunk.value,
+        rawValue: chunk.rawValue,
+        format: chunk.format,
+        isBinary: false,
+        isReadOnly: false,
+      });
+    }
+  }
+
+  // 5. Composite calculated tags
+  if (width > 0 && height > 0) {
