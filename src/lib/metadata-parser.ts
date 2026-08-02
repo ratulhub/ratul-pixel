@@ -514,3 +514,15 @@ export async function parseImageFile(
     });
   }
 
+  if (gpsLat !== undefined && gpsLon !== undefined) {
+    const display = `${formatGpsCoord(gpsLat, 'N', 'S')}, ${formatGpsCoord(gpsLon, 'E', 'W')}`;
+    const rawPos = `${gpsLat.toFixed(6)}, ${gpsLon.toFixed(6)}`;
+    pushTag({
+      group: 'Composite',
+      tagId: '----',
+      tagName: 'GPSPosition',
+      name: 'GPS Position',
+      value: display,
+      rawValue: rawPos,
+      format: 'string',
+      isBinary: false,
