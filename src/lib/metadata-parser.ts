@@ -501,3 +501,16 @@ export async function parseImageFile(
       isBinary: false,
       isReadOnly: true,
     });
+    pushTag({
+      group: 'Composite',
+      tagId: '----',
+      tagName: 'Megapixels',
+      name: 'Megapixels',
+      value: `${mp} MP`,
+      rawValue: mp,
+      format: 'float',
+      isBinary: false,
+      isReadOnly: true,
+    });
+  }
+
