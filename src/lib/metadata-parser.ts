@@ -489,3 +489,15 @@ export async function parseImageFile(
 
   // 5. Composite calculated tags
   if (width > 0 && height > 0) {
+    const mp = ((width * height) / 1_000_000).toFixed(2);
+    pushTag({
+      group: 'Composite',
+      tagId: '----',
+      tagName: 'ImageSize',
+      name: 'Image Size',
+      value: `${width}x${height}`,
+      rawValue: `${width}x${height}`,
+      format: 'string',
+      isBinary: false,
+      isReadOnly: true,
+    });
