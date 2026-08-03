@@ -526,3 +526,15 @@ export async function parseImageFile(
       rawValue: rawPos,
       format: 'string',
       isBinary: false,
+      isReadOnly: true,
+    });
+  }
+
+  // 6. AI generation & Provenance extraction
+  const aiInfo = extractAiMetadata(tags, binaryScan.c2paDetected, binaryScan.c2paStrings);
+
+  // 7. Build summary for Inspector
+  const findVal = (...names: string[]) => {
+    const lower = names.map((n) => n.toLowerCase());
+    return tags.find((t) => lower.includes(t.tagName.toLowerCase()))?.value;
+  };
