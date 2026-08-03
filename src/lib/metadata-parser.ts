@@ -538,3 +538,16 @@ export async function parseImageFile(
     const lower = names.map((n) => n.toLowerCase());
     return tags.find((t) => lower.includes(t.tagName.toLowerCase()))?.value;
   };
+
+  const make = findVal('Make');
+  const model = findVal('Model');
+  const camera =
+    make && model
+      ? model.toLowerCase().startsWith(make.toLowerCase())
+        ? model
+        : `${make} ${model}`
+      : model || make;
+
+  const summary: ImageSummary = {
+    camera,
+    lens: findVal('LensModel', 'Lens'),
