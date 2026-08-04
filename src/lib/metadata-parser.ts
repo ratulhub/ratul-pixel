@@ -551,3 +551,15 @@ export async function parseImageFile(
   const summary: ImageSummary = {
     camera,
     lens: findVal('LensModel', 'Lens'),
+    aperture: findVal('FNumber', 'ApertureValue'),
+    shutter: findVal('ExposureTime', 'ShutterSpeedValue'),
+    iso: findVal('ISO', 'ISOSpeedRatings') ? `ISO ${findVal('ISO', 'ISOSpeedRatings')}` : undefined,
+    focalLength: findVal('FocalLength'),
+    exposureBias: findVal('ExposureCompensation', 'ExposureBiasValue'),
+    dateTaken: findVal('DateTimeOriginal', 'CreateDate', 'ModifyDate', 'DateTime'),
+    colorSpace: findVal('ColorSpace', 'ProfileDescription', 'SRGBRendering'),
+    software: findVal('Software', 'CreatorTool'),
+    gps:
+      gpsLat !== undefined && gpsLon !== undefined
+        ? {
+            latitude: gpsLat,
