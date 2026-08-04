@@ -575,3 +575,15 @@ export async function parseImageFile(
     fileName,
     fileSize: bytes.byteLength,
     mimeType: resolvedMime,
+    format: binaryScan.format,
+    width,
+    height,
+    previewUrl,
+    originalBytes: safeBytes,
+    tags,
+    aiInfo,
+    summary,
+    parseTimeMs: Math.max(1, Math.round(performance.now() - t0)),
+    warnings,
+  };
+}
