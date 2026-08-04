@@ -563,3 +563,15 @@ export async function parseImageFile(
       gpsLat !== undefined && gpsLon !== undefined
         ? {
             latitude: gpsLat,
+            longitude: gpsLon,
+            display: `${formatGpsCoord(gpsLat, 'N', 'S')}, ${formatGpsCoord(gpsLon, 'E', 'W')}`,
+            altitude: findVal('GPSAltitude'),
+          }
+        : undefined,
+  };
+
+  return {
+    id: `${fileName}-${bytes.byteLength}-${Date.now()}`,
+    fileName,
+    fileSize: bytes.byteLength,
+    mimeType: resolvedMime,
