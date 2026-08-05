@@ -20,3 +20,15 @@ const GROUP_DESCRIPTIONS: Record<string, string> = {
   EXIF: 'Exchangeable image file metadata',
   GPS: 'Global positioning coordinates, altitude, and UTC timestamp',
   IPTC: 'Press, caption, credit, keywords, and digital source classification',
+  XMP: 'Extensible Metadata Platform (Adobe, Dublin Core, IPTC Extension, AI rights)',
+  PNG: 'PNG header, rendering intent, and embedded text chunks',
+  ICC_Profile: 'Embedded color space and ICC rendering profile',
+  JFIF: 'JPEG File Interchange Format density and resolution',
+  JUMBF: 'JPEG Universal Metadata Box Format (C2PA Content Credentials)',
+  MakerNotes: 'Manufacturer-specific camera tags',
+  Composite: 'Calculated fields derived from container and camera metadata',
+};
+
+const GROUP_ORDER = [
+  AI_GROUP_NAME,
+  'File',
