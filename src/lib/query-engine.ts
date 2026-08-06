@@ -55,3 +55,14 @@ export function emptyStagedEdits(): StagedEdits {
     removeAi: false,
     stripAll: false,
   };
+}
+
+export function countStagedChanges(edits: StagedEdits): number {
+  let n =
+    Object.keys(edits.editedValues).length +
+    edits.deletedKeys.length +
+    edits.addedTags.length;
+  if (edits.removeGps) n++;
+  if (edits.removeAi) n++;
+  if (edits.stripAll) n++;
+  return n;
