@@ -43,3 +43,15 @@ const GROUP_ORDER = [
   'ICC_Profile',
   'JFIF',
   'MakerNotes',
+  'Composite',
+];
+
+export function emptyStagedEdits(): StagedEdits {
+  return {
+    editedValues: {},
+    deletedKeys: [],
+    addedTags: [],
+    removeGps: false,
+    removeAi: false,
+    stripAll: false,
+  };
