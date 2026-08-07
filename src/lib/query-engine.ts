@@ -66,3 +66,15 @@ export function countStagedChanges(edits: StagedEdits): number {
   if (edits.removeAi) n++;
   if (edits.stripAll) n++;
   return n;
+}
+
+export function findMatches(text: string, query: string): TextRange[] {
+  if (!query || !text) return [];
+  const lower = text.toLowerCase();
+  const q = query.toLowerCase();
+  const ranges: TextRange[] = [];
+  let pos = 0;
+  while (pos <= lower.length - q.length) {
+    const idx = lower.indexOf(q, pos);
+    if (idx < 0) break;
+    ranges.push({ start: idx, length: q.length });
