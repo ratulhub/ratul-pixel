@@ -89,3 +89,14 @@ function isGpsTag(group: string, tagName: string): boolean {
 
 function isDateTimeTag(tagName: string, name: string): boolean {
   const hay = `${tagName} ${name}`.toLowerCase();
+  return hay.includes('date') || hay.includes('time') || hay.includes('stamp');
+}
+
+function passesQuickFilter(row: ViewRow, filter: QuickFilter): boolean {
+  switch (filter) {
+    case 'ai':
+      return row.isAi || Boolean(row.tag?.isAiSource);
+    case 'ai-prompts':
+      return row.aiFieldKind === 'prompt';
+    case 'ai-models':
+      return row.aiFieldKind === 'model';
