@@ -78,3 +78,14 @@ export function findMatches(text: string, query: string): TextRange[] {
     const idx = lower.indexOf(q, pos);
     if (idx < 0) break;
     ranges.push({ start: idx, length: q.length });
+    pos = idx + q.length;
+  }
+  return ranges;
+}
+
+function isGpsTag(group: string, tagName: string): boolean {
+  return group === 'GPS' || tagName.startsWith('GPS');
+}
+
+function isDateTimeTag(tagName: string, name: string): boolean {
+  const hay = `${tagName} ${name}`.toLowerCase();
