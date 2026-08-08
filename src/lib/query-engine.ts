@@ -123,3 +123,15 @@ export function runQuery(
   const emptyCounts: Record<QuickFilter, number> = {
     ai: 0,
     'ai-prompts': 0,
+    'ai-models': 0,
+    'ai-provenance': 0,
+    datetime: 0,
+    gps: 0,
+    converted: 0,
+    'has-tag-id': 0,
+  };
+
+  if (!doc) {
+    return {
+      groups: [],
+      rowsByGroup: {},
