@@ -135,3 +135,14 @@ export function runQuery(
     return {
       groups: [],
       rowsByGroup: {},
+      rowsInView: [],
+      totalTags: 0,
+      tagsInView: 0,
+      aiTotal: 0,
+      aiInView: 0,
+      isFiltering: false,
+      filterCounts: emptyCounts,
+    };
+  }
+
+  const deletedSet = new Set(edits.deletedKeys);
