@@ -112,3 +112,14 @@ function passesQuickFilter(row: ViewRow, filter: QuickFilter): boolean {
       return row.tagId !== '----' && row.tagId !== '';
     default:
       return true;
+  }
+}
+
+export function runQuery(
+  doc: MetadataDocument | null,
+  query: ViewQuery,
+  edits: StagedEdits
+): ViewResult {
+  const emptyCounts: Record<QuickFilter, number> = {
+    ai: 0,
+    'ai-prompts': 0,
