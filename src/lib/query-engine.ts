@@ -100,3 +100,15 @@ function passesQuickFilter(row: ViewRow, filter: QuickFilter): boolean {
       return row.aiFieldKind === 'prompt';
     case 'ai-models':
       return row.aiFieldKind === 'model';
+    case 'ai-provenance':
+      return row.aiFieldKind === 'provenance' || Boolean(row.tag?.isAiProvenance);
+    case 'datetime':
+      return !row.isAi && isDateTimeTag(row.tagName, row.name);
+    case 'gps':
+      return isGpsTag(row.group, row.tagName);
+    case 'converted':
+      return row.isConverted;
+    case 'has-tag-id':
+      return row.tagId !== '----' && row.tagId !== '';
+    default:
+      return true;
