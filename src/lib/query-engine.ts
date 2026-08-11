@@ -158,3 +158,14 @@ export function runQuery(
       }
     }
   }
+
+  // 1. Synthetic AI group rows
+  let aiTotal = 0;
+  if (doc.aiInfo) {
+    for (const sr of doc.aiInfo.syntheticRows) {
+      aiTotal++;
+      const removed = edits.stripAll || edits.removeAi;
+      allRows.push({
+        key: sr.key,
+        index: rowIndex++,
+        group: AI_GROUP_NAME,
