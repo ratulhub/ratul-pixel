@@ -146,3 +146,15 @@ export function runQuery(
   }
 
   const deletedSet = new Set(edits.deletedKeys);
+  const allRows: ViewRow[] = [];
+  let rowIndex = 1;
+
+  // Count how many AI fields come from each source key
+  const aiSourceCounts = new Map<string, number>();
+  if (doc.aiInfo) {
+    for (const sr of doc.aiInfo.syntheticRows) {
+      if (sr.sourceKey) {
+        aiSourceCounts.set(sr.sourceKey, (aiSourceCounts.get(sr.sourceKey) ?? 0) + 1);
+      }
+    }
+  }
