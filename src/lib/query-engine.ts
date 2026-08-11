@@ -181,3 +181,14 @@ export function runQuery(
         isAi: true,
         aiFieldKind: sr.fieldKind,
         aiSourceKey: sr.sourceKey,
+        aiFieldsCount: 0,
+        editState: removed ? 'removed' : 'none',
+        nameMatches: [],
+        valueMatches: [],
+        tagIdMatches: [],
+      });
+    }
+  }
+
+  // 2. Document tags
+  for (const tag of doc.tags) {
