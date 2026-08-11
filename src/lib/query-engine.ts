@@ -192,3 +192,14 @@ export function runQuery(
 
   // 2. Document tags
   for (const tag of doc.tags) {
+    let editState: EditState = 'none';
+    const isBulkRemoved =
+      (edits.stripAll && !tag.isReadOnly && tag.group !== 'File' && tag.group !== 'Composite') ||
+      (edits.removeGps && isGpsTag(tag.group, tag.tagName)) ||
+      (edits.removeAi && (tag.isAiSource || tag.isAiProvenance));
+
+    let shownValue = query.showRawValues ? tag.rawValue : tag.value;
+    let originalValue: string | undefined;
+
+    if (isBulkRemoved) {
+      editState = 'removed';
