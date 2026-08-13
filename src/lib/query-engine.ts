@@ -226,3 +226,15 @@ export function runQuery(
       isBinary: tag.isBinary,
       isReadOnly: tag.isReadOnly,
       isAi: false,
+      aiFieldsCount: aiSourceCounts.get(tag.key) ?? 0,
+      editState,
+      tag,
+      nameMatches: [],
+      valueMatches: [],
+      tagIdMatches: [],
+    });
+  }
+
+  // 3. Added tags
+  for (const added of edits.addedTags) {
+    allRows.push({
