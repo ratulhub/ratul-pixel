@@ -203,3 +203,15 @@ export function runQuery(
 
     if (isBulkRemoved) {
       editState = 'removed';
+    } else if (deletedSet.has(tag.key)) {
+      editState = 'deleted';
+    } else if (edits.editedValues[tag.key] !== undefined) {
+      editState = 'edited';
+      originalValue = shownValue;
+      shownValue = edits.editedValues[tag.key];
+    }
+
+    allRows.push({
+      key: tag.key,
+      index: rowIndex++,
+      group: tag.group,
