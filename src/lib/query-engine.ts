@@ -249,3 +249,15 @@ export function runQuery(
       format: 'string',
       isConverted: false,
       isBinary: false,
+      isReadOnly: false,
+      isAi: false,
+      aiFieldsCount: 0,
+      editState: 'added',
+      addedId: added.id,
+      nameMatches: [],
+      valueMatches: [],
+      tagIdMatches: [],
+    });
+  }
+
+  // Filter counts across all rows
