@@ -238,3 +238,14 @@ export function runQuery(
   // 3. Added tags
   for (const added of edits.addedTags) {
     allRows.push({
+      key: `${added.group}:${added.tagName}`,
+      index: rowIndex++,
+      group: added.group,
+      tagId: 'NEW',
+      tagName: added.tagName,
+      name: added.tagName,
+      value: added.value,
+      rawValue: added.value,
+      format: 'string',
+      isConverted: false,
+      isBinary: false,
