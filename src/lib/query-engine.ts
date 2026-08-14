@@ -295,3 +295,14 @@ export function runQuery(
     return a.localeCompare(b);
   });
 
+  const search = query.search.trim();
+  const hiddenSet = new Set(query.hiddenGroups);
+  const collapsedSet = new Set(query.collapsedGroups);
+  const isFiltering =
+    search.length > 0 || query.filters.length > 0 || query.hiddenGroups.length > 0;
+
+  const groups: ViewGroup[] = [];
+  const rowsByGroup: Record<string, ViewRow[]> = {};
+  const rowsInView: ViewRow[] = [];
+  let aiInView = 0;
+
