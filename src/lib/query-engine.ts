@@ -306,3 +306,15 @@ export function runQuery(
   const rowsInView: ViewRow[] = [];
   let aiInView = 0;
 
+  const sortSign = query.sortDirection === 'desc' ? -1 : 1;
+
+  for (const groupName of groupNames) {
+    const groupRows = byGroup.get(groupName) ?? [];
+    const passing: ViewRow[] = [];
+
+    for (const row of groupRows) {
+      if (query.filters.length > 0 && !query.filters.every((f) => passesQuickFilter(row, f))) {
+        continue;
+      }
+
+      if (search.length > 0) {
