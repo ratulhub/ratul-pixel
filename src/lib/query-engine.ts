@@ -261,3 +261,14 @@ export function runQuery(
   }
 
   // Filter counts across all rows
+  const filterCounts: Record<QuickFilter, number> = { ...emptyCounts };
+  const allFilterKeys: QuickFilter[] = [
+    'ai',
+    'ai-prompts',
+    'ai-models',
+    'ai-provenance',
+    'datetime',
+    'gps',
+    'converted',
+    'has-tag-id',
+  ];
