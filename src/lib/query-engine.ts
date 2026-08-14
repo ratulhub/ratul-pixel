@@ -284,3 +284,14 @@ export function runQuery(
     const list = byGroup.get(row.group);
     if (list) list.push(row);
     else byGroup.set(row.group, [row]);
+  }
+
+  const groupNames = Array.from(byGroup.keys()).sort((a, b) => {
+    const ia = GROUP_ORDER.indexOf(a);
+    const ib = GROUP_ORDER.indexOf(b);
+    if (ia >= 0 && ib >= 0) return ia - ib;
+    if (ia >= 0) return -1;
+    if (ib >= 0) return 1;
+    return a.localeCompare(b);
+  });
+
