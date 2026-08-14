@@ -272,3 +272,15 @@ export function runQuery(
     'converted',
     'has-tag-id',
   ];
+  for (const row of allRows) {
+    for (const f of allFilterKeys) {
+      if (passesQuickFilter(row, f)) filterCounts[f]++;
+    }
+  }
+
+  // Group rows in canonical order
+  const byGroup = new Map<string, ViewRow[]>();
+  for (const row of allRows) {
+    const list = byGroup.get(row.group);
+    if (list) list.push(row);
+    else byGroup.set(row.group, [row]);
