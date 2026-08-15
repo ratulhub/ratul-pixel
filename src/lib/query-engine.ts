@@ -318,3 +318,14 @@ export function runQuery(
       }
 
       if (search.length > 0) {
+        const nameMatches = findMatches(row.name, search);
+        const valueMatches = findMatches(row.value, search);
+        const tagIdMatches = findMatches(row.tagId, search);
+        const groupMatches = row.group.toLowerCase().includes(search.toLowerCase());
+        if (
+          nameMatches.length === 0 &&
+          valueMatches.length === 0 &&
+          tagIdMatches.length === 0 &&
+          !groupMatches
+        ) {
+          continue;
