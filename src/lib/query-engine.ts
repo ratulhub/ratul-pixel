@@ -329,3 +329,15 @@ export function runQuery(
           !groupMatches
         ) {
           continue;
+        }
+        passing.push({
+          ...row,
+          nameMatches,
+          valueMatches,
+          tagIdMatches,
+        });
+      } else {
+        passing.push(row);
+      }
+    }
+
