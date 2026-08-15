@@ -341,3 +341,14 @@ export function runQuery(
       }
     }
 
+    if (query.sortColumn !== 'default') {
+      passing.sort((a, b) => {
+        let cmp = 0;
+        if (query.sortColumn === 'index') cmp = a.index - b.index;
+        else if (query.sortColumn === 'tagId') cmp = a.tagId.localeCompare(b.tagId);
+        else if (query.sortColumn === 'name') cmp = a.name.localeCompare(b.name);
+        else if (query.sortColumn === 'value') cmp = a.value.localeCompare(b.value);
+        return cmp * sortSign;
+      });
+    }
+
