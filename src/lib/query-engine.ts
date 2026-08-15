@@ -364,3 +364,14 @@ export function runQuery(
       hidden,
       collapsed,
       isAi,
+      sourceKey: isAi ? doc.aiInfo?.sourceKeys[0] : undefined,
+    });
+
+    if (!hidden && passing.length > 0) {
+      rowsByGroup[groupName] = passing;
+      rowsInView.push(...passing);
+      if (isAi) aiInView += passing.length;
+    }
+  }
+
+  return {
