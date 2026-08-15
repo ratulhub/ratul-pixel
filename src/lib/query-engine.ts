@@ -352,3 +352,15 @@ export function runQuery(
       });
     }
 
+    const hidden = hiddenSet.has(groupName);
+    const collapsed = collapsedSet.has(groupName);
+    const isAi = groupName === AI_GROUP_NAME;
+
+    groups.push({
+      name: groupName,
+      description: GROUP_DESCRIPTIONS[groupName] ?? `${groupName} metadata tags`,
+      totalCount: groupRows.length,
+      visibleCount: passing.length,
+      hidden,
+      collapsed,
+      isAi,
