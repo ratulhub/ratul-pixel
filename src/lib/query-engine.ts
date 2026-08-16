@@ -375,3 +375,14 @@ export function runQuery(
   }
 
   return {
+    groups,
+    rowsByGroup,
+    rowsInView,
+    totalTags: allRows.length - aiTotal,
+    tagsInView: rowsInView.length - aiInView,
+    aiTotal,
+    aiInView,
+    isFiltering,
+    filterCounts,
+  };
+}
