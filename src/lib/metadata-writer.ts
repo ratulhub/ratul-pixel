@@ -33,3 +33,15 @@ export function buildExifToolCommand(
     edits.addedTags.length > 0 ||
     Object.keys(edits.editedValues).length > 0;
 
+  if (!hasWrites) {
+    const flags = showRawValues ? '-a -u -g1 -s -H -n -json' : '-a -u -g1 -s -H -json';
+    return {
+      mode: 'read',
+      command: `exiftool ${flags} ${fileArg}`,
+    };
+  }
+
+  const args: string[] = ['exiftool'];
+  if (edits.stripAll) {
+    args.push('-all=');
+  } else {
