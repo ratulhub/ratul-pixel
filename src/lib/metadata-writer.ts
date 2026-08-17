@@ -21,3 +21,15 @@ export function buildExifToolCommand(
     return {
       mode: 'read',
       command: 'exiftool -a -u -g1 -s -H -json "<image>"',
+    };
+  }
+
+  const fileArg = quoteArg(doc.fileName);
+  const hasWrites =
+    edits.stripAll ||
+    edits.removeGps ||
+    edits.removeAi ||
+    edits.deletedKeys.length > 0 ||
+    edits.addedTags.length > 0 ||
+    Object.keys(edits.editedValues).length > 0;
+
