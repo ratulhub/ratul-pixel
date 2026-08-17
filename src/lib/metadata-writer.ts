@@ -45,3 +45,15 @@ export function buildExifToolCommand(
   if (edits.stripAll) {
     args.push('-all=');
   } else {
+    if (edits.removeGps) args.push('-GPS:all=');
+    if (edits.removeAi) {
+      const aiKeys = doc.aiInfo?.sourceKeys ?? [];
+      if (aiKeys.length > 0) {
+        for (const k of aiKeys) args.push(`-${k}=`);
+      } else {
+        args.push('-PNG:Parameters=', '-PNG:Prompt=', '-PNG:Workflow=', '-ExifIFD:UserComment=');
+      }
+    }
+    for (const delKey of edits.deletedKeys) {
+      args.push(`-${delKey}=`);
+    }
