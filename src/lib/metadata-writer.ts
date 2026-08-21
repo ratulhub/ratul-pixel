@@ -57,3 +57,15 @@ export function buildExifToolCommand(
     for (const delKey of edits.deletedKeys) {
       args.push(`-${delKey}=`);
     }
+    for (const [k, v] of Object.entries(edits.editedValues)) {
+      args.push(`-${k}=${quoteArg(v)}`);
+    }
+    for (const add of edits.addedTags) {
+      args.push(`-${add.group}:${add.tagName}=${quoteArg(add.value)}`);
+    }
+  }
+  args.push(fileArg);
+
+  return {
+    mode: 'write',
+    command: args.join(' '),
