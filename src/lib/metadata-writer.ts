@@ -69,3 +69,15 @@ export function buildExifToolCommand(
   return {
     mode: 'write',
     command: args.join(' '),
+  };
+}
+
+// Exporters matching desktop Exporter.cs
+function csvQuote(s: string): string {
+  if (/[",\r\n]/.test(s)) {
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+  return s;
+}
+
+function getVisibleColumns(cols: TableColumnsConfig): Array<{ key: keyof TableColumnsConfig; label: string }> {
