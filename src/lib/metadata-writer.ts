@@ -81,3 +81,14 @@ function csvQuote(s: string): string {
 }
 
 function getVisibleColumns(cols: TableColumnsConfig): Array<{ key: keyof TableColumnsConfig; label: string }> {
+  const out: Array<{ key: keyof TableColumnsConfig; label: string }> = [];
+  if (cols.index) out.push({ key: 'index', label: '#' });
+  if (cols.tagId) out.push({ key: 'tagId', label: 'Tag ID' });
+  if (cols.name) out.push({ key: 'name', label: 'Tag name' });
+  if (cols.value) out.push({ key: 'value', label: 'Value' });
+  return out;
+}
+
+function getCell(row: ViewRow, col: keyof TableColumnsConfig): string {
+  switch (col) {
+    case 'index':
