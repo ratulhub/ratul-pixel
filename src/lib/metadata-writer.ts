@@ -92,3 +92,15 @@ function getVisibleColumns(cols: TableColumnsConfig): Array<{ key: keyof TableCo
 function getCell(row: ViewRow, col: keyof TableColumnsConfig): string {
   switch (col) {
     case 'index':
+      return String(row.index);
+    case 'tagId':
+      return row.tagId;
+    case 'name':
+      return row.name;
+    case 'value':
+      return row.value;
+  }
+}
+
+export function exportMetadata(
+  format: ExportFormat,
