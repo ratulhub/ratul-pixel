@@ -116,3 +116,15 @@ export function exportMetadata(
       [csvQuote(r.group), ...vis.map((c) => csvQuote(getCell(r, c.key)))].join(',')
     );
     return {
+      content: '\uFEFF' + [header, ...lines].join('\r\n') + '\r\n',
+      mime: 'text/csv;charset=utf-8',
+      extension: 'csv',
+    };
+  }
+
+  if (format === 'txt') {
+    const lines = rows.map((r) => {
+      const cells = vis.map((c) => getCell(r, c.key).replace(/[\r\n\t]+/g, ' '));
+      return `[${r.group}]\t${cells.join('\t')}`;
+    });
+    return {
