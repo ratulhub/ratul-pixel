@@ -104,3 +104,15 @@ function getCell(row: ViewRow, col: keyof TableColumnsConfig): string {
 
 export function exportMetadata(
   format: ExportFormat,
+  rows: ViewRow[],
+  columns: TableColumnsConfig,
+  fileName: string
+): { content: string; mime: string; extension: string } {
+  const vis = getVisibleColumns(columns);
+
+  if (format === 'csv') {
+    const header = [csvQuote('Group'), ...vis.map((c) => csvQuote(c.label))].join(',');
+    const lines = rows.map((r) =>
+      [csvQuote(r.group), ...vis.map((c) => csvQuote(getCell(r, c.key)))].join(',')
+    );
+    return {
