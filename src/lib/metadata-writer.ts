@@ -152,3 +152,15 @@ export function exportMetadata(
 // REAL LOSSLESS CLIENT-SIDE BINARY WRITER (PNG CHUNKS + JPEG EXIF/SEGMENTS)
 // =========================================================================
 
+// IEEE 802.3 CRC32 table for valid PNG chunks
+const CRC_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) {
+      c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    }
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
