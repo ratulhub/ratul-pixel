@@ -140,3 +140,15 @@ export function exportMetadata(
     const k = r.isAi ? `AI:${r.name}` : `${r.group}:${r.tagName}`;
     const num = Number(r.value);
     obj[k] = r.value !== '' && !Number.isNaN(num) && /^-?\d+(\.\d+)?$/.test(r.value.trim()) ? num : r.value;
+  }
+  return {
+    content: JSON.stringify([obj], null, 2) + '\n',
+    mime: 'application/json;charset=utf-8',
+    extension: 'json',
+  };
+}
+
+// =========================================================================
+// REAL LOSSLESS CLIENT-SIDE BINARY WRITER (PNG CHUNKS + JPEG EXIF/SEGMENTS)
+// =========================================================================
+
