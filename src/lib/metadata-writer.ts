@@ -128,3 +128,15 @@ export function exportMetadata(
       return `[${r.group}]\t${cells.join('\t')}`;
     });
     return {
+      content: lines.join('\n') + '\n',
+      mime: 'text/plain;charset=utf-8',
+      extension: 'txt',
+    };
+  }
+
+  // ExifTool -j -G JSON structure
+  const obj: Record<string, string | number> = { SourceFile: fileName };
+  for (const r of rows) {
+    const k = r.isAi ? `AI:${r.name}` : `${r.group}:${r.tagName}`;
+    const num = Number(r.value);
+    obj[k] = r.value !== '' && !Number.isNaN(num) && /^-?\d+(\.\d+)?$/.test(r.value.trim()) ? num : r.value;
