@@ -175,3 +175,15 @@ function crc32(bytes: Uint8Array): number {
 
 export function makePngChunk(type: string, data: Uint8Array): Uint8Array {
   const out = new Uint8Array(12 + data.length);
+  const view = new DataView(out.buffer);
+  view.setUint32(0, data.length, false);
+  for (let i = 0; i < 4; i++) out[4 + i] = type.charCodeAt(i);
+  out.set(data, 8);
+  const crc = crc32(out.subarray(4, 8 + data.length));
+  view.setUint32(8 + data.length, crc, false);
+  return out;
+}
+
+export function makePngTextChunk(keyword: string, value: string): Uint8Array {
+  const enc = new TextEncoder();
+  const keyBytes = enc.encode(keyword);
