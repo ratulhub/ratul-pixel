@@ -199,3 +199,15 @@ export function makePngTextChunk(keyword: string, value: string): Uint8Array {
   }
   // iTXt: keyword\0 + compFlag(0) + compMethod(0) + lang\0 + transKey\0 + utf8text
   const data = new Uint8Array(keyBytes.length + 5 + valBytes.length);
+  data.set(keyBytes, 0);
+  data[keyBytes.length] = 0;
+  data[keyBytes.length + 1] = 0;
+  data[keyBytes.length + 2] = 0;
+  data[keyBytes.length + 3] = 0;
+  data[keyBytes.length + 4] = 0;
+  data.set(valBytes, keyBytes.length + 5);
+  return makePngChunk('iTXt', data);
+}
+
+function applyEditsToPng(doc: MetadataDocument, edits: StagedEdits): Uint8Array {
+  const src = doc.originalBytes;
