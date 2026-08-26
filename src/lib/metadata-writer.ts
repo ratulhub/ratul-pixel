@@ -187,3 +187,15 @@ export function makePngChunk(type: string, data: Uint8Array): Uint8Array {
 export function makePngTextChunk(keyword: string, value: string): Uint8Array {
   const enc = new TextEncoder();
   const keyBytes = enc.encode(keyword);
+  const valBytes = enc.encode(value);
+  // Use iTXt for full UTF-8 support, or tEXt when ASCII
+  const isAscii = /^[\x00-\x7F]*$/.test(value);
+  if (isAscii) {
+    const data = new Uint8Array(keyBytes.length + 1 + valBytes.length);
+    data.set(keyBytes, 0);
+    data[keyBytes.length] = 0;
+    data.set(valBytes, keyBytes.length + 1);
+    return makePngChunk('tEXt', data);
+  }
+  // iTXt: keyword\0 + compFlag(0) + compMethod(0) + lang\0 + transKey\0 + utf8text
+  const data = new Uint8Array(keyBytes.length + 5 + valBytes.length);
