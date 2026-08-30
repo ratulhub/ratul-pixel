@@ -223,3 +223,15 @@ function applyEditsToPng(doc: MetadataDocument, edits: StagedEdits): Uint8Array 
   // Map edited tag names to new values
   const editedByTag = new Map<string, string>();
   for (const [k, v] of Object.entries(edits.editedValues)) {
+    const tagPart = k.split(':')[1] ?? k;
+    editedByTag.set(tagPart.toLowerCase(), v);
+  }
+  const writtenEdited = new Set<string>();
+
+  const METADATA_CHUNKS = new Set(['tEXt', 'iTXt', 'zTXt', 'eXIf', 'tIME', 'caBX', 'c2pa', 'comf']);
+
+  let offset = 8;
+  while (offset + 12 <= src.length) {
+    const view = new DataView(src.buffer, src.byteOffset + offset, 8);
+    const length = view.getUint32(0, false);
+    const type = dec.decode(src.subarray(offset + 4, offset + 8));
