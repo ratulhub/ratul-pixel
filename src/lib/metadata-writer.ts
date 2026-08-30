@@ -211,3 +211,15 @@ export function makePngTextChunk(keyword: string, value: string): Uint8Array {
 
 function applyEditsToPng(doc: MetadataDocument, edits: StagedEdits): Uint8Array {
   const src = doc.originalBytes;
+  const parts: Uint8Array[] = [src.subarray(0, 8)]; // PNG signature
+  const dec = new TextDecoder('latin1');
+  const deletedLower = new Set(
+    edits.deletedKeys.map((k) => k.split(':')[1]?.toLowerCase() ?? k.toLowerCase())
+  );
+  const aiKeysLower = new Set(
+    (doc.aiInfo?.sourceKeys ?? []).map((k) => k.split(':')[1]?.toLowerCase() ?? k.toLowerCase())
+  );
+
+  // Map edited tag names to new values
+  const editedByTag = new Map<string, string>();
+  for (const [k, v] of Object.entries(edits.editedValues)) {
