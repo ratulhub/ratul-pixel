@@ -235,3 +235,15 @@ function applyEditsToPng(doc: MetadataDocument, edits: StagedEdits): Uint8Array 
     const view = new DataView(src.buffer, src.byteOffset + offset, 8);
     const length = view.getUint32(0, false);
     const type = dec.decode(src.subarray(offset + 4, offset + 8));
+    const chunkTotal = 12 + length;
+    const chunkSlice = src.subarray(offset, Math.min(offset + chunkTotal, src.length));
+    const data = src.subarray(offset + 8, Math.min(offset + 8 + length, src.length));
+
+    if (type === 'IEND') {
+      // Inject added tags and any edited tags that didn't already exist as chunks
+      if (!edits.stripAll) {
+        for (const [k, v] of Object.entries(edits.editedValues)) {
+          const tagPart = k.split(':')[1] ?? k;
+          if (!writtenEdited.has(tagPart.toLowerCase())) {
+            parts.push(makePngTextChunk(tagPart, v));
+          }
