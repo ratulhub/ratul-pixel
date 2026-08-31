@@ -247,3 +247,15 @@ function applyEditsToPng(doc: MetadataDocument, edits: StagedEdits): Uint8Array 
           if (!writtenEdited.has(tagPart.toLowerCase())) {
             parts.push(makePngTextChunk(tagPart, v));
           }
+        }
+        for (const add of edits.addedTags) {
+          parts.push(makePngTextChunk(add.tagName, add.value));
+        }
+      }
+      parts.push(chunkSlice);
+      break;
+    }
+
+    if (edits.stripAll && METADATA_CHUNKS.has(type)) {
+      offset += chunkTotal;
+      continue;
