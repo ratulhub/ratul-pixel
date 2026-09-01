@@ -259,3 +259,14 @@ function applyEditsToPng(doc: MetadataDocument, edits: StagedEdits): Uint8Array 
     if (edits.stripAll && METADATA_CHUNKS.has(type)) {
       offset += chunkTotal;
       continue;
+    }
+
+    if (edits.removeGps && type === 'eXIf') {
+      // Drop eXIf if GPS strip requested on PNG
+      offset += chunkTotal;
+      continue;
+    }
+
+    if (edits.removeAi && (type === 'caBX' || type === 'c2pa' || type === 'comf')) {
+      offset += chunkTotal;
+      continue;
