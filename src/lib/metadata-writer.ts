@@ -294,3 +294,15 @@ function applyEditsToPng(doc: MetadataDocument, edits: StagedEdits): Uint8Array 
       if (editedByTag.has(keyLower)) {
         writtenEdited.add(keyLower);
         parts.push(makePngTextChunk(keyword, editedByTag.get(keyLower)!));
+        offset += chunkTotal;
+        continue;
+      }
+    }
+
+    parts.push(chunkSlice);
+    offset += chunkTotal;
+  }
+
+  const totalLen = parts.reduce((sum, p) => sum + p.length, 0);
+  const out = new Uint8Array(totalLen);
+  let pos = 0;
