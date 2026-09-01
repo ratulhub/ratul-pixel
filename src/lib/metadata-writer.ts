@@ -270,3 +270,15 @@ function applyEditsToPng(doc: MetadataDocument, edits: StagedEdits): Uint8Array 
     if (edits.removeAi && (type === 'caBX' || type === 'c2pa' || type === 'comf')) {
       offset += chunkTotal;
       continue;
+    }
+
+    if (type === 'tEXt' || type === 'iTXt' || type === 'zTXt') {
+      const nul = data.indexOf(0);
+      const keyword = nul > 0 ? dec.decode(data.subarray(0, nul)) : '';
+      const keyLower = keyword.toLowerCase();
+
+      if (deletedLower.has(keyLower)) {
+        offset += chunkTotal;
+        continue;
+      }
+      if (
