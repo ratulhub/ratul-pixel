@@ -318,3 +318,15 @@ function uint8ToBinaryString(bytes: Uint8Array): string {
   const step = 0x8000;
   for (let i = 0; i < bytes.length; i += step) {
     chunks.push(String.fromCharCode(...bytes.subarray(i, i + step)));
+  }
+  return chunks.join('');
+}
+
+function binaryStringToUint8(str: string): Uint8Array {
+  const out = new Uint8Array(str.length);
+  for (let i = 0; i < str.length; i++) {
+    out[i] = str.charCodeAt(i) & 0xff;
+  }
+  return out;
+}
+
