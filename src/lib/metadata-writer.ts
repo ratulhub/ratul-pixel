@@ -306,3 +306,15 @@ function applyEditsToPng(doc: MetadataDocument, edits: StagedEdits): Uint8Array 
   const totalLen = parts.reduce((sum, p) => sum + p.length, 0);
   const out = new Uint8Array(totalLen);
   let pos = 0;
+  for (const p of parts) {
+    out.set(p, pos);
+    pos += p.length;
+  }
+  return out;
+}
+
+function uint8ToBinaryString(bytes: Uint8Array): string {
+  const chunks: string[] = [];
+  const step = 0x8000;
+  for (let i = 0; i < bytes.length; i += step) {
+    chunks.push(String.fromCharCode(...bytes.subarray(i, i + step)));
