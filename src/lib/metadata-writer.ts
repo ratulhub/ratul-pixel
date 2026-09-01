@@ -282,3 +282,15 @@ function applyEditsToPng(doc: MetadataDocument, edits: StagedEdits): Uint8Array 
         continue;
       }
       if (
+        edits.removeAi &&
+        (aiKeysLower.has(keyLower) ||
+          ['parameters', 'prompt', 'workflow', 'comment', 'invokeai_metadata', 'sd-metadata'].includes(
+            keyLower
+          ))
+      ) {
+        offset += chunkTotal;
+        continue;
+      }
+      if (editedByTag.has(keyLower)) {
+        writtenEdited.add(keyLower);
+        parts.push(makePngTextChunk(keyword, editedByTag.get(keyLower)!));
