@@ -365,3 +365,15 @@ function stripJpegNonExifMetadata(
   while (offset + 4 <= bytes.length) {
     if (bytes[offset] !== 0xff) {
       parts.push(bytes.subarray(offset));
+      break;
+    }
+    const marker = bytes[offset + 1];
+    if (marker === 0xda || marker === 0xd9) {
+      parts.push(bytes.subarray(offset));
+      break;
+    }
+    const segLen = (bytes[offset + 2] << 8) | bytes[offset + 3];
+    const segEnd = Math.min(offset + 2 + segLen, bytes.length);
+    const seg = bytes.subarray(offset, segEnd);
+
+    let drop = false;
