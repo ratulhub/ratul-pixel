@@ -353,3 +353,15 @@ const JPEG_WRITABLE_EXIF: Record<string, number> = {
 
 function stripJpegNonExifMetadata(
   bytes: Uint8Array,
+  stripXmp: boolean,
+  stripIptc: boolean,
+  stripCom: boolean,
+  stripJumbf: boolean
+): Uint8Array {
+  const parts: Uint8Array[] = [bytes.subarray(0, 2)]; // SOI
+  const dec = new TextDecoder('latin1');
+  let offset = 2;
+
+  while (offset + 4 <= bytes.length) {
+    if (bytes[offset] !== 0xff) {
+      parts.push(bytes.subarray(offset));
