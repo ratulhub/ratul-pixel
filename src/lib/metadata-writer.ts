@@ -330,3 +330,15 @@ function binaryStringToUint8(str: string): Uint8Array {
   return out;
 }
 
+const JPEG_WRITABLE_IFD0: Record<string, number> = {
+  Make: piexif.ImageIFD.Make,
+  Model: piexif.ImageIFD.Model,
+  Software: piexif.ImageIFD.Software,
+  DateTime: piexif.ImageIFD.DateTime,
+  ModifyDate: piexif.ImageIFD.DateTime,
+  Artist: piexif.ImageIFD.Artist,
+  Copyright: piexif.ImageIFD.Copyright,
+  ImageDescription: piexif.ImageIFD.ImageDescription,
+};
+
+const JPEG_WRITABLE_EXIF: Record<string, number> = {
