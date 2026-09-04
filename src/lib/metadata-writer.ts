@@ -342,3 +342,14 @@ const JPEG_WRITABLE_IFD0: Record<string, number> = {
 };
 
 const JPEG_WRITABLE_EXIF: Record<string, number> = {
+  DateTimeOriginal: piexif.ExifIFD.DateTimeOriginal,
+  CreateDate: piexif.ExifIFD.DateTimeDigitized,
+  DateTimeDigitized: piexif.ExifIFD.DateTimeDigitized,
+  LensMake: piexif.ExifIFD.LensMake,
+  LensModel: piexif.ExifIFD.LensModel,
+  BodySerialNumber: piexif.ExifIFD.BodySerialNumber,
+  UserComment: piexif.ExifIFD.UserComment,
+};
+
+function stripJpegNonExifMetadata(
+  bytes: Uint8Array,
