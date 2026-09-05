@@ -377,3 +377,15 @@ function stripJpegNonExifMetadata(
     const seg = bytes.subarray(offset, segEnd);
 
     let drop = false;
+    if (marker === 0xfe && stripCom) drop = true;
+    if (marker === 0xed && stripIptc) drop = true;
+    if (marker === 0xeb && stripJumbf) drop = true;
+    if (marker === 0xe1 && stripXmp) {
+      const hdr = dec.decode(bytes.subarray(offset + 4, Math.min(offset + 33, segEnd)));
+      if (hdr.startsWith('http://ns.adobe.com/xap/1.0/')) drop = true;
+    }
+
+    if (!drop) parts.push(seg);
+    offset = segEnd;
+  }
+
