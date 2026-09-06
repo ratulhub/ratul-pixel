@@ -401,3 +401,15 @@ function stripJpegNonExifMetadata(
 
 function applyEditsToJpeg(doc: MetadataDocument, edits: StagedEdits): Uint8Array {
   let current = doc.originalBytes;
+
+  if (edits.stripAll) {
+    const noApp = stripJpegNonExifMetadata(current, true, true, true, true);
+    const stripped = piexif.remove(uint8ToBinaryString(noApp));
+    return binaryStringToUint8(stripped);
+  }
+
+  if (edits.removeAi) {
+    current = stripJpegNonExifMetadata(current, true, false, true, true);
+  }
+
+  let binStr = uint8ToBinaryString(current);
