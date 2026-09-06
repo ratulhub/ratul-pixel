@@ -425,3 +425,14 @@ function applyEditsToJpeg(doc: MetadataDocument, edits: StagedEdits): Uint8Array
   }
 
   if (edits.removeAi && exifObj.Exif) {
+    delete exifObj.Exif[piexif.ExifIFD.UserComment];
+  }
+
+  for (const delKey of edits.deletedKeys) {
+    const tagPart = delKey.split(':')[1] ?? delKey;
+    if (JPEG_WRITABLE_IFD0[tagPart] !== undefined && exifObj['0th']) {
+      delete exifObj['0th'][JPEG_WRITABLE_IFD0[tagPart]];
+    }
+    if (JPEG_WRITABLE_EXIF[tagPart] !== undefined && exifObj.Exif) {
+      delete exifObj.Exif[JPEG_WRITABLE_EXIF[tagPart]];
+    }
