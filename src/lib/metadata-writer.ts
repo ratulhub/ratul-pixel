@@ -389,3 +389,15 @@ function stripJpegNonExifMetadata(
     offset = segEnd;
   }
 
+  const total = parts.reduce((acc, p) => acc + p.length, 0);
+  const out = new Uint8Array(total);
+  let p = 0;
+  for (const part of parts) {
+    out.set(part, p);
+    p += part.length;
+  }
+  return out;
+}
+
+function applyEditsToJpeg(doc: MetadataDocument, edits: StagedEdits): Uint8Array {
+  let current = doc.originalBytes;
