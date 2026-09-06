@@ -413,3 +413,15 @@ function applyEditsToJpeg(doc: MetadataDocument, edits: StagedEdits): Uint8Array
   }
 
   let binStr = uint8ToBinaryString(current);
+  let exifObj: ReturnType<typeof piexif.load>;
+  try {
+    exifObj = piexif.load(binStr);
+  } catch {
+    exifObj = { '0th': {}, Exif: {}, GPS: {}, Interop: {}, '1st': {}, thumbnail: null };
+  }
+
+  if (edits.removeGps) {
+    exifObj.GPS = {};
+  }
+
+  if (edits.removeAi && exifObj.Exif) {
