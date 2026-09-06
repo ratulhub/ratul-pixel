@@ -436,3 +436,15 @@ function applyEditsToJpeg(doc: MetadataDocument, edits: StagedEdits): Uint8Array
     if (JPEG_WRITABLE_EXIF[tagPart] !== undefined && exifObj.Exif) {
       delete exifObj.Exif[JPEG_WRITABLE_EXIF[tagPart]];
     }
+  }
+
+  const writeTag = (tagPart: string, value: string) => {
+    if (JPEG_WRITABLE_IFD0[tagPart] !== undefined) {
+      exifObj['0th'] = exifObj['0th'] ?? {};
+      exifObj['0th'][JPEG_WRITABLE_IFD0[tagPart]] = value;
+    } else if (JPEG_WRITABLE_EXIF[tagPart] !== undefined) {
+      exifObj.Exif = exifObj.Exif ?? {};
+      exifObj.Exif[JPEG_WRITABLE_EXIF[tagPart]] =
+        tagPart === 'UserComment' ? `ASCII\0\0\0${value}` : value;
+    }
+  };
