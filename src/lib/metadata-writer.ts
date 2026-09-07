@@ -472,3 +472,15 @@ export async function buildModifiedImageBlob(
 ): Promise<{ blob: Blob; fileName: string; note: string }> {
   const dot = doc.fileName.lastIndexOf('.');
   const base = dot > 0 ? doc.fileName.slice(0, dot) : doc.fileName;
+  const ext = dot > 0 ? doc.fileName.slice(dot) : '.png';
+  const suffix = edits.stripAll ? '_clean' : '_edited';
+  const outName = `${base}${suffix}${ext}`;
+
+  if (doc.format === 'png') {
+    const outBytes = applyEditsToPng(doc, edits);
+    const copy = new Uint8Array(outBytes.byteLength);
+    copy.set(outBytes);
+    return {
+      blob: new Blob([copy], { type: 'image/png' }),
+      fileName: outName,
+      note: 'Lossless PNG chunk update complete (pixel data untouched).',
