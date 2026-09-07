@@ -460,3 +460,15 @@ function applyEditsToJpeg(doc: MetadataDocument, edits: StagedEdits): Uint8Array
     const exifBytes = piexif.dump(exifObj);
     const cleaned = piexif.remove(binStr);
     const inserted = piexif.insert(exifBytes, cleaned);
+    return binaryStringToUint8(inserted);
+  } catch {
+    return current;
+  }
+}
+
+export async function buildModifiedImageBlob(
+  doc: MetadataDocument,
+  edits: StagedEdits
+): Promise<{ blob: Blob; fileName: string; note: string }> {
+  const dot = doc.fileName.lastIndexOf('.');
+  const base = dot > 0 ? doc.fileName.slice(0, dot) : doc.fileName;
