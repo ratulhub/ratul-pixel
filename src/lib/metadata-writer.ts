@@ -448,3 +448,15 @@ function applyEditsToJpeg(doc: MetadataDocument, edits: StagedEdits): Uint8Array
         tagPart === 'UserComment' ? `ASCII\0\0\0${value}` : value;
     }
   };
+
+  for (const [k, v] of Object.entries(edits.editedValues)) {
+    writeTag(k.split(':')[1] ?? k, v);
+  }
+  for (const add of edits.addedTags) {
+    writeTag(add.tagName, add.value);
+  }
+
+  try {
+    const exifBytes = piexif.dump(exifObj);
+    const cleaned = piexif.remove(binStr);
+    const inserted = piexif.insert(exifBytes, cleaned);
