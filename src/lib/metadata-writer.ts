@@ -484,3 +484,15 @@ export async function buildModifiedImageBlob(
       blob: new Blob([copy], { type: 'image/png' }),
       fileName: outName,
       note: 'Lossless PNG chunk update complete (pixel data untouched).',
+    };
+  }
+
+  if (doc.format === 'jpeg') {
+    const outBytes = applyEditsToJpeg(doc, edits);
+    const copy = new Uint8Array(outBytes.byteLength);
+    copy.set(outBytes);
+    return {
+      blob: new Blob([copy], { type: 'image/jpeg' }),
+      fileName: outName,
+      note: 'Lossless JPEG EXIF/segment update complete (pixel data untouched).',
+    };
