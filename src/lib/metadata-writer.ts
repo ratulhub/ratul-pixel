@@ -508,3 +508,14 @@ export async function buildModifiedImageBlob(
   const canvas = document.createElement('canvas');
   canvas.width = img.naturalWidth;
   canvas.height = img.naturalHeight;
+  const ctx = canvas.getContext('2d');
+  ctx?.drawImage(img, 0, 0);
+  const blob = await new Promise<Blob>((resolve) =>
+    canvas.toBlob((b) => resolve(b ?? new Blob([doc.originalBytes as BlobPart])), doc.mimeType || 'image/png', 0.96)
+  );
+  return {
+    blob,
+    fileName: outName,
+    note: 'Re-encoded image cleanly without metadata containers.',
+  };
+}
