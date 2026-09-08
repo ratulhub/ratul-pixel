@@ -496,3 +496,15 @@ export async function buildModifiedImageBlob(
       fileName: outName,
       note: 'Lossless JPEG EXIF/segment update complete (pixel data untouched).',
     };
+  }
+
+  // Fallback for WebP / other formats when stripping all: re-encode via canvas
+  const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+    const el = new Image();
+    el.onload = () => resolve(el);
+    el.onerror = reject;
+    el.src = doc.previewUrl;
+  });
+  const canvas = document.createElement('canvas');
+  canvas.width = img.naturalWidth;
+  canvas.height = img.naturalHeight;
