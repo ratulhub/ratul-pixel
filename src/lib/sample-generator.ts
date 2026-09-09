@@ -29,3 +29,18 @@ function drawScenicCanvas(
   // Subtle architectural / photographic framing geometry
   ctx.strokeStyle = palette.line;
   ctx.lineWidth = 2;
+  ctx.strokeRect(48, 48, width - 96, height - 96);
+
+  // Diagonal light shafts
+  ctx.save();
+  ctx.globalAlpha = 0.18;
+  ctx.fillStyle = palette.accent;
+  ctx.beginPath();
+  ctx.moveTo(width * 0.12, 48);
+  ctx.lineTo(width * 0.44, 48);
+  ctx.lineTo(width * 0.72, height - 48);
+  ctx.lineTo(width * 0.36, height - 48);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
