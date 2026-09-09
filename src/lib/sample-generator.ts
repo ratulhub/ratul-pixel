@@ -44,3 +44,19 @@ function drawScenicCanvas(
   ctx.fill();
   ctx.restore();
 
+  // Focal lens circles
+  ctx.save();
+  ctx.strokeStyle = palette.accent;
+  ctx.globalAlpha = 0.45;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(width * 0.62, height * 0.44, Math.min(width, height) * 0.24, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(width * 0.62, height * 0.44, Math.min(width, height) * 0.14, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+
+  // Horizon silhouette
+  ctx.fillStyle = palette.line;
+  ctx.globalAlpha = 0.25;
