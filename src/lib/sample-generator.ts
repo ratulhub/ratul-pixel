@@ -107,3 +107,18 @@ function injectPngChunksBeforeIend(pngBytes: Uint8Array, chunks: Uint8Array[]): 
   return out;
 }
 
+function uint8ToBinary(bytes: Uint8Array): string {
+  const parts: string[] = [];
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    parts.push(String.fromCharCode(...bytes.subarray(i, i + 0x8000)));
+  }
+  return parts.join('');
+}
+
+function binaryToUint8(str: string): Uint8Array {
+  const out = new Uint8Array(str.length);
+  for (let i = 0; i < str.length; i++) out[i] = str.charCodeAt(i) & 0xff;
+  return out;
+}
+
+export const SAMPLE_PRESETS: SamplePreset[] = [
