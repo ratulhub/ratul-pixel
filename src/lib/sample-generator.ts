@@ -60,3 +60,19 @@ function drawScenicCanvas(
   // Horizon silhouette
   ctx.fillStyle = palette.line;
   ctx.globalAlpha = 0.25;
+  ctx.fillRect(48, height * 0.72, width - 96, 1.5);
+  ctx.globalAlpha = 1;
+
+  // Clean technical specimen caption inside sample image
+  ctx.fillStyle = palette.line;
+  ctx.font = '600 28px sans-serif';
+  ctx.fillText(palette.title, 76, height - 114);
+  ctx.font = '400 17px monospace';
+  ctx.fillText(palette.detail, 76, height - 80);
+
+  return canvas;
+}
+
+async function canvasToUint8(canvas: HTMLCanvasElement, mime: string, quality = 0.92): Promise<Uint8Array> {
+  const blob = await new Promise<Blob>((resolve) =>
+    canvas.toBlob((b) => resolve(b!), mime, quality)
