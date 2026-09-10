@@ -76,3 +76,18 @@ function drawScenicCanvas(
 async function canvasToUint8(canvas: HTMLCanvasElement, mime: string, quality = 0.92): Promise<Uint8Array> {
   const blob = await new Promise<Blob>((resolve) =>
     canvas.toBlob((b) => resolve(b!), mime, quality)
+  );
+  return new Uint8Array(await blob.arrayBuffer());
+}
+
+function injectPngChunksBeforeIend(pngBytes: Uint8Array, chunks: Uint8Array[]): Uint8Array {
+  const dec = new TextDecoder('latin1');
+  let iendOffset = pngBytes.length - 12;
+  let offset = 8;
+  while (offset + 12 <= pngBytes.length) {
+    const view = new DataView(pngBytes.buffer, pngBytes.byteOffset + offset, 8);
+    const len = view.getUint32(0, false);
+    const type = dec.decode(pngBytes.subarray(offset + 4, offset + 8));
+    if (type === 'IEND') {
+      iendOffset = offset;
+      break;
