@@ -91,3 +91,19 @@ function injectPngChunksBeforeIend(pngBytes: Uint8Array, chunks: Uint8Array[]): 
     if (type === 'IEND') {
       iendOffset = offset;
       break;
+    }
+    offset += 12 + len;
+  }
+
+  const extraLen = chunks.reduce((s, c) => s + c.length, 0);
+  const out = new Uint8Array(pngBytes.length + extraLen);
+  out.set(pngBytes.subarray(0, iendOffset), 0);
+  let pos = iendOffset;
+  for (const c of chunks) {
+    out.set(c, pos);
+    pos += c.length;
+  }
+  out.set(pngBytes.subarray(iendOffset), pos);
+  return out;
+}
+
