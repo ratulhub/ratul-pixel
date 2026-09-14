@@ -122,3 +122,19 @@ function binaryToUint8(str: string): Uint8Array {
 }
 
 export const SAMPLE_PRESETS: SamplePreset[] = [
+  {
+    id: 'kyoto-exif',
+    label: 'Camera EXIF + GPS',
+    subtitle: 'Fujifilm X-T5 JPEG',
+    fileName: 'kyoto_morning_35mm.jpg',
+    mimeType: 'image/jpeg',
+    build: async () => {
+      const canvas = drawScenicCanvas(1200, 800, {
+        bg1: '#eef2eb',
+        bg2: '#d9e5db',
+        accent: '#2c7a5b',
+        line: '#1f332c',
+        title: 'KYOTO MORNING SPECIMEN',
+        detail: 'FUJIFILM X-T5  |  XF 35mm f/1.4 R  |  1/500 s  f/2.0  ISO 400',
+      });
+      const rawJpeg = await canvasToUint8(canvas, 'image/jpeg', 0.92);
