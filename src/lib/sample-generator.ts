@@ -138,3 +138,19 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
         detail: 'FUJIFILM X-T5  |  XF 35mm f/1.4 R  |  1/500 s  f/2.0  ISO 400',
       });
       const rawJpeg = await canvasToUint8(canvas, 'image/jpeg', 0.92);
+      const exifObj = {
+        '0th': {
+          [piexif.ImageIFD.Make]: 'FUJIFILM',
+          [piexif.ImageIFD.Model]: 'X-T5',
+          [piexif.ImageIFD.Software]: 'Digital Camera X-T5 Ver 3.01',
+          [piexif.ImageIFD.DateTime]: '2026:11:18 07:42:19',
+          [piexif.ImageIFD.Artist]: 'Ratul Studio',
+          [piexif.ImageIFD.Copyright]: 'Sample photo for Ratul-Pixel inspection',
+          [piexif.ImageIFD.ImageDescription]: 'Morning light along Shirakawa Canal in Higashiyama',
+          [piexif.ImageIFD.Orientation]: 1,
+        },
+        Exif: {
+          [piexif.ExifIFD.DateTimeOriginal]: '2026:11:18 07:42:19',
+          [piexif.ExifIFD.DateTimeDigitized]: '2026:11:18 07:42:19',
+          [piexif.ExifIFD.ExposureTime]: [1, 500],
+          [piexif.ExifIFD.FNumber]: [20, 10],
