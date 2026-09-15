@@ -154,3 +154,18 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
           [piexif.ExifIFD.DateTimeDigitized]: '2026:11:18 07:42:19',
           [piexif.ExifIFD.ExposureTime]: [1, 500],
           [piexif.ExifIFD.FNumber]: [20, 10],
+          [piexif.ExifIFD.ISOSpeedRatings]: 400,
+          [piexif.ExifIFD.FocalLength]: [350, 10],
+          [piexif.ExifIFD.FocalLengthIn35mmFilm]: 53,
+          [piexif.ExifIFD.ExposureBiasValue]: [-33, 100],
+          [piexif.ExifIFD.MeteringMode]: 5,
+          [piexif.ExifIFD.Flash]: 16,
+          [piexif.ExifIFD.WhiteBalance]: 0,
+          [piexif.ExifIFD.ColorSpace]: 1,
+          [piexif.ExifIFD.LensMake]: 'FUJIFILM',
+          [piexif.ExifIFD.LensModel]: 'XF35mmF1.4 R',
+          [piexif.ExifIFD.UserComment]: 'ASCII\0\0\0Classic Chrome film simulation, handheld',
+        },
+        GPS: {
+          [piexif.GPSIFD.GPSLatitudeRef]: 'N',
+          [piexif.GPSIFD.GPSLatitude]: [
