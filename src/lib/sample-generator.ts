@@ -216,3 +216,19 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
         makePngTextChunk('Software', 'Stable Diffusion WebUI Forge'),
       ]);
     },
+  },
+  {
+    id: 'comfyui-workflow',
+    label: 'ComfyUI Workflow',
+    subtitle: 'Multi-pass Graph PNG',
+    fileName: 'timber_pavilion_comfyui.png',
+    mimeType: 'image/png',
+    build: async () => {
+      const canvas = drawScenicCanvas(1152, 896, {
+        bg1: '#eff3ee',
+        bg2: '#cfdcd4',
+        accent: '#286c58',
+        line: '#1b2b26',
+        title: 'TIMBER PAVILION GRAPH',
+        detail: 'ComfyUI  |  9 Nodes  |  2 Sampler Passes  |  Exportable .json',
+      });
