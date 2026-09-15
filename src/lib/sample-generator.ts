@@ -185,3 +185,18 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
         },
       };
       const exifBytes = piexif.dump(exifObj);
+      const outStr = piexif.insert(exifBytes, uint8ToBinary(rawJpeg));
+      return binaryToUint8(outStr);
+    },
+  },
+  {
+    id: 'forge-a1111',
+    label: 'AUTOMATIC1111 / Forge',
+    subtitle: 'AI Prompt + LoRAs PNG',
+    fileName: 'botanical_greenhouse_forge.png',
+    mimeType: 'image/png',
+    build: async () => {
+      const canvas = drawScenicCanvas(1024, 1024, {
+        bg1: '#f4f0e6',
+        bg2: '#d5e4d8',
+        accent: '#1f6e52',
