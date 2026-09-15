@@ -200,3 +200,19 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
         bg1: '#f4f0e6',
         bg2: '#d5e4d8',
         accent: '#1f6e52',
+        line: '#1a2f28',
+        title: 'BOTANICAL STUDIO STUDY',
+        detail: 'Forge SDXL  |  DPM++ 2M Karras  |  28 Steps  |  CFG 6.5',
+      });
+      const basePng = await canvasToUint8(canvas, 'image/png');
+      const infotext = [
+        'sunlit Victorian glasshouse interior with monstera and ceramic vessels on warm travertine bench, morning window shafts, medium format film grain, crisp botanical detail <lora:botanical_film_v2:0.75> <lora:daylight_architect:0.45>',
+        'Negative prompt: oversaturated, neon glow, plastic skin, watermark, blurry foreground, chromatic aberration',
+        'Steps: 28, Sampler: DPM++ 2M, Schedule type: Karras, CFG scale: 6.5, Seed: 3918472610, Size: 1024x1024, Model hash: 8c9d4e21af, Model: juggernautXL_ragnarok, VAE: sdxl_vae.safetensors, Clip skip: 2, Denoising strength: 0.42, Hires upscale: 1.5, Hires steps: 14, Hires upscaler: 4x-UltraSharp, Lora hashes: "botanical_film_v2: 7c6bad76eb54, daylight_architect: 3f90c21a4b88", Version: f2.0.1v1.10.1-previous-669',
+      ].join('\n');
+
+      return injectPngChunksBeforeIend(basePng, [
+        makePngTextChunk('parameters', infotext),
+        makePngTextChunk('Software', 'Stable Diffusion WebUI Forge'),
+      ]);
+    },
