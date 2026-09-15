@@ -169,3 +169,19 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
         GPS: {
           [piexif.GPSIFD.GPSLatitudeRef]: 'N',
           [piexif.GPSIFD.GPSLatitude]: [
+            [35, 1],
+            [0, 1],
+            [4176, 100],
+          ],
+          [piexif.GPSIFD.GPSLongitudeRef]: 'E',
+          [piexif.GPSIFD.GPSLongitude]: [
+            [135, 1],
+            [46, 1],
+            [516, 100],
+          ],
+          [piexif.GPSIFD.GPSAltitudeRef]: 0,
+          [piexif.GPSIFD.GPSAltitude]: [524, 10],
+          [piexif.GPSIFD.GPSDateStamp]: '2026:11:18',
+        },
+      };
+      const exifBytes = piexif.dump(exifObj);
