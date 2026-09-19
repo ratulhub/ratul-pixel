@@ -232,3 +232,18 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
         title: 'TIMBER PAVILION GRAPH',
         detail: 'ComfyUI  |  9 Nodes  |  2 Sampler Passes  |  Exportable .json',
       });
+      const basePng = await canvasToUint8(canvas, 'image/png');
+
+      const comfyPrompt = {
+        '1': {
+          class_type: 'CheckpointLoaderSimple',
+          inputs: { ckpt_name: 'flux1-dev-fp8.safetensors' },
+          _meta: { title: 'Load Checkpoint' },
+        },
+        '2': {
+          class_type: 'LoraLoader',
+          inputs: {
+            lora_name: 'nordic_timber_arch_v3.safetensors',
+            strength_model: 0.8,
+            strength_clip: 0.8,
+            model: ['1', 0],
