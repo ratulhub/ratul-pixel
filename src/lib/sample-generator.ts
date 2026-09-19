@@ -247,3 +247,19 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
             strength_model: 0.8,
             strength_clip: 0.8,
             model: ['1', 0],
+            clip: ['1', 1],
+          },
+          _meta: { title: 'Load LoRA' },
+        },
+        '3': {
+          class_type: 'CLIPTextEncode',
+          inputs: {
+            text: 'minimalist cedar timber pavilion beside calm pond, overcast Nordic daylight, architectural photography, 24mm tilt-shift lens, natural paper tones',
+            clip: ['2', 1],
+          },
+          _meta: { title: 'Positive Prompt' },
+        },
+        '4': {
+          class_type: 'CLIPTextEncode',
+          inputs: {
+            text: 'cgi render, harsh shadows, oversaturated sky, text, logo',
