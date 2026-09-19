@@ -263,3 +263,18 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
           class_type: 'CLIPTextEncode',
           inputs: {
             text: 'cgi render, harsh shadows, oversaturated sky, text, logo',
+            clip: ['2', 1],
+          },
+          _meta: { title: 'Negative Prompt' },
+        },
+        '5': {
+          class_type: 'EmptyLatentImage',
+          inputs: { width: 1152, height: 896, batch_size: 1 },
+          _meta: { title: 'Empty Latent' },
+        },
+        '6': {
+          class_type: 'KSampler',
+          inputs: {
+            seed: 88240195321,
+            steps: 24,
+            cfg: 3.5,
