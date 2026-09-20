@@ -310,3 +310,18 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
           _meta: { title: 'Load VAE' },
         },
         '9': {
+          class_type: 'VAEDecode',
+          inputs: { samples: ['7', 0], vae: ['8', 0] },
+          _meta: { title: 'VAE Decode' },
+        },
+      };
+
+      const comfyWorkflow = {
+        last_node_id: 9,
+        last_link_id: 11,
+        nodes: Object.entries(comfyPrompt).map(([id, n], idx) => ({
+          id: Number(id),
+          type: n.class_type,
+          pos: [120 + (idx % 3) * 340, 80 + Math.floor(idx / 3) * 220],
+          size: [280, 140],
+          title: n._meta.title,
