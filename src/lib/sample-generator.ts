@@ -325,3 +325,19 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
           pos: [120 + (idx % 3) * 340, 80 + Math.floor(idx / 3) * 220],
           size: [280, 140],
           title: n._meta.title,
+        })),
+        links: [],
+        version: 0.4,
+      };
+
+      return injectPngChunksBeforeIend(basePng, [
+        makePngTextChunk('prompt', JSON.stringify(comfyPrompt)),
+        makePngTextChunk('workflow', JSON.stringify(comfyWorkflow)),
+      ]);
+    },
+  },
+  {
+    id: 'c2pa-provenance',
+    label: 'C2PA + IPTC Provenance',
+    subtitle: 'AI Credentials PNG',
+    fileName: 'editorial_ceramic_provenance.png',
