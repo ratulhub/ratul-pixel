@@ -356,3 +356,19 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
       const xmpXml = `<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?>
 <x:xmpmeta xmlns:x="adobe:ns:meta/">
   <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+    <rdf:Description rdf:about=""
+      xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+      xmlns:iptcExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/"
+      xmlns:plus="http://ns.useplus.org/ldf/xmp/1.0/"
+      xmlns:tdm="http://www.w3.org/ns/tdmrep/"
+      xmp:CreatorTool="Studio Generative Engine 4.2"
+      iptcExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+      plus:DataMining="http://ns.useplus.org/ldf/vocab/DMI-PROHIBITED"
+      tdm:reservation="1">
+      <dc:description xmlns:dc="http://purl.org/dc/elements/1.1/">
+        <rdf:Alt><rdf:li xml:lang="x-default">Hand-thrown stoneware pitcher on sunlit linen table</rdf:li></rdf:Alt>
+      </dc:description>
+    </rdf:Description>
+  </rdf:RDF>
+</x:xmpmeta>
+<?xpacket end="w"?>`;
