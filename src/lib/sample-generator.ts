@@ -341,3 +341,18 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
     label: 'C2PA + IPTC Provenance',
     subtitle: 'AI Credentials PNG',
     fileName: 'editorial_ceramic_provenance.png',
+    mimeType: 'image/png',
+    build: async () => {
+      const canvas = drawScenicCanvas(1080, 760, {
+        bg1: '#f5f2e8',
+        bg2: '#e1e8de',
+        accent: '#2c765a',
+        line: '#22332c',
+        title: 'CONTENT PROVENANCE SPECIMEN',
+        detail: 'IPTC trainedAlgorithmicMedia  |  TDM Opt-Out  |  C2PA Box',
+      });
+      const basePng = await canvasToUint8(canvas, 'image/png');
+
+      const xmpXml = `<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/">
+  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
