@@ -372,3 +372,18 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
   </rdf:RDF>
 </x:xmpmeta>
 <?xpacket end="w"?>`;
+
+      // Add a minimal C2PA-labeled JUMBF caBX chunk so C2PA inspection is demonstrated cleanly
+      const c2paPayload = new TextEncoder().encode(
+        'jumb\0c2pa.manifest\0OpenAI API\0c2pa.created\0http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia'
+      );
+      const cabx = makePngChunk('caBX', c2paPayload);
+
+      return injectPngChunksBeforeIend(basePng, [
+        makePngTextChunk('XML:com.adobe.xmp', xmpXml),
+        makePngTextChunk('Description', 'Hand-thrown stoneware pitcher on sunlit linen table'),
+        cabx,
+      ]);
+    },
+  },
+];
