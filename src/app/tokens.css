@@ -10,3 +10,10 @@
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
   --color-paper: oklch(97.6% 0.011 88); --color-paper-2: oklch(96.5% 0.02 160); --color-paper-3: oklch(93% 0.036 160);
   --color-sheet: oklch(99.1% 0.006 88);
+  --color-ink: oklch(21% 0.025 170); --color-ink-2: oklch(31% 0.02 170); --color-muted: oklch(46% 0.024 165);
+  --color-rule: oklch(86.5% 0.022 140);
+  --color-accent: oklch(46% 0.125 160); --color-accent-deep: oklch(38% 0.105 162); --color-accent-soft: oklch(91% 0.055 160); --color-accent-ink: oklch(99% 0.006 160);
+  --color-focus: oklch(43% 0.14 160);
+  --color-edited-bg: oklch(95% 0.04 88); --color-edited-ink: oklch(35% 0.08 65);
+  --color-deleted-bg: oklch(95.5% 0.028 24); --color-deleted-ink: oklch(42% 0.14 24);
+  --color-added-bg: oklch(93.5% 0.05 160); --color-added-ink: oklch(33% 0.09 160);
