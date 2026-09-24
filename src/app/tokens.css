@@ -17,3 +17,9 @@
   --color-edited-bg: oklch(95% 0.04 88); --color-edited-ink: oklch(35% 0.08 65);
   --color-deleted-bg: oklch(95.5% 0.028 24); --color-deleted-ink: oklch(42% 0.14 24);
   --color-added-bg: oklch(93.5% 0.05 160); --color-added-ink: oklch(33% 0.09 160);
+  --color-highlight-bg: oklch(91.5% 0.095 92);
+  --color-backdrop: oklch(21% 0.025 170 / 0.34);
+  --color-error-bg: oklch(95.5% 0.028 24);
+  --p-mon: oklch(85% 0.052 22); --p-tue: oklch(87.5% 0.058 64); --p-wed: oklch(91.5% 0.064 98); --p-thu: oklch(86.5% 0.075 160);
+  --p-fri: oklch(87% 0.048 210); --p-sat: oklch(84% 0.045 270); --p-sun: oklch(84% 0.048 322);
+  --light: oklch(99.4% 0.016 84); --glint: oklch(99.6% 0.004 88);
