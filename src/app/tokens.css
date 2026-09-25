@@ -29,3 +29,9 @@
   --radius-card: 14px; --radius-input: 10px; --radius-sm: 6px; --radius-pill: 999px; --rule-hair: 1px;
   --shadow-card: 0 1px 2px oklch(30% 0.03 165 / 0.08), 0 12px 24px -16px oklch(40% 0.08 165 / 0.22);
   --shadow-dropdown: 0 2px 6px oklch(25% 0.03 165 / 0.10), 0 14px 28px -12px oklch(30% 0.04 165 / 0.18);
+  --shadow-btn: inset 0 1px 0 var(--glint), 0 1px 0 var(--color-rule);
+  --shadow-btn-primary: 0 1px 0 var(--color-accent-deep);
+  --tracking-display: -0.03em; --display-weight: 700;
+  --topbar-height: 58px;
+  --control-height: 36px;
+}
