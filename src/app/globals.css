@@ -24,3 +24,30 @@
   background: var(--color-paper);
   border-bottom: var(--rule-hair) solid var(--color-rule);
   padding: var(--space-xs) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.rp-topbar-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--control-height);
+  flex-wrap: wrap;
+}
+
+.rp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  text-decoration: none;
+  color: var(--color-ink);
+  flex-shrink: 0;
+  padding-right: var(--space-xs);
+}
+
+.rp-brand-mark {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
