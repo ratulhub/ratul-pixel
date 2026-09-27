@@ -78,3 +78,30 @@
   display: flex;
   align-items: center;
 }
+
+.rp-search-icon {
+  position: absolute;
+  left: var(--space-sm);
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.rp-input {
+  width: 100%;
+  height: var(--control-height);
+  padding: 0 var(--space-sm);
+  border: var(--rule-hair) solid var(--color-muted);
+  border-radius: var(--radius-input);
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  line-height: 1.25;
+  outline: 2px solid transparent;
+  outline-offset: -3px;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.rp-input--search {
+  padding-left: calc(var(--space-sm) + var(--space-md) + var(--space-2xs));
+  padding-right: var(--space-xl);
+}
