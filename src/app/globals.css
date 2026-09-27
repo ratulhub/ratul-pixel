@@ -51,3 +51,30 @@
   width: 28px;
   height: 28px;
   flex-shrink: 0;
+}
+
+.rp-brand-name {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-lg);
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.rp-divider-v {
+  width: var(--rule-hair);
+  height: 20px;
+  background: var(--color-rule);
+  flex-shrink: 0;
+}
+
+/* Search input */
+.rp-search-wrap {
+  position: relative;
+  flex: 1 1 220px;
+  min-width: 180px;
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+}
