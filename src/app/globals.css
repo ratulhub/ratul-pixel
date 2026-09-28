@@ -105,3 +105,30 @@
   padding-left: calc(var(--space-sm) + var(--space-md) + var(--space-2xs));
   padding-right: var(--space-xl);
 }
+
+.rp-input::placeholder {
+  color: var(--color-muted);
+}
+
+@media (hover: hover) {
+  .rp-input:hover:not(:disabled) {
+    background: var(--color-paper-2);
+  }
+}
+
+.rp-input:focus-visible {
+  outline-color: var(--color-focus);
+  border-color: var(--color-ink-2);
+}
+
+.rp-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rp-input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.rp-search-clear {
+  position: absolute;
