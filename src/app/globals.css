@@ -132,3 +132,30 @@
 
 .rp-search-clear {
   position: absolute;
+  right: var(--space-2xs);
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .rp-search-clear:hover {
+    background: var(--color-paper-3);
+    color: var(--color-ink);
+  }
+}
+
+.rp-search-kbd {
+  position: absolute;
+  right: var(--space-xs);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  padding: var(--space-3xs) var(--space-2xs);
