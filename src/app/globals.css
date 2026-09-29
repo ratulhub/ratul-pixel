@@ -186,3 +186,30 @@
 }
 
 @media (hover: hover) {
+  .rp-btn:hover:not(:disabled) {
+    background: var(--color-paper-2);
+    border-color: var(--color-muted);
+  }
+}
+
+.rp-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.rp-btn:disabled,
+.rp-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rp-btn--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent-deep);
+  color: var(--color-accent-ink);
+  box-shadow: var(--shadow-btn-primary);
+}
+
+@media (hover: hover) {
+  .rp-btn--primary:hover:not(:disabled) {
+    background: var(--color-accent-deep);
+    border-color: var(--color-accent-deep);
