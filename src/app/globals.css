@@ -213,3 +213,30 @@
   .rp-btn--primary:hover:not(:disabled) {
     background: var(--color-accent-deep);
     border-color: var(--color-accent-deep);
+  }
+}
+
+.rp-btn--subtle {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .rp-btn--subtle:hover:not(:disabled) {
+    background: var(--color-paper-2);
+    border-color: transparent;
+  }
+}
+
+.rp-btn--active {
+  border-color: var(--color-accent);
+  color: var(--color-accent-deep);
+}
+
+.rp-btn--danger {
+  color: var(--color-deleted-ink);
+  border-color: var(--color-rule);
+}
+
+@media (hover: hover) {
