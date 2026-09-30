@@ -266,3 +266,30 @@
   position: relative;
   display: inline-flex;
 }
+
+.rp-menu {
+  position: absolute;
+  top: calc(100% + var(--space-2xs));
+  right: 0;
+  min-width: 224px;
+  z-index: var(--z-dropdown);
+  background: var(--color-sheet);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-input);
+  box-shadow: var(--shadow-dropdown);
+  padding: var(--space-2xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.rp-menu--left {
+  left: 0;
+  right: auto;
+}
+
+.rp-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
