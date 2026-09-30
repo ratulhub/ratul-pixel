@@ -240,3 +240,29 @@
 }
 
 @media (hover: hover) {
+  .rp-btn--danger:hover:not(:disabled) {
+    background: var(--color-deleted-bg);
+    border-color: var(--color-deleted-ink);
+  }
+}
+
+.rp-btn--sm {
+  height: 32px;
+  padding: 0 var(--space-xs);
+  font-size: var(--text-xs);
+  border-radius: var(--radius-sm);
+}
+
+.rp-btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+/* Dropdown menu */
+.rp-menu-anchor {
+  position: relative;
+  display: inline-flex;
+}
