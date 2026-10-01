@@ -293,3 +293,30 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-sm);
+  width: 100%;
+  min-height: 34px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .rp-menu-item:hover:not(:disabled) {
+    background: var(--color-paper-2);
+  }
+}
+
+.rp-menu-item:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rp-menu-item--danger {
+  color: var(--color-deleted-ink);
+}
