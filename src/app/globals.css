@@ -320,3 +320,30 @@
 .rp-menu-item--danger {
   color: var(--color-deleted-ink);
 }
+
+@media (hover: hover) {
+  .rp-menu-item--danger:hover:not(:disabled) {
+    background: var(--color-deleted-bg);
+  }
+}
+
+.rp-menu-sep {
+  height: var(--rule-hair);
+  background: var(--color-rule);
+  margin: var(--space-2xs) 0;
+}
+
+.rp-menu-meta {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+/* Filter strip */
+.rp-filter-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  overflow-x: auto;
+  padding-bottom: var(--space-3xs);
+}
