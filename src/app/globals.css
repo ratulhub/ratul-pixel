@@ -347,3 +347,30 @@
   overflow-x: auto;
   padding-bottom: var(--space-3xs);
 }
+
+.rp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  height: 32px;
+  padding: 0 var(--space-sm);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  background: var(--color-sheet);
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .rp-chip:hover:not(:disabled) {
+    background: var(--color-paper-2);
+    border-color: var(--color-muted);
+  }
+}
+
+.rp-chip--active {
+  background: var(--color-accent-soft);
