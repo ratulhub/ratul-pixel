@@ -428,3 +428,30 @@
 .rp-workbench--no-rail {
   grid-template-columns: minmax(0, 1fr) 368px;
 }
+
+.rp-workbench--no-inspector {
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+
+.rp-workbench--table-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Left group rail */
+.rp-rail {
+  background: var(--color-paper-2);
+  border-right: var(--rule-hair) solid var(--color-rule);
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.rp-rail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2xs) var(--space-xs);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
