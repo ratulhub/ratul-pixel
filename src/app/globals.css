@@ -401,3 +401,30 @@
   color: var(--color-edited-ink);
   font-size: var(--text-sm);
   flex-wrap: wrap;
+}
+
+.rp-staged-info {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-weight: 500;
+}
+
+.rp-staged-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* Main 3-pane workbench */
+.rp-workbench {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 368px;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.rp-workbench--no-rail {
+  grid-template-columns: minmax(0, 1fr) 368px;
+}
