@@ -482,3 +482,30 @@
   gap: var(--space-xs);
   height: 34px;
   padding: 0 var(--space-xs);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .rp-rail-btn:hover {
+    background: var(--color-paper-3);
+  }
+}
+
+.rp-rail-btn--ai {
+  color: var(--color-accent-deep);
+  font-weight: 500;
+}
+
+.rp-rail-btn--hidden {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+.rp-rail-name {
+  overflow: hidden;
