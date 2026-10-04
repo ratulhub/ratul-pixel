@@ -535,3 +535,30 @@
   flex-shrink: 0;
 }
 
+@media (hover: hover) {
+  .rp-rail-eye:hover {
+    background: var(--color-paper-3);
+    color: var(--color-ink);
+  }
+}
+
+/* Center metadata table pane */
+.rp-table-pane {
+  min-width: 0;
+  background: var(--color-sheet);
+  display: flex;
+  flex-direction: column;
+}
+
+.rp-file-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-paper);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-sm);
+  flex-wrap: wrap;
+}
+
