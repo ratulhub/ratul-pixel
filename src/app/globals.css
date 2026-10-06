@@ -724,3 +724,30 @@
 }
 
 .rp-row--deleted .rp-cell-val,
+.rp-row--removed .rp-cell-val {
+  text-decoration: line-through;
+}
+
+.rp-row td {
+  padding: var(--space-xs) var(--space-sm);
+  vertical-align: top;
+}
+
+.rp-cell-mono {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rp-cell-name {
+  font-weight: 500;
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+}
+
+.rp-cell-val {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-ink-2);
