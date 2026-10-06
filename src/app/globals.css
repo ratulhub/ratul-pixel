@@ -697,3 +697,30 @@
   .rp-row:hover {
     background: var(--color-paper-2);
   }
+}
+
+.rp-row--selected {
+  background: var(--color-accent-soft);
+}
+
+@media (hover: hover) {
+  .rp-row--selected:hover {
+    background: var(--color-accent-soft);
+  }
+}
+
+.rp-row--edited {
+  background: var(--color-edited-bg);
+}
+
+.rp-row--added {
+  background: var(--color-added-bg);
+}
+
+.rp-row--deleted,
+.rp-row--removed {
+  background: var(--color-deleted-bg);
+  color: var(--color-deleted-ink);
+}
+
+.rp-row--deleted .rp-cell-val,
