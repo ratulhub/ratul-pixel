@@ -777,3 +777,30 @@
   font-weight: 500;
   background: var(--color-paper-3);
   color: var(--color-ink-2);
+  white-space: nowrap;
+}
+
+.rp-tag-pill--edited {
+  background: var(--color-edited-bg);
+  color: var(--color-edited-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+}
+
+.rp-tag-pill--deleted {
+  background: var(--color-deleted-bg);
+  color: var(--color-deleted-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+}
+
+.rp-tag-pill--added {
+  background: var(--color-added-bg);
+  color: var(--color-added-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+}
+
+.rp-mark {
+  background: var(--color-highlight-bg);
+  color: var(--color-ink);
+  border-radius: var(--space-3xs);
+  padding: 0 var(--space-3xs);
+}
