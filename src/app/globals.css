@@ -831,3 +831,30 @@
 }
 
 .rp-insp-title {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-title);
+  color: var(--color-ink);
+}
+
+/* Image preview frame */
+.rp-preview-frame {
+  position: relative;
+  border-radius: var(--radius-input);
+  overflow: hidden;
+  background: var(--color-paper-3);
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rp-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Exposure strip — hairline-divided tabular figures */
+.rp-exposure-grid {
+  display: grid;
