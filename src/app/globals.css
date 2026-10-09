@@ -912,3 +912,30 @@
   min-width: 0;
 }
 
+.rp-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--color-accent-deep);
+  font-weight: 500;
+  margin-top: var(--space-3xs);
+}
+
+/* AI Generation panel */
+.rp-ai-well {
+  background: var(--color-paper-2);
+  border-radius: var(--radius-input);
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.rp-prompt-text {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  color: var(--color-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 150px;
