@@ -858,3 +858,30 @@
 /* Exposure strip — hairline-divided tabular figures */
 .rp-exposure-grid {
   display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: var(--rule-hair) solid var(--color-rule);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  padding: var(--space-xs) 0;
+}
+
+.rp-exposure-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  padding-inline: var(--space-xs);
+  border-left: var(--rule-hair) solid var(--color-rule);
+}
+
+.rp-exposure-cell:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.rp-exposure-val {
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
