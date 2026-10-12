@@ -1020,3 +1020,29 @@
   font-weight: 500;
   cursor: pointer;
 }
+
+.rp-pass-tab--active {
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-btn);
+}
+
+/* Selected tag inspector */
+.rp-value-well {
+  background: var(--color-sheet);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--color-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.rp-textarea {
+  width: 100%;
+  min-height: 96px;
