@@ -1100,3 +1100,30 @@
 .rp-cmd-badge--write {
   background: var(--color-edited-bg);
   color: var(--color-edited-ink);
+}
+
+.rp-cmd-code {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Empty, Loading, Error states */
+.rp-state-box {
+  padding: var(--space-2xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  max-width: 56ch;
+}
+
+.rp-state-box--error {
+  background: var(--color-error-bg);
+  border-radius: var(--radius-card);
+  margin: var(--space-lg);
