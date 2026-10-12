@@ -1127,3 +1127,30 @@
   background: var(--color-error-bg);
   border-radius: var(--radius-card);
   margin: var(--space-lg);
+}
+
+.rp-sample-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.rp-skeleton-row {
+  height: 36px;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 0 var(--space-md);
+}
+
+.rp-skeleton-bar {
+  height: 12px;
+  border-radius: var(--space-2xs);
+  background: var(--color-paper-3);
+  animation: rp-pulse 1.4s var(--ease-in-out) infinite;
+}
+
+@keyframes rp-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
