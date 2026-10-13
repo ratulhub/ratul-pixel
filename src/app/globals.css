@@ -1154,3 +1154,30 @@
 @keyframes rp-pulse {
   0%, 100% { opacity: 0.45; }
   50% { opacity: 0.9; }
+}
+
+/* Drag overlay */
+.rp-drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: var(--color-backdrop);
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg);
+}
+
+.rp-drop-box {
+  background: var(--color-sheet);
+  border: 2px dashed var(--color-accent);
+  border-radius: var(--radius-card);
+  padding: var(--space-xl);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  max-width: 420px;
+}
+
+/* Native dialog for Add Tag */
