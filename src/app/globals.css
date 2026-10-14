@@ -1262,3 +1262,29 @@
   .rp-workbench--no-inspector {
     grid-template-columns: minmax(0, 1fr);
   }
+  .rp-inspector {
+    border-left: 0;
+    border-top: var(--rule-hair) solid var(--color-rule);
+    max-height: none;
+  }
+  .rp-table-scroll {
+    max-height: 60dvh;
+  }
+  .rp-col-id {
+    display: none;
+  }
+  .rp-cmdbar {
+    position: static;
+  }
+  .rp-privacy-note {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .rp-btn,
+  .rp-input,
+  .rp-chip {
+    min-height: 44px;
+  }
+}
