@@ -1235,3 +1235,30 @@
 
 .rp-privacy-note {
   font-size: var(--text-xs);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.rp-table-scroll:focus-visible,
+.rp-inspector:focus-visible,
+.rp-filter-row:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+/* Responsive collapse */
+@media (max-width: 72rem) {
+  .rp-workbench {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+  .rp-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 56rem) {
+  .rp-workbench,
+  .rp-workbench--no-rail,
+  .rp-workbench--no-inspector {
+    grid-template-columns: minmax(0, 1fr);
+  }
