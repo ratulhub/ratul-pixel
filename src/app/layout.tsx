@@ -21,3 +21,14 @@ const dmMono = DM_Mono({
   weight: ['400', '500'],
   variable: '--font-dm-mono',
   display: 'swap',
+});
+
+export const metadata: Metadata = {
+  title: 'Ratul-Pixel: EXIF and AI Metadata Inspector',
+  description:
+    'Inspect, filter, edit, and strip EXIF, IPTC, XMP, GPS, ComfyUI, AUTOMATIC1111, and C2PA metadata directly in your browser.',
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
