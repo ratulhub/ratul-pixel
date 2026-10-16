@@ -32,3 +32,14 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${schibsted.variable} ${instrument.variable} ${dmMono.variable}`}
+    >
+      <body>{children}</body>
+    </html>
+  );
+}
