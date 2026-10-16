@@ -9,3 +9,15 @@ const schibsted = Schibsted_Grotesk({
   display: 'swap',
 });
 
+const instrument = Instrument_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-instrument',
+  display: 'swap',
+});
+
+const dmMono = DM_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-dm-mono',
+  display: 'swap',
