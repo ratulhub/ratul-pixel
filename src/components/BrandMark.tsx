@@ -26,3 +26,31 @@ export function BrandMark() {
         fill="var(--color-accent)"
       />
       <rect
+        x="15.5"
+        y="6.5"
+        width="6"
+        height="6"
+        rx="1.5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+      <rect
+        x="6.5"
+        y="15.5"
+        width="6"
+        height="6"
+        rx="1.5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+      <rect
+        x="15.5"
+        y="15.5"
+        width="6"
+        height="6"
+        rx="1.5"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
