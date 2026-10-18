@@ -40,3 +40,24 @@ export function AiInspectorSection({
     ? shownParams
     : shownParams.slice(0, MAX_PARAMS_COLLAPSED);
   const visibleModels = showAllModels
+    ? info.models
+    : info.models.slice(0, MAX_MODELS_COLLAPSED);
+
+  const copyText = async (id: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(id);
+      window.setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 1600);
+    } catch {
+      // Clipboard blocked in insecure context
+    }
+  };
+
+  const downloadWorkflow = () => {
+    if (!info.workflow) return;
+    const base = fileName.replace(/\.[^.]+$/, '');
+    const blob = new Blob([info.workflow.workflowJson], {
+      type: 'application/json;charset=utf-8',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
