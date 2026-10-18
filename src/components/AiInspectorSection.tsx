@@ -19,3 +19,24 @@ interface AiInspectorSectionProps {
   onJumpToTag: (key: string) => void;
 }
 
+const MAX_PARAMS_COLLAPSED = 8;
+const MAX_MODELS_COLLAPSED = 3;
+
+export function AiInspectorSection({
+  info,
+  fileName,
+  onJumpToTag,
+}: AiInspectorSectionProps) {
+  const [selectedPass, setSelectedPass] = useState(0);
+  const [showAllParams, setShowAllParams] = useState(false);
+  const [showAllModels, setShowAllModels] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const activePass =
+    info.passes.length > 1 ? info.passes[selectedPass] ?? info.passes[0] : null;
+  const shownPrompts = activePass ? activePass.prompts : info.prompts;
+  const shownParams = activePass ? activePass.parameters : info.parameters;
+  const visibleParams = showAllParams
+    ? shownParams
+    : shownParams.slice(0, MAX_PARAMS_COLLAPSED);
+  const visibleModels = showAllModels
