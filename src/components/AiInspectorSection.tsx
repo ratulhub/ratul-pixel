@@ -82,3 +82,24 @@ export function AiInspectorSection({
 
   const kindLabel =
     info.kind === 'generated'
+      ? 'AI generated'
+      : info.kind === 'edited-with-ai'
+      ? 'Edited with AI'
+      : info.kind === 'captured'
+      ? 'Camera capture'
+      : 'AI metadata';
+
+  return (
+    <section className="rp-insp-section" aria-label="AI generation and provenance">
+      <div className="rp-insp-head">
+        <h2 className="rp-insp-title">
+          {info.version ? `${info.generator} ${info.version}` : info.generator}
+        </h2>
+        <span className="rp-tag-pill">
+          <Sparkles size={12} aria-hidden="true" />
+          <span>{kindLabel}</span>
+        </span>
+      </div>
+
+      {info.sourceKeys.length > 0 && (
+        <div className="rp-inline-actions">
