@@ -61,3 +61,24 @@ export function AiInspectorSection({
     });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
+    a.href = url;
+    a.download = `${base}_workflow.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const downloadAiJson = () => {
+    const base = fileName.replace(/\.[^.]+$/, '');
+    const blob = new Blob([JSON.stringify(info, null, 2)], {
+      type: 'application/json;charset=utf-8',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${base}_ai_metadata.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const kindLabel =
+    info.kind === 'generated'
