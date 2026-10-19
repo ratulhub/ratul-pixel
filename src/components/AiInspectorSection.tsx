@@ -103,3 +103,24 @@ export function AiInspectorSection({
 
       {info.sourceKeys.length > 0 && (
         <div className="rp-inline-actions">
+          {info.sourceKeys.slice(0, 2).map((srcKey) => (
+            <button
+              key={srcKey}
+              type="button"
+              className="rp-btn rp-btn--sm rp-btn--subtle"
+              onClick={() => onJumpToTag(srcKey)}
+            >
+              <ExternalLink size={12} aria-hidden="true" />
+              <span>Source: {srcKey}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {info.passes.length > 1 && (
+        <div className="rp-inline-actions">
+          <div className="rp-pass-tabs" role="tablist" aria-label="Sampler passes">
+            {info.passes.map((pass, idx) => (
+              <button
+                key={pass.title}
+                type="button"
