@@ -145,3 +145,25 @@ export function AiInspectorSection({
               className="rp-btn rp-btn--sm rp-btn--subtle"
               onClick={() => copyText(`prompt-${idx}`, p.text)}
             >
+              {copiedId === `prompt-${idx}` ? (
+                <Check size={12} aria-hidden="true" />
+              ) : (
+                <Copy size={12} aria-hidden="true" />
+              )}
+              <span>{copiedId === `prompt-${idx}` ? 'Copied' : 'Copy'}</span>
+            </button>
+          </div>
+          <div className="rp-prompt-text">{p.text}</div>
+        </div>
+      ))}
+
+      {info.characters.length > 0 && (
+        <div className="rp-ai-well">
+          <h3 className="rp-label">Character prompts</h3>
+          {info.characters.map((ch) => (
+            <div key={ch.index} className="rp-param-item">
+              <span className="rp-param-k">
+                Character {ch.index}
+                {ch.center ? ` (${ch.center})` : ''}
+              </span>
+              <span className="rp-prompt-text">{ch.caption}</span>
