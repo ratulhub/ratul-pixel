@@ -124,3 +124,24 @@ export function AiInspectorSection({
               <button
                 key={pass.title}
                 type="button"
+                role="tab"
+                aria-selected={selectedPass === idx}
+                className={`rp-pass-tab ${selectedPass === idx ? 'rp-pass-tab--active' : ''}`}
+                onClick={() => setSelectedPass(idx)}
+              >
+                {pass.title}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {shownPrompts.map((p, idx) => (
+        <div key={`${p.label}-${idx}`} className="rp-ai-well">
+          <div className="rp-insp-head">
+            <h3 className="rp-label">{p.label}</h3>
+            <button
+              type="button"
+              className="rp-btn rp-btn--sm rp-btn--subtle"
+              onClick={() => copyText(`prompt-${idx}`, p.text)}
+            >
