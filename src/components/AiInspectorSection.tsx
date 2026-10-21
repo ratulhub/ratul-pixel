@@ -167,3 +167,24 @@ export function AiInspectorSection({
                 {ch.center ? ` (${ch.center})` : ''}
               </span>
               <span className="rp-prompt-text">{ch.caption}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {visibleParams.length > 0 && (
+        <div>
+          <div className="rp-param-grid">
+            {visibleParams.map((param) => (
+              <div key={`${param.key}-${param.value}`} className="rp-param-item">
+                <span className="rp-param-k">{param.key}</span>
+                <span className="rp-param-v">{param.value}</span>
+              </div>
+            ))}
+          </div>
+          {shownParams.length > MAX_PARAMS_COLLAPSED && (
+            <button
+              type="button"
+              className="rp-btn rp-btn--sm rp-btn--subtle"
+              onClick={() => setShowAllParams((v) => !v)}
+            >
