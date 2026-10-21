@@ -188,3 +188,24 @@ export function AiInspectorSection({
               className="rp-btn rp-btn--sm rp-btn--subtle"
               onClick={() => setShowAllParams((v) => !v)}
             >
+              {showAllParams
+                ? 'Show fewer parameters'
+                : `Show all ${shownParams.length} parameters`}
+            </button>
+          )}
+        </div>
+      )}
+
+      {visibleModels.length > 0 && (
+        <div>
+          <h3 className="rp-label">Models and LoRAs</h3>
+          <ul className="rp-model-list">
+            {visibleModels.map((m, idx) => (
+              <li key={`${m.kind}-${m.name}-${idx}`} className="rp-model-row">
+                <div>
+                  <div className="rp-model-name">{m.name}</div>
+                  <div className="rp-model-sub">
+                    {m.kind}
+                    {m.weight ? `, weight ${m.weight}` : ''}
+                    {m.hash ? `, hash ${m.hash}` : ''}
+                  </div>
