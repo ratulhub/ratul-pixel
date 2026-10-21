@@ -209,3 +209,24 @@ export function AiInspectorSection({
                     {m.weight ? `, weight ${m.weight}` : ''}
                     {m.hash ? `, hash ${m.hash}` : ''}
                   </div>
+                </div>
+                {m.hash && (
+                  <button
+                    type="button"
+                    className="rp-btn rp-btn--sm rp-btn--subtle"
+                    onClick={() => copyText(`hash-${idx}`, m.hash!)}
+                  >
+                    {copiedId === `hash-${idx}` ? (
+                      <Check size={12} aria-hidden="true" />
+                    ) : (
+                      <Copy size={12} aria-hidden="true" />
+                    )}
+                    <span>{copiedId === `hash-${idx}` ? 'Copied' : 'Hash'}</span>
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+          {info.models.length > MAX_MODELS_COLLAPSED && (
+            <button
+              type="button"
