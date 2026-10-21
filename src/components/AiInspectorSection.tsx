@@ -230,3 +230,24 @@ export function AiInspectorSection({
           {info.models.length > MAX_MODELS_COLLAPSED && (
             <button
               type="button"
+              className="rp-btn rp-btn--sm rp-btn--subtle"
+              onClick={() => setShowAllModels((v) => !v)}
+            >
+              {showAllModels
+                ? 'Show fewer models'
+                : `Show ${info.models.length - MAX_MODELS_COLLAPSED} more`}
+            </button>
+          )}
+        </div>
+      )}
+
+      {info.workflow && (
+        <div className="rp-ai-well">
+          <div className="rp-insp-head">
+            <h3 className="rp-label">ComfyUI workflow</h3>
+            <span className="rp-cell-mono">
+              {(info.workflow.jsonBytes / 1024).toFixed(1)} KB
+            </span>
+          </div>
+          <div className="rp-param-grid">
+            <div className="rp-param-item">
