@@ -251,3 +251,24 @@ export function AiInspectorSection({
           </div>
           <div className="rp-param-grid">
             <div className="rp-param-item">
+              <span className="rp-param-k">Nodes</span>
+              <span className="rp-param-v">{info.workflow.nodeCount}</span>
+            </div>
+            <div className="rp-param-item">
+              <span className="rp-param-k">Samplers</span>
+              <span className="rp-param-v">{info.workflow.samplerCount}</span>
+            </div>
+          </div>
+          <div className="rp-inline-actions">
+            <button
+              type="button"
+              className="rp-btn rp-btn--sm"
+              onClick={downloadWorkflow}
+            >
+              <Download size={13} aria-hidden="true" />
+              <span>Save workflow .json</span>
+            </button>
+            <button
+              type="button"
+              className="rp-btn rp-btn--sm rp-btn--subtle"
+              onClick={() => copyText('workflow', info.workflow!.workflowJson)}
