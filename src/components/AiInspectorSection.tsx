@@ -293,3 +293,24 @@ export function AiInspectorSection({
                 <ShieldAlert size={12} aria-hidden="true" />
                 <span>{sec.badge}</span>
               </span>
+            )}
+          </div>
+          <dl className="rp-dl">
+            {sec.rows.map((r) => (
+              <div key={`${r.label}-${r.value}`} style={{ display: 'contents' }}>
+                <dt>{r.label}</dt>
+                <dd>{r.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+
+      <div className="rp-inline-actions">
+        {info.prompts.length > 0 && (
+          <button
+            type="button"
+            className="rp-btn rp-btn--sm"
+            onClick={() => copyText('a1111', formatAiAsA1111Text(info))}
+          >
+            {copiedId === 'a1111' ? (
