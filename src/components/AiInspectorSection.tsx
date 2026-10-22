@@ -272,3 +272,24 @@ export function AiInspectorSection({
               type="button"
               className="rp-btn rp-btn--sm rp-btn--subtle"
               onClick={() => copyText('workflow', info.workflow!.workflowJson)}
+            >
+              {copiedId === 'workflow' ? (
+                <Check size={13} aria-hidden="true" />
+              ) : (
+                <Layers size={13} aria-hidden="true" />
+              )}
+              <span>{copiedId === 'workflow' ? 'Copied' : 'Copy JSON'}</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {info.provenance.map((sec) => (
+        <div key={sec.title} className="rp-ai-well">
+          <div className="rp-insp-head">
+            <h3 className="rp-label">{sec.title}</h3>
+            {sec.badge && (
+              <span className="rp-tag-pill">
+                <ShieldAlert size={12} aria-hidden="true" />
+                <span>{sec.badge}</span>
+              </span>
