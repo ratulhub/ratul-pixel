@@ -314,3 +314,24 @@ export function AiInspectorSection({
             onClick={() => copyText('a1111', formatAiAsA1111Text(info))}
           >
             {copiedId === 'a1111' ? (
+              <Check size={13} aria-hidden="true" />
+            ) : (
+              <Copy size={13} aria-hidden="true" />
+            )}
+            <span>
+              {copiedId === 'a1111' ? 'Copied A1111 text' : 'Copy A1111 text'}
+            </span>
+          </button>
+        )}
+        <button
+          type="button"
+          className="rp-btn rp-btn--sm rp-btn--subtle"
+          onClick={downloadAiJson}
+        >
+          <Download size={13} aria-hidden="true" />
+          <span>Export AI JSON</span>
+        </button>
+      </div>
+    </section>
+  );
+}
