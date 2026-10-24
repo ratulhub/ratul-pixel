@@ -73,3 +73,22 @@ export function SelectedTagEditor({
     a.download = `${row.group}_${row.tagName}.bin`;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const canModify = !row.isReadOnly && !row.isAi && row.editState !== 'removed';
+  const rawSame = row.rawValue === row.value;
+
+  return (
+    <section className="rp-insp-section" aria-label="Selected tag inspector">
+      <div className="rp-insp-head">
+        <div className="rp-inline-actions">
+          <span className="rp-tag-pill">{row.group}</span>
+          <span className="rp-cell-mono">{row.tagId}</span>
+        </div>
+        <button
+          type="button"
+          className="rp-btn rp-btn--sm rp-btn--subtle"
+          onClick={onClearSelection}
+          aria-label="Close tag inspector"
+        >
+          <X size={14} aria-hidden="true" />
