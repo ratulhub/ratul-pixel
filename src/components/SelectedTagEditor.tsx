@@ -35,3 +35,22 @@ export function SelectedTagEditor({
   const [isEditing, setIsEditing] = useState(false);
   const [draft, setDraft] = useState('');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    setIsEditing(false);
+    setDraft(row?.value ?? '');
+  }, [row?.key, row?.value]);
+
+  if (!row) {
+    return (
+      <section className="rp-insp-section" aria-label="Selected tag">
+        <h2 className="rp-insp-title">Selected tag</h2>
+        <p className="rp-helper">
+          Select any row in the metadata table to inspect its raw value, tag key, or edit it inline.
+        </p>
+      </section>
+    );
+  }
+
+  const copyField = async (id: string, value: string) => {
+    try {
