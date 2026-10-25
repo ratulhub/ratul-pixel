@@ -92,3 +92,22 @@ export function SelectedTagEditor({
           aria-label="Close tag inspector"
         >
           <X size={14} aria-hidden="true" />
+        </button>
+      </div>
+
+      <h2 className="rp-insp-title">{row.name}</h2>
+
+      {row.aiFieldsCount > 0 && (
+        <button
+          type="button"
+          className="rp-btn rp-btn--sm"
+          onClick={onJumpToAiGroup}
+        >
+          <Sparkles size={13} aria-hidden="true" />
+          <span>Parsed into {row.aiFieldsCount} AI fields</span>
+        </button>
+      )}
+
+      {isEditing ? (
+        <div className="rp-field">
+          <label className="rp-label" htmlFor="rp-tag-edit-area">
