@@ -111,3 +111,22 @@ export function SelectedTagEditor({
       {isEditing ? (
         <div className="rp-field">
           <label className="rp-label" htmlFor="rp-tag-edit-area">
+            Staged value
+          </label>
+          <textarea
+            id="rp-tag-edit-area"
+            className="rp-textarea"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+          />
+          <div className="rp-inline-actions">
+            <button
+              type="button"
+              className="rp-btn rp-btn--sm rp-btn--primary"
+              onClick={() => {
+                onEditApply(row.key, draft);
+                setIsEditing(false);
+              }}
+            >
+              <Check size={13} aria-hidden="true" />
+              <span>Stage change</span>
