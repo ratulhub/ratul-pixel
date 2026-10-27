@@ -130,3 +130,22 @@ export function SelectedTagEditor({
             >
               <Check size={13} aria-hidden="true" />
               <span>Stage change</span>
+            </button>
+            <button
+              type="button"
+              className="rp-btn rp-btn--sm"
+              onClick={() => {
+                setDraft(row.value);
+                setIsEditing(false);
+              }}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="rp-value-well">{row.value || '(empty)'}</div>
+      )}
+
+      {row.editState === 'edited' && row.originalValue !== undefined && (
+        <p className="rp-helper">Was: {row.originalValue}</p>
