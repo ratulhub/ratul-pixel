@@ -149,3 +149,22 @@ export function SelectedTagEditor({
 
       {row.editState === 'edited' && row.originalValue !== undefined && (
         <p className="rp-helper">Was: {row.originalValue}</p>
+      )}
+
+      <dl className="rp-dl">
+        <dt>Tag key</dt>
+        <dd className="rp-cell-mono">{row.key}</dd>
+        <dt>Raw (-n)</dt>
+        <dd className="rp-cell-mono">
+          {rawSame ? '(same as value)' : row.rawValue}
+        </dd>
+        <dt>Format</dt>
+        <dd className="rp-cell-mono">{row.format}</dd>
+      </dl>
+
+      <div className="rp-inline-actions">
+        <button
+          type="button"
+          className="rp-btn rp-btn--sm"
+          onClick={() => copyField('value', row.value)}
+        >
