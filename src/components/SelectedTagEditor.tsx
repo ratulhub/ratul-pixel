@@ -168,3 +168,22 @@ export function SelectedTagEditor({
           className="rp-btn rp-btn--sm"
           onClick={() => copyField('value', row.value)}
         >
+          {copiedKey === 'value' ? (
+            <Check size={13} aria-hidden="true" />
+          ) : (
+            <Copy size={13} aria-hidden="true" />
+          )}
+          <span>{copiedKey === 'value' ? 'Copied' : 'Copy value'}</span>
+        </button>
+
+        <button
+          type="button"
+          className="rp-btn rp-btn--sm rp-btn--subtle"
+          onClick={() => copyField('key', row.key)}
+        >
+          {copiedKey === 'key' ? (
+            <Check size={13} aria-hidden="true" />
+          ) : (
+            <Copy size={13} aria-hidden="true" />
+          )}
+          <span>{copiedKey === 'key' ? 'Copied' : 'Copy key'}</span>
