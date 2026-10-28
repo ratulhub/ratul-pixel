@@ -187,3 +187,22 @@ export function SelectedTagEditor({
             <Copy size={13} aria-hidden="true" />
           )}
           <span>{copiedKey === 'key' ? 'Copied' : 'Copy key'}</span>
+        </button>
+
+        {row.isBinary && row.tag?.binaryData && (
+          <button
+            type="button"
+            className="rp-btn rp-btn--sm"
+            onClick={downloadBinary}
+          >
+            <Download size={13} aria-hidden="true" />
+            <span>Save binary</span>
+          </button>
+        )}
+
+        {canModify && !isEditing && row.editState !== 'deleted' && (
+          <button
+            type="button"
+            className="rp-btn rp-btn--sm"
+            onClick={() => setIsEditing(true)}
+          >
