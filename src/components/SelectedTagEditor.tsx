@@ -225,3 +225,22 @@ export function SelectedTagEditor({
         {row.addedId ? (
           <button
             type="button"
+            className="rp-btn rp-btn--sm rp-btn--danger"
+            onClick={() => onRemoveAdded(row.addedId!)}
+          >
+            <Trash2 size={13} aria-hidden="true" />
+            <span>Remove</span>
+          </button>
+        ) : (
+          canModify && (
+            <button
+              type="button"
+              className="rp-btn rp-btn--sm rp-btn--danger"
+              onClick={() => onDeleteToggle(row.key)}
+            >
+              {row.editState === 'deleted' ? (
+                <>
+                  <RotateCcw size={13} aria-hidden="true" />
+                  <span>Undo delete</span>
+                </>
+              ) : (
