@@ -206,3 +206,22 @@ export function SelectedTagEditor({
             className="rp-btn rp-btn--sm"
             onClick={() => setIsEditing(true)}
           >
+            <Pencil size={13} aria-hidden="true" />
+            <span>Edit</span>
+          </button>
+        )}
+
+        {row.editState === 'edited' && (
+          <button
+            type="button"
+            className="rp-btn rp-btn--sm"
+            onClick={() => onRevertEdit(row.key)}
+          >
+            <RotateCcw size={13} aria-hidden="true" />
+            <span>Revert</span>
+          </button>
+        )}
+
+        {row.addedId ? (
+          <button
+            type="button"
