@@ -55,3 +55,22 @@ export function AddTagDialog({
     }
     onAdd(group, cleanName, value);
     onClose();
+  };
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="rp-dialog"
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onClick={(e) => {
+        if (e.target === dialogRef.current) onClose();
+      }}
+    >
+      <div className="rp-insp-head">
+        <h2>Add metadata tag</h2>
+        <button
+          type="button"
+          className="rp-btn rp-btn--sm rp-btn--subtle"
