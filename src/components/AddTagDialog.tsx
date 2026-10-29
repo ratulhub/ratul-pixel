@@ -36,3 +36,22 @@ export function AddTagDialog({
     const dlg = dialogRef.current;
     if (!dlg) return;
     if (open && !dlg.open) {
+      setGroup(defaultGroup);
+      setTagName('');
+      setValue('');
+      setError('');
+      dlg.showModal();
+    } else if (!open && dlg.open) {
+      dlg.close();
+    }
+  }, [open, defaultGroup]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanName = tagName.trim();
+    if (!cleanName || !/^[A-Za-z0-9_-]+$/.test(cleanName)) {
+      setError('Enter a valid tag name using letters, digits, underscores, or hyphens.');
+      return;
+    }
+    onAdd(group, cleanName, value);
+    onClose();
