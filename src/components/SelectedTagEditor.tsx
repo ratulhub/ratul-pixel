@@ -244,3 +244,21 @@ export function SelectedTagEditor({
                   <span>Undo delete</span>
                 </>
               ) : (
+                <>
+                  <Trash2 size={13} aria-hidden="true" />
+                  <span>Delete</span>
+                </>
+              )}
+            </button>
+          )
+        )}
+      </div>
+
+      {row.isReadOnly && !row.isAi && (
+        <p className="rp-helper">
+          This tag is derived from the file structure and cannot be edited directly.
+        </p>
+      )}
+    </section>
+  );
+}
