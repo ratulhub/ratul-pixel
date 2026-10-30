@@ -74,3 +74,22 @@ export function AddTagDialog({
         <button
           type="button"
           className="rp-btn rp-btn--sm rp-btn--subtle"
+          onClick={onClose}
+          aria-label="Close dialog"
+        >
+          <X size={16} aria-hidden="true" />
+        </button>
+      </div>
+
+      <form className="rp-form-stack" onSubmit={handleSubmit} noValidate>
+        <div className="rp-field">
+          <label className="rp-label" htmlFor="rp-add-group">
+            Metadata group
+          </label>
+          <select
+            id="rp-add-group"
+            className="rp-input"
+            value={group}
+            onChange={(e) => setGroup(e.target.value)}
+          >
+            <option value="IFD0">IFD0 (EXIF primary)</option>
