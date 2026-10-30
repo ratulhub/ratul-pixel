@@ -93,3 +93,22 @@ export function AddTagDialog({
             onChange={(e) => setGroup(e.target.value)}
           >
             <option value="IFD0">IFD0 (EXIF primary)</option>
+            <option value="ExifIFD">ExifIFD (EXIF detail)</option>
+            <option value="PNG">PNG (text chunk)</option>
+            <option value="XMP">XMP (extensible metadata)</option>
+          </select>
+        </div>
+
+        <div className="rp-field">
+          <label className="rp-label" htmlFor="rp-add-name">
+            Tag name (required)
+          </label>
+          <input
+            id="rp-add-name"
+            name="tagName"
+            type="text"
+            className="rp-input"
+            placeholder="Artist"
+            value={tagName}
+            aria-required="true"
+            aria-invalid={Boolean(error)}
