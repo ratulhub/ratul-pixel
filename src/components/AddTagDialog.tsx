@@ -112,3 +112,22 @@ export function AddTagDialog({
             value={tagName}
             aria-required="true"
             aria-invalid={Boolean(error)}
+            aria-describedby="rp-add-name-help"
+            onChange={(e) => {
+              setTagName(e.target.value);
+              if (error) setError('');
+            }}
+          />
+          <p
+            id="rp-add-name-help"
+            className={`rp-helper ${error ? 'rp-helper--error' : ''}`}
+          >
+            {error || 'Common EXIF or PNG key, such as Artist, Copyright, or Comment.'}
+          </p>
+        </div>
+
+        <div className="rp-inline-actions">
+          {COMMON_TAGS.map((preset) => (
+            <button
+              key={`${preset.group}:${preset.name}`}
+              type="button"
