@@ -131,3 +131,22 @@ export function AddTagDialog({
             <button
               key={`${preset.group}:${preset.name}`}
               type="button"
+              className="rp-btn rp-btn--sm rp-btn--subtle"
+              onClick={() => {
+                setGroup(preset.group);
+                setTagName(preset.name);
+                setError('');
+              }}
+            >
+              {preset.name}
+            </button>
+          ))}
+        </div>
+
+        <div className="rp-field">
+          <label className="rp-label" htmlFor="rp-add-val">
+            Value
+          </label>
+          <textarea
+            id="rp-add-val"
+            name="tagValue"
