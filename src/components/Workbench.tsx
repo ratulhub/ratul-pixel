@@ -86,3 +86,33 @@ export function Workbench() {
   const [search, setSearch] = useState('');
   const [filters, setFilters] = useState<QuickFilter[]>([]);
   const [hiddenGroups, setHiddenGroups] = useState<string[]>([]);
+  const [collapsedGroups, setCollapsedGroups] = useState<string[]>([]);
+  const [sortColumn, setSortColumn] = useState<SortColumn>('default');
+  const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
+  const [showRawValues, setShowRawValues] = useState(false);
+
+  // Table & layout chrome
+  const [columns, setColumns] = useState<TableColumnsConfig>({
+    index: false,
+    tagId: true,
+    name: true,
+    value: true,
+  });
+  const [showRail, setShowRail] = useState(true);
+  const [showInspector, setShowInspector] = useState(true);
+  const [showCommandBar, setShowCommandBar] = useState(true);
+
+  // Selection & editing
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [multiSelectedKeys, setMultiSelectedKeys] = useState<string[]>([]);
+  const [edits, setEdits] = useState<StagedEdits>(emptyStagedEdits);
+  const [addDialogOpen, setAddDialogOpen] = useState(false);
+  const [isSavingImage, setIsSavingImage] = useState(false);
+
+  // Overlays & feedback
+  const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [copiedCmd, setCopiedCmd] = useState(false);
+  const [statusNote, setStatusNote] = useState<string | null>(null);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
