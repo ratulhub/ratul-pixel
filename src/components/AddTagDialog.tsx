@@ -150,3 +150,22 @@ export function AddTagDialog({
           <textarea
             id="rp-add-val"
             name="tagValue"
+            className="rp-textarea"
+            placeholder="Ratul Studio"
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+          />
+        </div>
+
+        <div className="rp-dialog-actions">
+          <button type="button" className="rp-btn" onClick={onClose}>
+            Cancel
+          </button>
+          <button type="submit" className="rp-btn rp-btn--primary">
+            Stage tag
+          </button>
+        </div>
+      </form>
+    </dialog>
+  );
+}
