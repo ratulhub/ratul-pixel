@@ -146,3 +146,32 @@ export function Workbench() {
         setDoc(parsed);
         setActiveSampleId(sampleId);
         setEdits(emptyStagedEdits());
+        setHiddenGroups([]);
+        setCollapsedGroups([]);
+        setSelectedKey(parsed.aiInfo?.syntheticRows[0]?.key ?? parsed.tags[0]?.key ?? null);
+        setMultiSelectedKeys([]);
+        setStatus('ready');
+      } catch (err) {
+        setDoc(null);
+        setStatus('error');
+        setErrorMessage(
+          err instanceof Error
+            ? err.message
+            : 'This file could not be read as a supported image format.'
+        );
+      }
+    },
+    []
+  );
+
+  const loadFile = useCallback(
+    async (file: File) => {
+      const buf = new Uint8Array(await file.arrayBuffer());
+      await loadBytes(file.name, buf, file.type, null);
+    },
+    [loadBytes]
+  );
+
+  const loadSample = useCallback(
+    async (sampleId: string) => {
+      const preset = SAMPLE_PRESETS.find((s) => s.id === sampleId) ?? SAMPLE_PRESETS[0];
