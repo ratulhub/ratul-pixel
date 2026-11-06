@@ -116,3 +116,33 @@ export function Workbench() {
   const [statusNote, setStatusNote] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const prevUrlRef = useRef<string | null>(null);
+  const hydratedRef = useRef(false);
+
+  const flashNote = useCallback((msg: string) => {
+    setStatusNote(msg);
+    window.setTimeout(() => {
+      setStatusNote((prev) => (prev === msg ? null : prev));
+    }, 3200);
+  }, []);
+
+  const loadBytes = useCallback(
+    async (
+      fileName: string,
+      bytes: Uint8Array,
+      mimeType: string,
+      sampleId: string | null = null
+    ) => {
+      setStatus('loading');
+      setErrorMessage('');
+      setOpenMenu(null);
+      try {
+        const parsed = await parseImageFile(fileName, bytes, mimeType);
+        if (prevUrlRef.current) {
+          URL.revokeObjectURL(prevUrlRef.current);
+        }
+        prevUrlRef.current = parsed.previewUrl;
+        setDoc(parsed);
+        setActiveSampleId(sampleId);
+        setEdits(emptyStagedEdits());
