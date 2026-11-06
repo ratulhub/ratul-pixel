@@ -205,3 +205,33 @@ export function Workbench() {
         );
       if (parsedFilters.length > 0) setFilters(parsedFilters);
     }
+
+    if (sampleParam === 'empty') {
+      hydratedRef.current = true;
+      setStatus('empty');
+      return;
+    }
+
+    const initialSample =
+      SAMPLE_PRESETS.find((s) => s.id === sampleParam)?.id ?? SAMPLE_PRESETS[0].id;
+    hydratedRef.current = true;
+    void loadSample(initialSample);
+  }, [loadSample]);
+
+  // Sync query state to URL cleanly
+  useEffect(() => {
+    if (typeof window === 'undefined' || !hydratedRef.current) return;
+    const params = new URLSearchParams();
+    if (activeSampleId) params.set('sample', activeSampleId);
+    if (search.trim()) params.set('q', search.trim());
+    if (filters.length > 0) params.set('filter', filters.join(','));
+    const nextUrl = params.toString()
+      ? `${window.location.pathname}?${params.toString()}`
+      : window.location.pathname;
+    window.history.replaceState(null, '', nextUrl);
+  }, [activeSampleId, search, filters]);
+
+  // Close menus on outside click
+  useEffect(() => {
+    if (!openMenu) return;
+    const handler = (e: MouseEvent) => {
