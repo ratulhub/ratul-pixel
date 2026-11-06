@@ -175,3 +175,33 @@ export function Workbench() {
   const loadSample = useCallback(
     async (sampleId: string) => {
       const preset = SAMPLE_PRESETS.find((s) => s.id === sampleId) ?? SAMPLE_PRESETS[0];
+      setStatus('loading');
+      try {
+        const bytes = await preset.build();
+        await loadBytes(preset.fileName, bytes, preset.mimeType, preset.id);
+      } catch (err) {
+        setStatus('error');
+        setErrorMessage(
+          err instanceof Error ? err.message : 'Unable to generate the sample image.'
+        );
+      }
+    },
+    [loadBytes]
+  );
+
+  // Initial load & URL parameter hydration
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const qParam = params.get('q');
+    const filterParam = params.get('filter');
+    const sampleParam = params.get('sample');
+
+    if (qParam) setSearch(qParam);
+    if (filterParam) {
+      const parsedFilters = filterParam
+        .split(',')
+        .filter((f): f is QuickFilter =>
+          QUICK_FILTER_DEFS.some((d) => d.id === f)
+        );
+      if (parsedFilters.length > 0) setFilters(parsedFilters);
+    }
