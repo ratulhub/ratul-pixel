@@ -264,3 +264,33 @@ export function Workbench() {
     return () => window.removeEventListener('paste', onPaste);
   }, [loadFile]);
 
+  const viewResult = useMemo(
+    () =>
+      runQuery(
+        doc,
+        {
+          search,
+          filters,
+          hiddenGroups,
+          collapsedGroups,
+          sortColumn,
+          sortDirection,
+          showRawValues,
+        },
+        edits
+      ),
+    [
+      doc,
+      search,
+      filters,
+      hiddenGroups,
+      collapsedGroups,
+      sortColumn,
+      sortDirection,
+      showRawValues,
+      edits,
+    ]
+  );
+
+  const selectedRow: ViewRow | null = useMemo(() => {
+    if (!selectedKey) return null;
