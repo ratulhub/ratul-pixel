@@ -294,3 +294,33 @@ export function Workbench() {
 
   const selectedRow: ViewRow | null = useMemo(() => {
     if (!selectedKey) return null;
+    return viewResult.rowsInView.find((r) => r.key === selectedKey) ?? null;
+  }, [selectedKey, viewResult.rowsInView]);
+
+  const stagedCount = useMemo(() => countStagedChanges(edits), [edits]);
+  const commandInfo = useMemo(
+    () => buildExifToolCommand(doc, edits, showRawValues),
+    [doc, edits, showRawValues]
+  );
+
+  // Keyboard shortcuts: / for search, Escape, Up/Down row nav, Ctrl+C copy value
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const inInput =
+        target?.tagName === 'INPUT' ||
+        target?.tagName === 'TEXTAREA' ||
+        target?.tagName === 'SELECT';
+
+      if (e.key === '/' && !inInput) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        if (openMenu) {
+          setOpenMenu(null);
+          return;
+        }
+        if (inInput && target === searchInputRef.current && search) {
