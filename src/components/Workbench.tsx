@@ -353,3 +353,33 @@ export function Workbench() {
             ? [selectedRow]
             : [];
         if (rowsToCopy.length > 0) {
+          const text =
+            rowsToCopy.length === 1
+              ? rowsToCopy[0].value
+              : rowsToCopy.map((r) => `${r.group}:${r.tagName}\t${r.value}`).join('\n');
+          void navigator.clipboard.writeText(text);
+          flashNote(
+            rowsToCopy.length === 1
+              ? `Copied ${rowsToCopy[0].name}`
+              : `Copied ${rowsToCopy.length} rows`
+          );
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [openMenu, search, viewResult.rowsInView, selectedKey, selectedRow, multiSelectedKeys, flashNote]);
+
+  // Handlers
+  const toggleFilter = (id: QuickFilter) => {
+    setFilters((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
+  const toggleGroupHidden = (name: string) => {
+    setHiddenGroups((prev) =>
+      prev.includes(name) ? prev.filter((g) => g !== name) : [...prev, name]
+    );
+  };
+
