@@ -324,3 +324,32 @@ export function Workbench() {
           return;
         }
         if (inInput && target === searchInputRef.current && search) {
+          setSearch('');
+          return;
+        }
+      }
+
+      if (inInput || viewResult.rowsInView.length === 0) return;
+
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const idx = viewResult.rowsInView.findIndex((r) => r.key === selectedKey);
+        const nextIdx =
+          e.key === 'ArrowDown'
+            ? Math.min(viewResult.rowsInView.length - 1, idx + 1)
+            : Math.max(0, idx - 1);
+        const nextRow = viewResult.rowsInView[nextIdx];
+        if (nextRow) {
+          setSelectedKey(nextRow.key);
+          setMultiSelectedKeys([nextRow.key]);
+        }
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c') {
+        const selection = window.getSelection()?.toString();
+        if (selection) return;
+        const rowsToCopy =
+          multiSelectedKeys.length > 1
+            ? viewResult.rowsInView.filter((r) => multiSelectedKeys.includes(r.key))
+            : selectedRow
+            ? [selectedRow]
+            : [];
+        if (rowsToCopy.length > 0) {
