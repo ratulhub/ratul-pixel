@@ -383,3 +383,32 @@ export function Workbench() {
     );
   };
 
+  const toggleGroupCollapsed = (name: string) => {
+    setCollapsedGroups((prev) =>
+      prev.includes(name) ? prev.filter((g) => g !== name) : [...prev, name]
+    );
+  };
+
+  const cycleSort = (col: SortColumn) => {
+    if (sortColumn !== col) {
+      setSortColumn(col);
+      setSortDirection('asc');
+    } else if (sortDirection === 'asc') {
+      setSortDirection('desc');
+    } else {
+      setSortColumn('default');
+      setSortDirection('asc');
+    }
+  };
+
+  const jumpToGroup = (groupName: string) => {
+    setHiddenGroups((prev) => prev.filter((g) => g !== groupName));
+    setCollapsedGroups((prev) => prev.filter((g) => g !== groupName));
+    window.requestAnimationFrame(() => {
+      document
+        .getElementById(`rp-group-${encodeURIComponent(groupName)}`)
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
+
+  const jumpToTag = (key: string) => {
