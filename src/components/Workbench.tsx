@@ -472,3 +472,32 @@ export function Workbench() {
     if (!doc) return;
     const { content } = exportMetadata('txt', viewResult.rowsInView, columns, doc.fileName);
     try {
+      await navigator.clipboard.writeText(content);
+      setOpenMenu(null);
+      flashNote(`Copied ${viewResult.rowsInView.length} visible rows`);
+    } catch {
+      flashNote('Clipboard access was denied by the browser');
+    }
+  };
+
+  const handleSaveModifiedImage = async () => {
+    if (!doc || stagedCount === 0) return;
+    setIsSavingImage(true);
+    try {
+      const { blob, fileName, note } = await buildModifiedImageBlob(doc, edits);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      // Re-parse the newly saved image so the user sees the verified result live
+      const savedBytes = new Uint8Array(await blob.arrayBuffer());
+      await loadBytes(fileName, savedBytes, blob.type, null);
+      flashNote(note);
+    } catch (err) {
+      flashNote(
+        err instanceof Error ? err.message : 'Unable to write modified metadata'
+      );
+    } finally {
