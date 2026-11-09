@@ -412,3 +412,33 @@ export function Workbench() {
   };
 
   const jumpToTag = (key: string) => {
+    setSearch('');
+    setFilters([]);
+    setHiddenGroups([]);
+    setCollapsedGroups([]);
+    setSelectedKey(key);
+    setMultiSelectedKeys([key]);
+    window.requestAnimationFrame(() => {
+      document
+        .getElementById(`rp-row-${encodeURIComponent(key)}`)
+        ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  };
+
+  const handleRowClick = (row: ViewRow, e: React.MouseEvent) => {
+    if (e.shiftKey && selectedKey) {
+      const a = viewResult.rowsInView.findIndex((r) => r.key === selectedKey);
+      const b = viewResult.rowsInView.findIndex((r) => r.key === row.key);
+      if (a >= 0 && b >= 0) {
+        const [lo, hi] = a < b ? [a, b] : [b, a];
+        setMultiSelectedKeys(
+          viewResult.rowsInView.slice(lo, hi + 1).map((r) => r.key)
+        );
+        return;
+      }
+    }
+    if (e.ctrlKey || e.metaKey) {
+      setMultiSelectedKeys((prev) =>
+        prev.includes(row.key) ? prev.filter((k) => k !== row.key) : [...prev, row.key]
+      );
+      setSelectedKey(row.key);
