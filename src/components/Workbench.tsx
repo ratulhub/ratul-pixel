@@ -442,3 +442,33 @@ export function Workbench() {
         prev.includes(row.key) ? prev.filter((k) => k !== row.key) : [...prev, row.key]
       );
       setSelectedKey(row.key);
+      return;
+    }
+    setSelectedKey(row.key);
+    setMultiSelectedKeys([row.key]);
+  };
+
+  const handleExport = (format: ExportFormat) => {
+    if (!doc) return;
+    const { content, mime, extension } = exportMetadata(
+      format,
+      viewResult.rowsInView,
+      columns,
+      doc.fileName
+    );
+    const base = doc.fileName.replace(/\.[^.]+$/, '');
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${base}_metadata.${extension}`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setOpenMenu(null);
+    flashNote(`Exported ${viewResult.rowsInView.length} rows as ${extension.toUpperCase()}`);
+  };
+
+  const handleCopyVisible = async () => {
+    if (!doc) return;
+    const { content } = exportMetadata('txt', viewResult.rowsInView, columns, doc.fileName);
+    try {
