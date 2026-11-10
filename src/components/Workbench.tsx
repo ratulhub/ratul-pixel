@@ -590,3 +590,33 @@ export function Workbench() {
             <FolderOpen size={15} aria-hidden="true" />
             <span>Open image</span>
           </button>
+
+          {/* Samples Dropdown */}
+          <div className="rp-menu-anchor">
+            <button
+              type="button"
+              className="rp-btn"
+              aria-expanded={openMenu === 'samples'}
+              aria-haspopup="menu"
+              onClick={() => setOpenMenu((m) => (m === 'samples' ? null : 'samples'))}
+            >
+              <span>Samples</span>
+              <ChevronDown size={14} aria-hidden="true" />
+            </button>
+            {openMenu === 'samples' && (
+              <div className="rp-menu rp-menu--left" role="menu">
+                {SAMPLE_PRESETS.map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    role="menuitem"
+                    className="rp-menu-item"
+                    onClick={() => void loadSample(preset.id)}
+                  >
+                    <span>{preset.label}</span>
+                    <span className="rp-menu-meta">{preset.subtitle}</span>
+                  </button>
+                ))}
+                <div className="rp-menu-sep" />
+                <button
+                  type="button"
