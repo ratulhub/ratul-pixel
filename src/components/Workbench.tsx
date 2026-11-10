@@ -561,3 +561,32 @@ export function Workbench() {
           const f = e.target.files?.[0];
           if (f) void loadFile(f);
           e.target.value = '';
+        }}
+      />
+
+      {/* Top Application Bar */}
+      <header className="rp-topbar">
+        <div className="rp-topbar-row">
+          <a
+            href="/"
+            className="rp-brand"
+            aria-label="Ratul-Pixel home"
+            onClick={(e) => {
+              e.preventDefault();
+              void loadSample(SAMPLE_PRESETS[0].id);
+            }}
+          >
+            <BrandMark />
+            <h1 className="rp-brand-name">Ratul-Pixel</h1>
+          </a>
+
+          <span className="rp-divider-v" aria-hidden="true" />
+
+          <button
+            type="button"
+            className={`rp-btn ${stagedCount === 0 ? 'rp-btn--primary' : ''}`}
+            onClick={() => fileInputRef.current?.click()}
+          >
+            <FolderOpen size={15} aria-hidden="true" />
+            <span>Open image</span>
+          </button>
