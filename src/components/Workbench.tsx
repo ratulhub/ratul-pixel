@@ -531,3 +531,33 @@ export function Workbench() {
     .join(' ');
 
   const defaultAddGroup = doc?.format === 'png' ? 'PNG' : 'IFD0';
+
+  return (
+    <div
+      className="rp-shell"
+      onDragOver={(e) => {
+        e.preventDefault();
+        setIsDragging(true);
+      }}
+      onDragLeave={(e) => {
+        if (e.currentTarget.contains(e.relatedTarget as Node)) return;
+        setIsDragging(false);
+      }}
+      onDrop={(e) => {
+        e.preventDefault();
+        setIsDragging(false);
+        const file = e.dataTransfer.files?.[0];
+        if (file) void loadFile(file);
+      }}
+    >
+      <input
+        ref={fileInputRef}
+        type="file"
+        tabIndex={-1}
+        aria-hidden="true"
+        accept="image/*,.dng,.cr2,.nef,.arw,.tif,.tiff,.heic,.avif,.webp,.png,.jpg,.jpeg"
+        className="visually-hidden"
+        onChange={(e) => {
+          const f = e.target.files?.[0];
+          if (f) void loadFile(f);
+          e.target.value = '';
