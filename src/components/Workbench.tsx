@@ -501,3 +501,33 @@ export function Workbench() {
         err instanceof Error ? err.message : 'Unable to write modified metadata'
       );
     } finally {
+      setIsSavingImage(false);
+    }
+  };
+
+  const handleCopyCommand = async () => {
+    try {
+      await navigator.clipboard.writeText(commandInfo.command);
+      setCopiedCmd(true);
+      window.setTimeout(() => setCopiedCmd(false), 1600);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
+
+  const visibleColCount =
+    (columns.index ? 1 : 0) +
+    (columns.tagId ? 1 : 0) +
+    (columns.name ? 1 : 0) +
+    (columns.value ? 1 : 0);
+
+  const workbenchClass = [
+    'rp-workbench',
+    !showRail && showInspector ? 'rp-workbench--no-rail' : '',
+    showRail && !showInspector ? 'rp-workbench--no-inspector' : '',
+    !showRail && !showInspector ? 'rp-workbench--table-only' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const defaultAddGroup = doc?.format === 'png' ? 'PNG' : 'IFD0';
