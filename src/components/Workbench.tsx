@@ -650,3 +650,32 @@ export function Workbench() {
             {search ? (
               <button
                 type="button"
+                className="rp-search-clear"
+                aria-label="Clear search"
+                onClick={() => setSearch('')}
+              >
+                <X size={14} aria-hidden="true" />
+              </button>
+            ) : (
+              <span className="rp-search-kbd" aria-hidden="true">
+                /
+              </span>
+            )}
+          </div>
+
+          {/* Right Toolbar Actions */}
+          <div className="rp-btn-group">
+            {/* Columns & Raw Menu */}
+            <div className="rp-menu-anchor">
+              <button
+                type="button"
+                className="rp-btn"
+                aria-expanded={openMenu === 'columns'}
+                aria-haspopup="menu"
+                onClick={() => setOpenMenu((m) => (m === 'columns' ? null : 'columns'))}
+              >
+                <Columns3 size={15} aria-hidden="true" />
+                <span>View</span>
+              </button>
+              {openMenu === 'columns' && (
+                <div className="rp-menu" role="menu">
