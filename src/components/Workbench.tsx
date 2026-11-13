@@ -620,3 +620,33 @@ export function Workbench() {
                 <div className="rp-menu-sep" />
                 <button
                   type="button"
+                  role="menuitem"
+                  className="rp-menu-item"
+                  onClick={() => {
+                    setDoc(null);
+                    setActiveSampleId(null);
+                    setStatus('empty');
+                    setOpenMenu(null);
+                  }}
+                >
+                  <span>Clear workspace</span>
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Live Search Input */}
+          <div className="rp-search-wrap">
+            <Search size={15} className="rp-search-icon" aria-hidden="true" />
+            <input
+              ref={searchInputRef}
+              type="search"
+              className="rp-input rp-input--search"
+              placeholder="Search tag, ID, group, or value…"
+              aria-label="Search metadata tags"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            {search ? (
+              <button
+                type="button"
