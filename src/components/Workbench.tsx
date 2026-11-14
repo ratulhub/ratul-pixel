@@ -679,3 +679,33 @@ export function Workbench() {
               </button>
               {openMenu === 'columns' && (
                 <div className="rp-menu" role="menu">
+                  <button
+                    type="button"
+                    role="menuitemcheckbox"
+                    aria-checked={showRawValues}
+                    className="rp-menu-item"
+                    onClick={() => setShowRawValues((v) => !v)}
+                  >
+                    <span>Raw values (-n)</span>
+                    <span className="rp-menu-meta">{showRawValues ? 'On' : 'Off'}</span>
+                  </button>
+                  <div className="rp-menu-sep" />
+                  {(
+                    [
+                      ['index', 'Row index (#)'],
+                      ['tagId', 'Tag ID'],
+                      ['name', 'Tag name'],
+                      ['value', 'Value'],
+                    ] as const
+                  ).map(([colKey, label]) => (
+                    <button
+                      key={colKey}
+                      type="button"
+                      role="menuitemcheckbox"
+                      aria-checked={columns[colKey]}
+                      className="rp-menu-item"
+                      onClick={() =>
+                        setColumns((c) => {
+                          const next = { ...c, [colKey]: !c[colKey] };
+                          if (!next.name && !next.value) return c;
+                          return next;
