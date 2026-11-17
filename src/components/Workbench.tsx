@@ -768,3 +768,33 @@ export function Workbench() {
                       setOpenMenu(null);
                       setAddDialogOpen(true);
                     }}
+                  >
+                    <span>Add tag…</span>
+                    <Plus size={14} aria-hidden="true" />
+                  </button>
+                  <div className="rp-menu-sep" />
+                  <button
+                    type="button"
+                    role="menuitemcheckbox"
+                    aria-checked={edits.removeGps}
+                    className="rp-menu-item"
+                    onClick={() => {
+                      setEdits((prev) => ({ ...prev, removeGps: !prev.removeGps }));
+                      setOpenMenu(null);
+                    }}
+                  >
+                    <span>Remove GPS data</span>
+                    <span className="rp-menu-meta">
+                      {edits.removeGps ? 'Staged' : ''}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitemcheckbox"
+                    aria-checked={edits.removeAi}
+                    className="rp-menu-item"
+                    onClick={() => {
+                      setEdits((prev) => ({ ...prev, removeAi: !prev.removeAi }));
+                      setOpenMenu(null);
+                    }}
+                  >
