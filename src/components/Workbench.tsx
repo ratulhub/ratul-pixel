@@ -709,3 +709,33 @@ export function Workbench() {
                           const next = { ...c, [colKey]: !c[colKey] };
                           if (!next.name && !next.value) return c;
                           return next;
+                        })
+                      }
+                    >
+                      <span>{label}</span>
+                      <span className="rp-menu-meta">
+                        {columns[colKey] ? 'Shown' : 'Hidden'}
+                      </span>
+                    </button>
+                  ))}
+                  <div className="rp-menu-sep" />
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="rp-menu-item"
+                    onClick={() => {
+                      setCollapsedGroups([]);
+                      setOpenMenu(null);
+                    }}
+                  >
+                    <span>Expand all groups</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="rp-menu-item"
+                    onClick={() => {
+                      setCollapsedGroups(viewResult.groups.map((g) => g.name));
+                      setOpenMenu(null);
+                    }}
+                  >
