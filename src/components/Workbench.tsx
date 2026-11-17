@@ -739,3 +739,32 @@ export function Workbench() {
                       setOpenMenu(null);
                     }}
                   >
+                    <span>Collapse all groups</span>
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Edit & Strip Metadata Menu */}
+            <div className="rp-menu-anchor">
+              <button
+                type="button"
+                className="rp-btn"
+                disabled={!doc}
+                aria-expanded={openMenu === 'edit'}
+                aria-haspopup="menu"
+                onClick={() => setOpenMenu((m) => (m === 'edit' ? null : 'edit'))}
+              >
+                <PencilLine size={15} aria-hidden="true" />
+                <span>Edit</span>
+              </button>
+              {openMenu === 'edit' && (
+                <div className="rp-menu" role="menu">
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="rp-menu-item"
+                    onClick={() => {
+                      setOpenMenu(null);
+                      setAddDialogOpen(true);
+                    }}
