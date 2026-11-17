@@ -798,3 +798,32 @@ export function Workbench() {
                       setOpenMenu(null);
                     }}
                   >
+                    <span>Remove AI metadata</span>
+                    <span className="rp-menu-meta">
+                      {edits.removeAi ? 'Staged' : ''}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitemcheckbox"
+                    aria-checked={edits.stripAll}
+                    className="rp-menu-item rp-menu-item--danger"
+                    onClick={() => {
+                      setEdits((prev) => ({ ...prev, stripAll: !prev.stripAll }));
+                      setOpenMenu(null);
+                    }}
+                  >
+                    <span>Strip all metadata</span>
+                    <span className="rp-menu-meta">
+                      {edits.stripAll ? 'Staged' : ''}
+                    </span>
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Export Menu */}
+            <div className="rp-menu-anchor">
+              <button
+                type="button"
+                className="rp-btn"
