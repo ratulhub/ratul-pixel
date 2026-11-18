@@ -827,3 +827,33 @@ export function Workbench() {
               <button
                 type="button"
                 className="rp-btn"
+                disabled={!doc}
+                aria-expanded={openMenu === 'export'}
+                aria-haspopup="menu"
+                onClick={() => setOpenMenu((m) => (m === 'export' ? null : 'export'))}
+              >
+                <FileDown size={15} aria-hidden="true" />
+                <span>Export</span>
+              </button>
+              {openMenu === 'export' && (
+                <div className="rp-menu" role="menu">
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="rp-menu-item"
+                    onClick={() => handleExport('csv')}
+                  >
+                    <span>Export CSV</span>
+                    <span className="rp-menu-meta">.csv</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="rp-menu-item"
+                    onClick={() => handleExport('txt')}
+                  >
+                    <span>Export plain text</span>
+                    <span className="rp-menu-meta">.txt</span>
+                  </button>
+                  <button
+                    type="button"
