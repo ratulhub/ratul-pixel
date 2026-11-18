@@ -857,3 +857,33 @@ export function Workbench() {
                   </button>
                   <button
                     type="button"
+                    role="menuitem"
+                    className="rp-menu-item"
+                    onClick={() => handleExport('json')}
+                  >
+                    <span>ExifTool JSON</span>
+                    <span className="rp-menu-meta">.json</span>
+                  </button>
+                  <div className="rp-menu-sep" />
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="rp-menu-item"
+                    onClick={() => void handleCopyVisible()}
+                  >
+                    <span>Copy visible rows</span>
+                    <Copy size={13} aria-hidden="true" />
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              className={`rp-btn rp-btn--subtle ${showRail ? 'rp-btn--active' : ''}`}
+              aria-pressed={showRail}
+              aria-label="Toggle group rail"
+              onClick={() => setShowRail((v) => !v)}
+            >
+              <PanelLeft size={16} aria-hidden="true" />
+            </button>
