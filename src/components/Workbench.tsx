@@ -887,3 +887,32 @@ export function Workbench() {
             >
               <PanelLeft size={16} aria-hidden="true" />
             </button>
+
+            <button
+              type="button"
+              className={`rp-btn rp-btn--subtle ${showInspector ? 'rp-btn--active' : ''}`}
+              aria-pressed={showInspector}
+              aria-label="Toggle inspector panel"
+              onClick={() => setShowInspector((v) => !v)}
+            >
+              <PanelRight size={16} aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              className={`rp-btn rp-btn--subtle ${showCommandBar ? 'rp-btn--active' : ''}`}
+              aria-pressed={showCommandBar}
+              aria-label="Toggle ExifTool command bar"
+              onClick={() => setShowCommandBar((v) => !v)}
+            >
+              <Terminal size={16} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        {/* Quick Filter Row */}
+        {doc && (
+          <div className="rp-filter-row" role="toolbar" aria-label="Quick filters">
+            {QUICK_FILTER_DEFS.filter(
+              (f) => viewResult.filterCounts[f.id] > 0 || filters.includes(f.id)
+            ).map((f) => {
