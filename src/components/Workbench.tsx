@@ -946,3 +946,33 @@ export function Workbench() {
             )}
             <span className="rp-privacy-note" style={{ marginLeft: 'auto' }}>
               Processed locally in your browser
+            </span>
+          </div>
+        )}
+      </header>
+
+      {/* Pending Staged Edits Bar */}
+      {doc && stagedCount > 0 && (
+        <div className="rp-staged-bar" role="status" aria-live="polite">
+          <div className="rp-staged-info">
+            <SlidersHorizontal size={15} aria-hidden="true" />
+            <span>
+              {stagedCount} pending {stagedCount === 1 ? 'change' : 'changes'} waiting to be saved
+            </span>
+          </div>
+          <div className="rp-staged-actions">
+            <button
+              type="button"
+              className="rp-btn rp-btn--sm"
+              onClick={() => setEdits(emptyStagedEdits())}
+            >
+              <Trash2 size={13} aria-hidden="true" />
+              <span>Discard</span>
+            </button>
+            <button
+              type="button"
+              className="rp-btn rp-btn--sm rp-btn--primary"
+              disabled={isSavingImage}
+              onClick={() => void handleSaveModifiedImage()}
+            >
+              <Download size={13} aria-hidden="true" />
