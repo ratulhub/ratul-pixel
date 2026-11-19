@@ -916,3 +916,33 @@ export function Workbench() {
             {QUICK_FILTER_DEFS.filter(
               (f) => viewResult.filterCounts[f.id] > 0 || filters.includes(f.id)
             ).map((f) => {
+              const active = filters.includes(f.id);
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  aria-pressed={active}
+                  className={`rp-chip ${active ? 'rp-chip--active' : ''}`}
+                  onClick={() => toggleFilter(f.id)}
+                >
+                  <span>{f.label}</span>
+                  <span className="rp-chip-count">{viewResult.filterCounts[f.id]}</span>
+                </button>
+              );
+            })}
+            {(filters.length > 0 || search || hiddenGroups.length > 0) && (
+              <button
+                type="button"
+                className="rp-btn rp-btn--sm rp-btn--subtle"
+                onClick={() => {
+                  setFilters([]);
+                  setSearch('');
+                  setHiddenGroups([]);
+                }}
+              >
+                <RotateCcw size={12} aria-hidden="true" />
+                <span>Reset filters</span>
+              </button>
+            )}
+            <span className="rp-privacy-note" style={{ marginLeft: 'auto' }}>
+              Processed locally in your browser
