@@ -976,3 +976,32 @@ export function Workbench() {
               onClick={() => void handleSaveModifiedImage()}
             >
               <Download size={13} aria-hidden="true" />
+              <span>{isSavingImage ? 'Writing file…' : 'Save and download image'}</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Main Three-Pane Workbench */}
+      <main className={workbenchClass}>
+        {/* Left Group Rail */}
+        {showRail && (
+          <aside className="rp-rail" aria-label="Metadata groups">
+            <div className="rp-rail-header">
+              <span>Groups</span>
+              <span className="rp-rail-count">{viewResult.groups.length}</span>
+            </div>
+
+            {status === 'loading' ? (
+              <div className="rp-rail-list" aria-busy="true">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="rp-skeleton-row">
+                    <div className="rp-skeleton-bar" style={{ width: '75%' }} />
+                  </div>
+                ))}
+              </div>
+            ) : viewResult.groups.length === 0 ? (
+              <p className="rp-helper">Open an image to browse its tag groups.</p>
+            ) : (
+              <ul className="rp-rail-list">
+                {viewResult.groups.map((g) => (
