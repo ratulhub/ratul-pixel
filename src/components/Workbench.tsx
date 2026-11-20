@@ -1005,3 +1005,33 @@ export function Workbench() {
             ) : (
               <ul className="rp-rail-list">
                 {viewResult.groups.map((g) => (
+                  <li key={g.name} className="rp-rail-item">
+                    <button
+                      type="button"
+                      className={`rp-rail-btn ${g.isAi ? 'rp-rail-btn--ai' : ''} ${
+                        g.hidden ? 'rp-rail-btn--hidden' : ''
+                      }`}
+                      onClick={() => jumpToGroup(g.name)}
+                    >
+                      <span className="rp-rail-name">{g.name}</span>
+                      <span className="rp-rail-count">{g.visibleCount}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="rp-rail-eye"
+                      aria-label={g.hidden ? `Show ${g.name} group` : `Hide ${g.name} group`}
+                      aria-pressed={g.hidden}
+                      onClick={() => toggleGroupHidden(g.name)}
+                    >
+                      {g.hidden ? (
+                        <EyeOff size={14} aria-hidden="true" />
+                      ) : (
+                        <Eye size={14} aria-hidden="true" />
+                      )}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </aside>
+        )}
