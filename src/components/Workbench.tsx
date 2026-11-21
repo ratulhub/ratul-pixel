@@ -1065,3 +1065,32 @@ export function Workbench() {
                   <div className="rp-skeleton-bar" style={{ width: '42%' }} />
                 </div>
               ))}
+            </div>
+          )}
+
+          {status === 'error' && (
+            <div className="rp-state-box rp-state-box--error" role="alert">
+              <h2>Could not read this image</h2>
+              <p>{errorMessage}</p>
+              <div className="rp-inline-actions">
+                <button
+                  type="button"
+                  className="rp-btn rp-btn--primary"
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <FolderOpen size={15} aria-hidden="true" />
+                  <span>Choose another image</span>
+                </button>
+                <button
+                  type="button"
+                  className="rp-btn"
+                  onClick={() => void loadSample(SAMPLE_PRESETS[0].id)}
+                >
+                  Load sample photo
+                </button>
+              </div>
+            </div>
+          )}
+
+          {status === 'empty' && (
+            <div className="rp-state-box">
