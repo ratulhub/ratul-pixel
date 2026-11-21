@@ -1094,3 +1094,33 @@ export function Workbench() {
 
           {status === 'empty' && (
             <div className="rp-state-box">
+              <h2>Drop an image to inspect its metadata</h2>
+              <p>
+                Ratul-Pixel reads EXIF, GPS, IPTC, XMP, ICC, PNG chunks, ComfyUI workflows, AUTOMATIC1111 prompts, and C2PA provenance directly inside your browser. Nothing leaves your device.
+              </p>
+              <div className="rp-inline-actions">
+                <button
+                  type="button"
+                  className="rp-btn rp-btn--primary"
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <Upload size={15} aria-hidden="true" />
+                  <span>Open image</span>
+                </button>
+              </div>
+              <div className="rp-sample-row">
+                {SAMPLE_PRESETS.map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    className="rp-btn rp-btn--sm"
+                    onClick={() => void loadSample(preset.id)}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {status === 'ready' && doc && (
