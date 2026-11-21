@@ -1124,3 +1124,33 @@ export function Workbench() {
           )}
 
           {status === 'ready' && doc && (
+            <div className="rp-table-scroll">
+              {viewResult.rowsInView.length === 0 ? (
+                <div className="rp-state-box">
+                  <h2>No tags match the current filter</h2>
+                  <p>
+                    Clear your search text or active filter chips to display all {viewResult.totalTags + viewResult.aiTotal} tags in {doc.fileName}.
+                  </p>
+                  <button
+                    type="button"
+                    className="rp-btn"
+                    onClick={() => {
+                      setSearch('');
+                      setFilters([]);
+                      setHiddenGroups([]);
+                    }}
+                  >
+                    <RotateCcw size={14} aria-hidden="true" />
+                    <span>Show all tags</span>
+                  </button>
+                </div>
+              ) : (
+                <table className="rp-table">
+                  <thead>
+                    <tr>
+                      {columns.index && (
+                        <th className="rp-col-idx" scope="col">
+                          <button
+                            type="button"
+                            className="rp-th-btn"
+                            onClick={() => cycleSort('index')}
