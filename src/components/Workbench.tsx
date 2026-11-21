@@ -1035,3 +1035,33 @@ export function Workbench() {
             )}
           </aside>
         )}
+
+        {/* Center Metadata Table */}
+        <section className="rp-table-pane" aria-label="Metadata table">
+          {doc && (
+            <div className="rp-file-strip">
+              <span className="rp-file-title">{doc.fileName}</span>
+              <div className="rp-file-meta">
+                <span>
+                  {doc.width}x{doc.height}
+                </span>
+                <span>{formatFileSize(doc.fileSize)}</span>
+                <span>
+                  {viewResult.tagsInView + viewResult.aiInView} of{' '}
+                  {viewResult.totalTags + viewResult.aiTotal} rows
+                </span>
+                <span>{doc.parseTimeMs} ms</span>
+                {statusNote && <span role="status">{statusNote}</span>}
+              </div>
+            </div>
+          )}
+
+          {status === 'loading' && (
+            <div className="rp-table-scroll" aria-busy="true" aria-label="Reading image metadata">
+              {Array.from({ length: 14 }).map((_, i) => (
+                <div key={i} className="rp-skeleton-row">
+                  <div className="rp-skeleton-bar" style={{ width: '64px' }} />
+                  <div className="rp-skeleton-bar" style={{ width: '160px' }} />
+                  <div className="rp-skeleton-bar" style={{ width: '42%' }} />
+                </div>
+              ))}
