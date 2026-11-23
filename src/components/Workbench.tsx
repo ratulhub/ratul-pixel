@@ -1183,3 +1183,33 @@ export function Workbench() {
                         </th>
                       )}
                       {columns.name && (
+                        <th className="rp-col-name" scope="col">
+                          <button
+                            type="button"
+                            className="rp-th-btn"
+                            onClick={() => cycleSort('name')}
+                          >
+                            <span>Tag name</span>
+                            {sortColumn === 'name' &&
+                              (sortDirection === 'asc' ? (
+                                <ArrowUp size={12} aria-hidden="true" />
+                              ) : (
+                                <ArrowDown size={12} aria-hidden="true" />
+                              ))}
+                          </button>
+                        </th>
+                      )}
+                      {columns.value && (
+                        <th className="rp-col-val" scope="col">
+                          <button
+                            type="button"
+                            className="rp-th-btn"
+                            onClick={() => cycleSort('value')}
+                          >
+                            <span>Value</span>
+                            {sortColumn === 'value' &&
+                              (sortDirection === 'asc' ? (
+                                <ArrowUp size={12} aria-hidden="true" />
+                              ) : (
+                                <ArrowDown size={12} aria-hidden="true" />
+                              ))}
