@@ -1154,3 +1154,32 @@ export function Workbench() {
                             type="button"
                             className="rp-th-btn"
                             onClick={() => cycleSort('index')}
+                          >
+                            <span>#</span>
+                            {sortColumn === 'index' &&
+                              (sortDirection === 'asc' ? (
+                                <ArrowUp size={12} aria-hidden="true" />
+                              ) : (
+                                <ArrowDown size={12} aria-hidden="true" />
+                              ))}
+                          </button>
+                        </th>
+                      )}
+                      {columns.tagId && (
+                        <th className="rp-col-id" scope="col">
+                          <button
+                            type="button"
+                            className="rp-th-btn"
+                            onClick={() => cycleSort('tagId')}
+                          >
+                            <span>Tag ID</span>
+                            {sortColumn === 'tagId' &&
+                              (sortDirection === 'asc' ? (
+                                <ArrowUp size={12} aria-hidden="true" />
+                              ) : (
+                                <ArrowDown size={12} aria-hidden="true" />
+                              ))}
+                          </button>
+                        </th>
+                      )}
+                      {columns.name && (
