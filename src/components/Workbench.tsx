@@ -1213,3 +1213,32 @@ export function Workbench() {
                               ) : (
                                 <ArrowDown size={12} aria-hidden="true" />
                               ))}
+                          </button>
+                        </th>
+                      )}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {viewResult.groups
+                      .filter((g) => !g.hidden && g.visibleCount > 0)
+                      .map((g) => {
+                        const rows = viewResult.rowsByGroup[g.name] ?? [];
+                        return (
+                          <GroupRowsBlock
+                            key={g.name}
+                            group={g}
+                            rows={rows}
+                            columns={columns}
+                            visibleColCount={visibleColCount}
+                            selectedKey={selectedKey}
+                            multiSelectedKeys={multiSelectedKeys}
+                            onToggleCollapse={toggleGroupCollapsed}
+                            onRowClick={handleRowClick}
+                          />
+                        );
+                      })}
+                  </tbody>
+                </table>
+              )}
+            </div>
+          )}
