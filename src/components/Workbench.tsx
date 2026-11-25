@@ -1242,3 +1242,33 @@ export function Workbench() {
               )}
             </div>
           )}
+        </section>
+
+        {/* Right Inspector Panel */}
+        {showInspector && (
+          <aside className="rp-inspector" aria-label="Image and tag inspector">
+            {doc ? (
+              <>
+                <section className="rp-insp-section" aria-label="Image preview and exposure">
+                  <div className="rp-preview-frame">
+                    <img
+                      src={doc.previewUrl}
+                      alt={`Preview of ${doc.fileName}`}
+                      width={doc.width || 640}
+                      height={doc.height || 400}
+                      className="rp-preview-img"
+                    />
+                  </div>
+
+                  {(doc.summary.aperture ||
+                    doc.summary.shutter ||
+                    doc.summary.iso ||
+                    doc.summary.focalLength) && (
+                    <div className="rp-exposure-grid" aria-label="Exposure settings">
+                      <div className="rp-exposure-cell">
+                        <span className="rp-exposure-val">
+                          {doc.summary.focalLength ?? 'n/a'}
+                        </span>
+                        <span className="rp-exposure-lbl">Focal</span>
+                      </div>
+                      <div className="rp-exposure-cell">
