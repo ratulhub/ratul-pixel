@@ -1331,3 +1331,33 @@ export function Workbench() {
                             <MapPin size={13} aria-hidden="true" />
                             <span>Open in OpenStreetMap</span>
                           </a>
+                        </dd>
+                      </>
+                    )}
+                  </dl>
+                </section>
+
+                {doc.aiInfo && (
+                  <AiInspectorSection
+                    info={doc.aiInfo}
+                    fileName={doc.fileName}
+                    onJumpToTag={jumpToTag}
+                  />
+                )}
+
+                <SelectedTagEditor
+                  row={selectedRow}
+                  onEditApply={(key, val) =>
+                    setEdits((prev) => ({
+                      ...prev,
+                      editedValues: { ...prev.editedValues, [key]: val },
+                      deletedKeys: prev.deletedKeys.filter((k) => k !== key),
+                    }))
+                  }
+                  onDeleteToggle={(key) =>
+                    setEdits((prev) => {
+                      const exists = prev.deletedKeys.includes(key);
+                      const nextDeleted = exists
+                        ? prev.deletedKeys.filter((k) => k !== key)
+                        : [...prev.deletedKeys, key];
+                      return { ...prev, deletedKeys: nextDeleted };
