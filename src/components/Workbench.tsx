@@ -1272,3 +1272,33 @@ export function Workbench() {
                         <span className="rp-exposure-lbl">Focal</span>
                       </div>
                       <div className="rp-exposure-cell">
+                        <span className="rp-exposure-val">
+                          {doc.summary.aperture ?? 'n/a'}
+                        </span>
+                        <span className="rp-exposure-lbl">Aperture</span>
+                      </div>
+                      <div className="rp-exposure-cell">
+                        <span className="rp-exposure-val">
+                          {doc.summary.shutter ?? 'n/a'}
+                        </span>
+                        <span className="rp-exposure-lbl">Shutter</span>
+                      </div>
+                      <div className="rp-exposure-cell">
+                        <span className="rp-exposure-val">
+                          {doc.summary.iso ?? 'n/a'}
+                        </span>
+                        <span className="rp-exposure-lbl">ISO</span>
+                      </div>
+                    </div>
+                  )}
+
+                  <dl className="rp-dl">
+                    {doc.summary.camera && (
+                      <>
+                        <dt>Camera</dt>
+                        <dd>{doc.summary.camera}</dd>
+                      </>
+                    )}
+                    {doc.summary.lens && (
+                      <>
+                        <dt>Lens</dt>
