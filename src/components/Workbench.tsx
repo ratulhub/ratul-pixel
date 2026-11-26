@@ -1361,3 +1361,33 @@ export function Workbench() {
                         ? prev.deletedKeys.filter((k) => k !== key)
                         : [...prev.deletedKeys, key];
                       return { ...prev, deletedKeys: nextDeleted };
+                    })
+                  }
+                  onRevertEdit={(key) =>
+                    setEdits((prev) => {
+                      const next = { ...prev.editedValues };
+                      delete next[key];
+                      return { ...prev, editedValues: next };
+                    })
+                  }
+                  onRemoveAdded={(addedId) =>
+                    setEdits((prev) => ({
+                      ...prev,
+                      addedTags: prev.addedTags.filter((a) => a.id !== addedId),
+                    }))
+                  }
+                  onJumpToAiGroup={() => jumpToGroup(AI_GROUP_NAME)}
+                  onClearSelection={() => setSelectedKey(null)}
+                />
+              </>
+            ) : (
+              <section className="rp-insp-section">
+                <h2 className="rp-insp-title">Inspector</h2>
+                <p className="rp-helper">
+                  Preview, exposure summary, AI generation parameters, and inline tag editing appear here once an image is open.
+                </p>
+              </section>
+            )}
+          </aside>
+        )}
+      </main>
