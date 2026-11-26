@@ -1302,3 +1302,32 @@ export function Workbench() {
                     {doc.summary.lens && (
                       <>
                         <dt>Lens</dt>
+                        <dd>{doc.summary.lens}</dd>
+                      </>
+                    )}
+                    {doc.summary.dateTaken && (
+                      <>
+                        <dt>Captured</dt>
+                        <dd className="rp-cell-mono">{doc.summary.dateTaken}</dd>
+                      </>
+                    )}
+                    {doc.summary.colorSpace && (
+                      <>
+                        <dt>Color</dt>
+                        <dd>{doc.summary.colorSpace}</dd>
+                      </>
+                    )}
+                    {doc.summary.gps && (
+                      <>
+                        <dt>Location</dt>
+                        <dd>
+                          <div className="rp-cell-mono">{doc.summary.gps.display}</div>
+                          <a
+                            href={`https://www.openstreetmap.org/?mlat=${doc.summary.gps.latitude}&mlon=${doc.summary.gps.longitude}#map=15/${doc.summary.gps.latitude}/${doc.summary.gps.longitude}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="rp-map-link"
+                          >
+                            <MapPin size={13} aria-hidden="true" />
+                            <span>Open in OpenStreetMap</span>
+                          </a>
