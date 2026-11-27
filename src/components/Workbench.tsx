@@ -1420,3 +1420,33 @@ export function Workbench() {
         </footer>
       )}
 
+      {/* Drag & Drop Scrim */}
+      {isDragging && (
+        <div className="rp-drop-overlay" role="dialog" aria-label="Drop image">
+          <div className="rp-drop-box">
+            <Upload size={28} aria-hidden="true" />
+            <h2>Drop image to inspect</h2>
+            <p>Supports JPEG, PNG, WebP, TIFF, AVIF, and HEIC locally in your browser.</p>
+          </div>
+        </div>
+      )}
+
+      {/* Native Add Tag Dialog */}
+      <AddTagDialog
+        open={addDialogOpen}
+        defaultGroup={defaultAddGroup}
+        onClose={() => setAddDialogOpen(false)}
+        onAdd={(group, tagName, value) => {
+          const id = `${group}:${tagName}:${Date.now()}`;
+          setEdits((prev) => ({
+            ...prev,
+            addedTags: [...prev.addedTags, { id, group, tagName, value }],
+          }));
+          setSelectedKey(`${group}:${tagName}`);
+        }}
+      />
+    </div>
+  );
+}
+
+interface GroupRowsBlockProps {
