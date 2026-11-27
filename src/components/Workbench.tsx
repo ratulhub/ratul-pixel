@@ -1391,3 +1391,32 @@ export function Workbench() {
           </aside>
         )}
       </main>
+
+      {/* Bottom ExifTool Command Bar */}
+      {showCommandBar && (
+        <footer className="rp-cmdbar" aria-label="ExifTool command preview">
+          <span
+            className={`rp-cmd-badge ${
+              commandInfo.mode === 'write' ? 'rp-cmd-badge--write' : ''
+            }`}
+          >
+            {commandInfo.mode === 'write' ? 'Write command' : 'Read command'}
+          </span>
+          <code className="rp-cmd-code" title={commandInfo.command}>
+            {commandInfo.command}
+          </code>
+          <button
+            type="button"
+            className="rp-btn rp-btn--sm"
+            onClick={() => void handleCopyCommand()}
+          >
+            {copiedCmd ? (
+              <Check size={13} aria-hidden="true" />
+            ) : (
+              <Copy size={13} aria-hidden="true" />
+            )}
+            <span>{copiedCmd ? 'Copied' : 'Copy command'}</span>
+          </button>
+        </footer>
+      )}
+
