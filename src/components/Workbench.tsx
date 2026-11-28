@@ -1450,3 +1450,33 @@ export function Workbench() {
 }
 
 interface GroupRowsBlockProps {
+  group: {
+    name: string;
+    description: string;
+    visibleCount: number;
+    collapsed: boolean;
+    isAi: boolean;
+  };
+  rows: ViewRow[];
+  columns: TableColumnsConfig;
+  visibleColCount: number;
+  selectedKey: string | null;
+  multiSelectedKeys: string[];
+  onToggleCollapse: (name: string) => void;
+  onRowClick: (row: ViewRow, e: React.MouseEvent) => void;
+}
+
+function GroupRowsBlock({
+  group,
+  rows,
+  columns,
+  visibleColCount,
+  selectedKey,
+  multiSelectedKeys,
+  onToggleCollapse,
+  onRowClick,
+}: GroupRowsBlockProps) {
+  return (
+    <>
+      <tr
+        id={`rp-group-${encodeURIComponent(group.name)}`}
