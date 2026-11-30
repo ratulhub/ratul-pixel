@@ -1480,3 +1480,32 @@ function GroupRowsBlock({
     <>
       <tr
         id={`rp-group-${encodeURIComponent(group.name)}`}
+        className={`rp-group-row ${group.isAi ? 'rp-group-row--ai' : ''}`}
+      >
+        <td colSpan={Math.max(1, visibleColCount)}>
+          <div className="rp-group-bar">
+            <button
+              type="button"
+              className="rp-group-toggle"
+              aria-expanded={!group.collapsed}
+              onClick={() => onToggleCollapse(group.name)}
+            >
+              {group.collapsed ? (
+                <ChevronRight size={15} aria-hidden="true" />
+              ) : (
+                <ChevronDown size={15} aria-hidden="true" />
+              )}
+              {group.isAi && <Sparkles size={14} aria-hidden="true" />}
+              <span>{group.name}</span>
+              <span className="rp-rail-count">{group.visibleCount}</span>
+            </button>
+            <span className="rp-group-desc">{group.description}</span>
+          </div>
+        </td>
+      </tr>
+
+      {!group.collapsed &&
+        rows.map((row) => {
+          const isSelected =
+            selectedKey === row.key || multiSelectedKeys.includes(row.key);
+          const rowClasses = [
