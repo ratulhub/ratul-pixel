@@ -1509,3 +1509,33 @@ function GroupRowsBlock({
           const isSelected =
             selectedKey === row.key || multiSelectedKeys.includes(row.key);
           const rowClasses = [
+            'rp-row',
+            isSelected ? 'rp-row--selected' : '',
+            row.editState === 'edited' ? 'rp-row--edited' : '',
+            row.editState === 'added' ? 'rp-row--added' : '',
+            row.editState === 'deleted' ? 'rp-row--deleted' : '',
+            row.editState === 'removed' ? 'rp-row--removed' : '',
+          ]
+            .filter(Boolean)
+            .join(' ');
+
+          return (
+            <tr
+              key={row.key}
+              id={`rp-row-${encodeURIComponent(row.key)}`}
+              className={rowClasses}
+              aria-selected={isSelected}
+              onClick={(e) => onRowClick(row, e)}
+            >
+              {columns.index && (
+                <td className="rp-cell-mono">{row.index}</td>
+              )}
+              {columns.tagId && (
+                <td className="rp-cell-mono rp-col-id">
+                  <HighlightText text={row.tagId} ranges={row.tagIdMatches} />
+                </td>
+              )}
+              {columns.name && (
+                <td className="rp-cell-name">
+                  <HighlightText text={row.name} ranges={row.nameMatches} />
+                  {row.editState !== 'none' && (
