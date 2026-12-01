@@ -1539,3 +1539,32 @@ function GroupRowsBlock({
                 <td className="rp-cell-name">
                   <HighlightText text={row.name} ranges={row.nameMatches} />
                   {row.editState !== 'none' && (
+                    <span className="rp-row-badges">
+                      <span
+                        className={`rp-tag-pill ${
+                          row.editState === 'edited'
+                            ? 'rp-tag-pill--edited'
+                            : row.editState === 'added'
+                            ? 'rp-tag-pill--added'
+                            : 'rp-tag-pill--deleted'
+                        }`}
+                      >
+                        {row.editState === 'removed' ? 'Stripped' : row.editState}
+                      </span>
+                    </span>
+                  )}
+                </td>
+              )}
+              {columns.value && (
+                <td>
+                  <div className="rp-cell-val">
+                    <HighlightText text={row.value} ranges={row.valueMatches} />
+                  </div>
+                </td>
+              )}
+            </tr>
+          );
+        })}
+    </>
+  );
+}
