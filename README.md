@@ -33,3 +33,15 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local Next.js development server |
+| `npm run typecheck` | Run TypeScript strict type checking (`tsc --noEmit`) |
+| `npm run build` | Create an optimized production build |
+| `npm run start` | Serve the production build locally |
+
+## Deploying to Vercel
+
+1. Fork or push this repository to your GitHub account (`https://github.com/ratulhub/ratul-pixel`).
+2. Import the repository in [Vercel](https://vercel.com/new).
