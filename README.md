@@ -21,3 +21,15 @@ Ratul-Pixel is an open-source, light-first web workbench for inspecting, filteri
 - **Live ExifTool command bar & exports**: Displays the exact ExifTool read or staged write command ready to copy, and exports visible rows as RFC 4180 CSV, tab-separated plain text, or ExifTool-compatible JSON.
 - **Built-in sample specimens**: Inspect realistic camera EXIF + GPS, Forge/A1111, ComfyUI multi-pass workflow, and C2PA/IPTC provenance specimens immediately on load, or open, drag-drop, or paste (`Ctrl+V`) your own images.
 
+## Quick Start
+
+```bash
+git clone https://github.com/ratulhub/ratul-pixel.git
+cd ratul-pixel
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Scripts
