@@ -45,3 +45,14 @@ Open [http://localhost:3000](http://localhost:3000).
 
 1. Fork or push this repository to your GitHub account (`https://github.com/ratulhub/ratul-pixel`).
 2. Import the repository in [Vercel](https://vercel.com/new).
+3. Vercel automatically detects Next.js using [vercel.json](vercel.json) and deploys with zero extra configuration.
+
+## Contributing & Community
+
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+- Review [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).
+- Read [PRIVACY.md](PRIVACY.md) for our client-side privacy architecture.
+
+## License
+
+Released under the [MIT License](LICENSE).
